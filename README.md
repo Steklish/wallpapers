@@ -1,22 +1,62 @@
 # Live Wallpapers Collection (Wallpaper Engine)
 
-A collection of custom interactive HTML5 / Canvas / WebGL live wallpapers built for **Wallpaper Engine** on Windows 11, featuring multi-plane 3D parallax, normal-mapped anime & PBR lighting, volumetric fog/particles, procedural brutalist geometry, and DarkReborn typography widgets.
+A collection of custom interactive HTML5 / Canvas / WebGL live wallpapers built for **Wallpaper Engine** on Windows 11, featuring multi-plane 3D parallax, normal-mapped anime & PBR lighting, volumetric fog/particles, brutalist geometry, and DarkReborn typography widgets.
 
 ---
 
-## Wallpaper Projects
+## Previews & Projects
 
-| Project | Title | Highlights |
-| :--- | :--- | :--- |
-| [`projects/default_parallax`](projects/default_parallax) | **Default Parallax • Multi-Plane Botanical** | 4-plane depth parallax, deep glow + foreground halation bloom, separate volumetric fog & cursor-reactive bokeh particles, brutalist glitch-grid geometry, dual-layer DarkReborn clock, noise & screen damage overlays, static `lockscreen.png` fallback. |
-| [`projects/mage`](projects/mage) | **Mage • Pyromancer Parallax** | Background-only 3D tilt, 6-frame animated character + 12-frame staff flame with distort transform, WebGL normal-mapped matte anime cel-shading, circular oppositional rim light, distance-triggered normal-mapped eye glow + vignette/chroma/curvature boost, DarkReborn calendar & contoured dual-layer clock, static `still_reference.png` fallback. |
-| [`projects/wh`](projects/wh) | **WH Dual-Light Space Marine** | Normal-mapped dual lighting, background rim lights, dark atmospheric haze, multiple scene presets, and customizable snow/ash/ember particles. |
-| [`projects/ascii_blossom`](projects/ascii_blossom) | **Live ASCII Flower Blossom** | Interactive procedural ASCII botanical garden and fluttering sakura petals reacting to cursor movement, clicks, and drag painting. |
-| [`projects/dark_reborn_eyes`](projects/dark_reborn_eyes) | **Arcane Oculus • Dark Reborn** | Floating 3D eyes tracking your cursor with volumetric magic fog, arcane particles, and DarkReborn brutalist typography. |
-| [`projects/supernova_acid`](projects/supernova_acid) | **Supernova Acid Chronometer** | Acid-techno chronometer & celestial astrolabe with DarkReborn font, monthly calendar, and multi-plane damage/noise parallax FX. |
-| [`projects/nerd_emoji`](projects/nerd_emoji) | **Nerd Emoji 3D • Interactive Cyber Lab** | Interactive 3D Nerd Emoji with real-time gaze tracking, spring squash-and-stretch physics, floating math aura, and telemetry HUD. |
-| [`projects/nerd_emoji_punk`](projects/nerd_emoji_punk) | **Nerd Emoji 3D • Paper Punk Edition** | Streetwear risograph zine live wallpaper with 3D Nerd Emoji, paper punk collage slab, and origami widgets. |
-| [`projects/parallax_noir`](projects/parallax_noir) | **Parallax Noir (Asset Pack)** | Multi-layer noir parallax image & normal-map assets (`base.jpg`, `layer2–4.png`, `normals.jpg`, `damage.jpg`, `surface_grid.js`). |
+### 1. [Default Parallax • Multi-Plane Botanical](projects/default_parallax)
+![Default Parallax Preview](previews/default_parallax.jpg)
+- 4-plane depth parallax with deep glow + foreground halation bloom, separate volumetric fog & cursor-reactive bokeh particles, brutalist glitch-grid geometry, dual-layer DarkReborn clock, noise & screen damage overlays, and static `lockscreen.png` fallback.
+
+---
+
+### 2. [Mage • Pyromancer Parallax](projects/mage)
+![Mage Preview](previews/mage.jpg)
+- Background-only 3D perspective tilt, 6-frame animated character + 12-frame staff flame with distort transform, WebGL normal-mapped matte anime cel-shading, circular oppositional rim light, distance-triggered normal-mapped eye glow + vignette/chroma/curvature boost, DarkReborn calendar & contoured dual-layer clock, and static `still_reference.png` fallback.
+
+---
+
+### 3. [WH Dual-Light Space Marine](projects/wh)
+![WH Space Marine Preview](previews/wh.jpg)
+- Normal-mapped dual lighting, background rim lights, dark atmospheric haze, multiple scene presets, and customizable snow/ash/ember particles.
+
+---
+
+### 4. [Live ASCII Flower Blossom](projects/ascii_blossom)
+![ASCII Blossom Preview](previews/ascii_blossom.jpg)
+- Interactive procedural ASCII botanical garden and fluttering sakura petals reacting to cursor movement, clicks, and drag painting, with system telemetry HUD.
+
+---
+
+### 5. [Arcane Oculus • Dark Reborn](projects/dark_reborn_eyes)
+![Dark Reborn Eyes Preview](previews/dark_reborn_eyes.jpg)
+- Floating 3D eyes tracking your cursor with volumetric magic fog, arcane particles, and DarkReborn brutalist typography.
+
+---
+
+### 6. [Supernova Acid Chronometer](projects/supernova_acid)
+![Supernova Acid Preview](previews/supernova_acid.jpg)
+- Acid-techno chronometer & celestial astrolabe with DarkReborn font, monthly calendar, and multi-plane damage/noise parallax FX.
+
+---
+
+### 7. [Nerd Emoji 3D • Interactive Cyber Lab](projects/nerd_emoji)
+![Nerd Emoji Preview](previews/nerd_emoji.jpg)
+- Interactive 3D Nerd Emoji with real-time gaze tracking, spring squash-and-stretch physics, floating math aura, and telemetry HUD.
+
+---
+
+### 8. [Nerd Emoji 3D • Paper Punk Edition](projects/nerd_emoji_punk)
+![Nerd Emoji Punk Preview](previews/nerd_emoji_punk.jpg)
+- Streetwear risograph zine live wallpaper with 3D Nerd Emoji, paper punk collage slab, and origami widgets.
+
+---
+
+### 9. [Parallax Noir (Asset Pack)](projects/parallax_noir)
+![Parallax Noir Preview](previews/parallax_noir.jpg)
+- Multi-layer noir parallax image & normal-map assets (`base.jpg`, `layer2–4.png`, `normals.jpg`, `damage.jpg`, `surface_grid.js`).
 
 ---
 
@@ -45,7 +85,6 @@ A collection of custom interactive HTML5 / Canvas / WebGL live wallpapers built 
 
 ### Method 2: Open Directly via Wallpaper Engine CLI
 
-You can activate any installed project directly from PowerShell:
 ```powershell
 & "<path-to-wallpaper_engine>\wallpaper32.exe" -control openWallpaper -file "<path-to-myprojects>\<project_name>\project.json"
 ```
