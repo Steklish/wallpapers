@@ -1,0 +1,479 @@
+{
+  "title": "Mage • Pyromancer Parallax",
+  "description": "Multi-plane 3D parallax wallpaper with animated pyromancer character, staff flame sprites, floating embers, and overlay noise grain.",
+  "type": "web",
+  "file": "index.html",
+  "preview": "still_reference.png",
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "parallaxIntensity": {
+        "order": 0,
+        "text": "Parallax Movement Intensity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 250,
+        "value": 20,
+        "editable": true
+      },
+      "zoomScale": {
+        "order": 1,
+        "text": "Canvas Zoom Scale (%)",
+        "type": "slider",
+        "min": 102,
+        "max": 135,
+        "value": 108,
+        "editable": true
+      },
+      "smoothing": {
+        "order": 2,
+        "text": "Motion Inertia / Smoothing",
+        "type": "slider",
+        "min": 0.02,
+        "max": 0.25,
+        "value": 0.04,
+        "editable": true,
+        "fraction": true,
+        "precision": 2
+      },
+      "maxTilt": {
+        "order": 3,
+        "text": "Background 3D Perspective Tilt (Degrees)",
+        "type": "slider",
+        "min": 0.0,
+        "max": 10.0,
+        "value": 3.0,
+        "editable": true,
+        "fraction": true,
+        "precision": 1
+      },
+      "distortIntensity": {
+        "order": 4,
+        "text": "Character & Flame Distort Intensity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 250,
+        "value": 100,
+        "editable": true
+      },
+      "charFps": {
+        "order": 4,
+        "text": "Character Animation FPS",
+        "type": "slider",
+        "min": 1,
+        "max": 24,
+        "value": 10,
+        "editable": true
+      },
+      "flameFps": {
+        "order": 5,
+        "text": "Flame Animation FPS",
+        "type": "slider",
+        "min": 1,
+        "max": 30,
+        "value": 14,
+        "editable": true
+      },
+      "noiseOpacity": {
+        "order": 6,
+        "text": "Noise Overlay Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 45,
+        "editable": true
+      },
+      "noiseBlendMode": {
+        "order": 7,
+        "text": "Noise Blend Mode",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          { "label": "Overlay (Recommended)", "value": "0" },
+          { "label": "Soft Light", "value": "1" },
+          { "label": "Screen", "value": "2" }
+        ]
+      },
+      "enableIdleFloat": {
+        "order": 8,
+        "text": "Idle Breathing Motion",
+        "type": "bool",
+        "value": true
+      },
+      "idleFloatStrength": {
+        "order": 9,
+        "text": "Still Cursor Drifting Strength (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "enableFlameGlow": {
+        "order": 10,
+        "text": "Pulsing Staff Flame Glow",
+        "type": "bool",
+        "value": true
+      },
+      "enableEmbers": {
+        "order": 11,
+        "text": "Floating Ember Particles",
+        "type": "bool",
+        "value": true
+      },
+      "showCalendar": {
+        "order": 12,
+        "text": "Show Calendar Behind Character",
+        "type": "bool",
+        "value": true
+      },
+      "calendarOpacity": {
+        "order": 13,
+        "text": "Calendar Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 88,
+        "editable": true
+      },
+      "calendarX": {
+        "order": 14,
+        "text": "Calendar Position X (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 85,
+        "value": 5.5,
+        "editable": true,
+        "fraction": true,
+        "precision": 1
+      },
+      "calendarY": {
+        "order": 15,
+        "text": "Calendar Position Y (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 85,
+        "value": 8.5,
+        "editable": true,
+        "fraction": true,
+        "precision": 1
+      },
+      "calendarScale": {
+        "order": 16,
+        "text": "Calendar Scale (%)",
+        "type": "slider",
+        "min": 50,
+        "max": 160,
+        "value": 100,
+        "editable": true
+      },
+      "showClock": {
+        "order": 17,
+        "text": "Show Clock Behind Character",
+        "type": "bool",
+        "value": true
+      },
+      "clockOpacity": {
+        "order": 18,
+        "text": "Clock Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 90,
+        "editable": true
+      },
+      "clockX": {
+        "order": 19,
+        "text": "Clock Position X (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 85,
+        "value": 5.5,
+        "editable": true,
+        "fraction": true,
+        "precision": 1
+      },
+      "clockY": {
+        "order": 20,
+        "text": "Clock Position Y (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 85,
+        "value": 44.0,
+        "editable": true,
+        "fraction": true,
+        "precision": 1
+      },
+      "clockScale": {
+        "order": 21,
+        "text": "Clock Scale (%)",
+        "type": "slider",
+        "min": 50,
+        "max": 160,
+        "value": 100,
+        "editable": true
+      },
+      "clock24h": {
+        "order": 22,
+        "text": "Clock 24-Hour Format",
+        "type": "bool",
+        "value": true
+      },
+      "clockShowSeconds": {
+        "order": 23,
+        "text": "Clock Show Seconds",
+        "type": "bool",
+        "value": true
+      },
+      "enableCursorLight": {
+        "order": 24,
+        "text": "Cursor Normal-Map Light",
+        "type": "bool",
+        "value": true
+      },
+      "cursorLightIntensity": {
+        "order": 25,
+        "text": "Cursor Light Intensity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 300,
+        "value": 100,
+        "editable": true
+      },
+      "cursorLightRadius": {
+        "order": 26,
+        "text": "Cursor Light Radius (%)",
+        "type": "slider",
+        "min": 20,
+        "max": 250,
+        "value": 125,
+        "editable": true
+      },
+      "cursorLightColor": {
+        "order": 27,
+        "text": "Cursor Light Color",
+        "type": "color",
+        "value": "1.0 0.80 0.62"
+      },
+      "cursorShadowColor": {
+        "order": 28,
+        "text": "Cel Shadow Tint Color",
+        "type": "color",
+        "value": "0.12 0.15 0.30"
+      },
+      "cursorShadowStrength": {
+        "order": 29,
+        "text": "Cel Shadow Strength (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 38,
+        "editable": true
+      },
+      "celHardness": {
+        "order": 30,
+        "text": "Cel Shading Hardness (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 88,
+        "editable": true
+      },
+      "celThreshold": {
+        "order": 31,
+        "text": "Cel Light Cutoff Threshold (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 80,
+        "value": 26,
+        "editable": true
+      },
+      "enableRimLight": {
+        "order": 32,
+        "text": "Oppositional Rim Light",
+        "type": "bool",
+        "value": true
+      },
+      "rimLightColor": {
+        "order": 33,
+        "text": "Rim Light Color",
+        "type": "color",
+        "value": "0.22 0.72 1.0"
+      },
+      "rimLightIntensity": {
+        "order": 34,
+        "text": "Rim Light Intensity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 300,
+        "value": 120,
+        "editable": true
+      },
+      "rimLightRadius": {
+        "order": 35,
+        "text": "Rim Light Radius (%)",
+        "type": "slider",
+        "min": 20,
+        "max": 250,
+        "value": 120,
+        "editable": true
+      },
+      "rimLightOrbitRadius": {
+        "order": 36,
+        "text": "Rim Light Orbit Radius (%)",
+        "type": "slider",
+        "min": 10,
+        "max": 70,
+        "value": 38,
+        "editable": true
+      },
+      "rimCenterX": {
+        "order": 37,
+        "text": "Rim Light Center X (%)",
+        "type": "slider",
+        "min": 10,
+        "max": 90,
+        "value": 50,
+        "editable": true
+      },
+      "rimCenterY": {
+        "order": 38,
+        "text": "Rim Light Center Y (%)",
+        "type": "slider",
+        "min": 10,
+        "max": 90,
+        "value": 52,
+        "editable": true
+      },
+      "showRimDebug": {
+        "order": 39,
+        "text": "Show Rim Light Debug Dot & Center",
+        "type": "bool",
+        "value": true
+      },
+      "torchGlowOpacity": {
+        "order": 40,
+        "text": "Torch Top Glow Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 75,
+        "editable": true
+      },
+      "torchGlowBlendMode": {
+        "order": 41,
+        "text": "Torch Top Glow Blend Mode",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          { "label": "Screen (Recommended)", "value": "0" },
+          { "label": "Soft Light", "value": "1" }
+        ]
+      },
+      "clockOutlineOpacity": {
+        "order": 42,
+        "text": "Clock Outline Duplicate Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 65,
+        "editable": true
+      },
+      "clockOutlineThickness": {
+        "order": 43,
+        "text": "Clock Outline Thickness (px)",
+        "type": "slider",
+        "min": 0.5,
+        "max": 4.0,
+        "value": 1.25,
+        "editable": true,
+        "fraction": true,
+        "precision": 2
+      },
+      "scaleBase": {
+        "order": 44,
+        "text": "Layer Scale: Sky Background (%)",
+        "type": "slider",
+        "min": 50,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "scaleMid": {
+        "order": 45,
+        "text": "Layer Scale: Midground Ruins (%)",
+        "type": "slider",
+        "min": 50,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "scaleFore": {
+        "order": 46,
+        "text": "Layer Scale: Foreground Ruins (%)",
+        "type": "slider",
+        "min": 50,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "scaleChar": {
+        "order": 47,
+        "text": "Layer Scale: Character & Flame (%)",
+        "type": "slider",
+        "min": 50,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "scaleParticles": {
+        "order": 48,
+        "text": "Layer Scale: Foreground Sparks (%)",
+        "type": "slider",
+        "min": 50,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "enableEyeGlow": {
+        "order": 49,
+        "text": "Eye Glow (When Cursor > 1/3 Screen Away)",
+        "type": "bool",
+        "value": true
+      },
+      "eyeGlowIntensity": {
+        "order": 50,
+        "text": "Eye Glow Intensity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "eyeGlowColor": {
+        "order": 51,
+        "text": "Eye Glow Color",
+        "type": "color",
+        "value": "0.72 0.25 1.0"
+      },
+      "edgeChroma": {
+        "order": 52,
+        "text": "Edge Chroma Dispersion (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 25,
+        "editable": true
+      },
+      "screenCurvature": {
+        "order": 53,
+        "text": "Screen Curvature (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 18,
+        "editable": true
+      }
+    }
+  }
+}

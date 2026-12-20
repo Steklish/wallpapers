@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <path d="M50 0 C50 32 32 50 0 50 C32 50 50 68 50 100 C50 68 68 50 100 50 C68 50 50 32 50 0 Z" 
+        fill="rgba(244, 241, 234, 0.95)" stroke="#111016" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M50 8 C50 36 36 50 8 50 C36 50 50 64 50 92 C50 64 64 50 92 50 C64 50 50 36 50 8 Z" 
+        fill="none" stroke="rgba(255, 0, 127, 0.6)" stroke-width="2"/>
+</svg>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcane Oculus • Dark Reborn Minimalist Occult</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Three.js & Draco GLTF Loaders -->
+  <script src="libs/three.min.js"></script>
+  <script src="libs/DRACOLoader.js"></script>
+  <script src="libs/GLTFLoader.js"></script>
+</head>
+<body class="theme-brass">
+  <div class="screen-wrapper">
+    <!-- Layer 0: Blueprint Drafting Grid Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Layer 1: Background Three.js WebGL Canvas (GPU Marbled Fluid Vortex, Living Sigils & Procedural Fog - BEHIND NOTES) -->
+    <canvas id="fluid-canvas"></canvas>
+
+    <!-- Layer 2: Witch Codex Dynamic Architectural Leader Lines (SVG) - BEHIND EYES, IN FRONT OF FLUID -->
+    <svg id="witch-codex-svg" class="witch-codex-svg"></svg>
+
+    <!-- Layer 3: Encyclopedic Journal / Diary Articles (HTML) - BEHIND EYES, IN FRONT OF FLUID -->
+    <div id="witch-codex-container" class="witch-codex-container"></div>
+
+    <!-- Layer 4: Foreground Three.js 3D WebGL Canvas (15 Eyes with Dynamic Anatomical Bumps & Lights - IN FRONT OF LABELS) -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Global Paper Texture Overlay (Dark Mode Crumpled Charcoal / Vintage Parchment) -->
+    <div class="screen-paper-overlay" id="screen-paper-overlay"></div>
+
+    <!-- Layer 4: Screen Damage & Scratches Texture Overlay -->
+    <div class="screen-damage-scratches" id="screen-damage-scratches"></div>
+
+    <!-- Layer 5: Screen Dust & Grunge Texture Overlay -->
+    <div class="screen-damage-grunge" id="screen-damage-grunge"></div>
+
+    <!-- Layer 6: Noir Film Grain Noise Overlay (Overlay Blend Mode) -->
+    <div class="noise-overlay" id="noise-overlay"></div>
+
+    <!-- Layer 7: Minimalist Graphic Primitives & Occult Labels Overlay -->
+    <div id="graphic-overlay" class="graphic-overlay">
+      
+      <!-- Framing Hairline Primitives -->
+      <div class="frame-line frame-t"></div>
+      <div class="frame-line frame-b"></div>
+      <div class="frame-line frame-l"></div>
+      <div class="frame-line frame-r"></div>
+
+      <!-- Corner Registration & Alchemical Elemental Labels (Inspired by Witchcraft Elements) -->
+      <div class="primitive-corner corner-tl">
+        <span class="corner-cross">+</span>
+        <span class="element-symbol">△</span>
+        <span class="corner-text">AER // EASTERN VAULT • INTELLECTUS</span>
+      </div>
+
+      <div class="primitive-corner corner-tr">
+        <span class="corner-text">IGNIS // SOUTHERN GATE • VOLUNTAS</span>
+        <span class="element-symbol">▲</span>
+        <span class="corner-cross">+</span>
+      </div>
+
+      <div class="primitive-corner corner-bl">
+        <span class="corner-cross">+</span>
+        <span class="element-symbol">▽</span>
+        <span class="corner-text">AQUA // WESTERN ABYSS • 🜏 SOLVE ET COAGULA</span>
+      </div>
+
+      <div class="primitive-corner corner-br">
+        <span class="corner-text">NON SERVIAM • SUBSTANTIA • 🜍</span>
+        <span class="element-symbol">▼</span>
+        <span class="corner-cross">+</span>
+      </div>
+
+      <!-- Cardinal Quadrant Crosshair Reticles & Telemetry Labels -->
+      <div class="reticle reticle-t">
+        <span class="reticle-glyph">+</span>
+        <span class="reticle-label">LAT. 66°06'06"S • LON. 13°13'13"W</span>
+      </div>
+      <div class="reticle reticle-b">+</div>
+      <div class="reticle reticle-l">
+        <span class="reticle-glyph">+</span>
+        <span class="reticle-label-v">LEGIO OCULORUM : XV</span>
+      </div>
+      <div class="reticle reticle-r">
+        <span class="reticle-glyph">+</span>
+        <span class="reticle-label-v">SIGILLUM SATANI</span>
+      </div>
+
+      <!-- Ancient Encyclopedia / Gravity Falls Journal Date & Time Plate -->
+      <aside class="journal-horologium" id="journal-horologium">
+        <div class="journal-entry-tag">
+          <span class="red-accent">§ JOURNAL ENTRY NO. 618</span>
+          <span class="journal-folio-num">FOL. CXVIII</span>
+        </div>
+        <div class="journal-time-row">
+          <span class="journal-roman-time" id="clock-time">21 : 45 : 30</span>
+          <span class="journal-time-sub" id="clock-time-sub">22.11.2026 • CHRONO</span>
+        </div>
+        <div class="journal-date-row" id="clock-date">
+          <span class="red-accent">✦</span> DIES SOLIS • 22 NOVEMBER 2026
+        </div>
+        <div class="journal-marginalia-caption">
+          <span class="red-accent">NOTE:</span> "The specimens stir upon the paper as dusk arrives..."
+        </div>
+      </aside>
+
+      <!-- Archival Research Field Plate Stamp (Gravity Falls / Ancient Encyclopedia) -->
+      <aside class="journal-field-stamp" id="journal-field-stamp">
+        <div class="stamp-header-row">
+          <span class="stamp-tag red-accent">[ CONFIDENTIAL ]</span>
+          <span class="stamp-id">SEC. 1882-B</span>
+        </div>
+        <span class="stamp-title">PARANORMAL OCULAR TAXONOMY</span>
+        <span class="stamp-sub">Observations on 15 Multidimensional Gaze Entities</span>
+        <div class="stamp-dimension-bar">
+          <span class="dim-tick">|</span>
+          <span class="dim-line"></span>
+          <span class="dim-text">DIMENSION RATIO 1 : 1.618</span>
+          <span class="dim-line"></span>
+          <span class="dim-tick">|</span>
+        </div>
+      </aside>
+
+      <!-- Center-Bottom Antique Journal Title -->
+      <footer class="bottom-title-section" id="bottom-title-section">
+        <div class="title-hairline-rule">
+          <span class="rule-line"></span>
+          <span class="rule-glyph red-accent">✦</span>
+          <span class="rule-line"></span>
+        </div>
+
+        <h1 class="main-title-text" id="main-title-text">DARK REBORN</h1>
+
+        <div class="title-sub-row">
+          <span class="sub-symbol red-accent">🜏</span>
+          <span class="sub-caption">ARS GOETIA • PARALLAX SWARM • VOL. III</span>
+          <span class="sub-symbol red-accent">🜍</span>
+        </div>
+      </footer>
+
+      <!-- Subtle Settings Trigger Button -->
+      <button class="btn-settings-trigger" id="btn-settings-trigger" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+
+      <!-- Settings Drawer for Customization -->
+      <div class="settings-drawer" id="settings-drawer">
+        <div class="drawer-header">
+          <h2 class="drawer-title">OCULUS CONTROLS</h2>
+          <button class="btn-close-drawer" id="btn-close-drawer">&times;</button>
+        </div>
+
+        <div class="drawer-body">
+          <div class="control-group">
+            <label class="control-label">STYLE &amp; PALETTE</label>
+            <select class="control-select" id="cfg-theme">
+              <option value="0" selected>OBSIDIAN CHARCOAL GRIMOIRE (DARK PAPER)</option>
+              <option value="1">GRAVITY FALLS JOURNAL #3 (WEATHERED PARCHMENT)</option>
+              <option value="2">INFERNALIS BLOOD MOON CRIMSON</option>
+              <option value="3">CYBER TOXIC ACID GREEN</option>
+              <option value="4">OBSIDIAN CELESTIAL MONOCHROME</option>
+              <option value="custom">[CUSTOM COLOR PALETTE]</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">LIGHTING AGGRESSIVENESS (RIM POWER)</label>
+            <div class="slider-container">
+              <input type="range" class="control-slider" id="cfg-rim-intensity" min="1.0" max="12.0" step="0.2" value="6.2">
+              <span class="slider-val" id="val-rim-intensity">6.2x</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">RITUAL COLOR ILLUMINATION</label>
+            <div class="color-pickers-grid">
+              <div class="color-picker-item">
+                <span class="color-sub-label">LEFT RIM LIGHT</span>
+                <div class="color-input-wrapper">
+                  <input type="color" class="control-color-input" id="cfg-color-rim-left" value="#80d8ff">
+                  <span class="color-hex-label" id="hex-color-rim-left">#80D8FF</span>
+                </div>
+              </div>
+              <div class="color-picker-item">
+                <span class="color-sub-label">RIGHT RIM LIGHT</span>
+                <div class="color-input-wrapper">
+                  <input type="color" class="control-color-input" id="cfg-color-rim-right" value="#ff1744">
+                  <span class="color-hex-label" id="hex-color-rim-right">#FF1744</span>
+                </div>
+              </div>
+              <div class="color-picker-item">
+                <span class="color-sub-label">FLUID VORTEX GLOW</span>
+                <div class="color-input-wrapper">
+                  <input type="color" class="control-color-input" id="cfg-color-fluid" value="#dc143c">
+                  <span class="color-hex-label" id="hex-color-fluid">#DC143C</span>
+                </div>
+              </div>
+              <div class="color-picker-item">
+                <span class="color-sub-label">CODEX INK &amp; SIGILS</span>
+                <div class="color-input-wrapper">
+                  <input type="color" class="control-color-input" id="cfg-color-ink" value="#e6e1d5">
+                  <span class="color-hex-label" id="hex-color-ink">#E6E1D5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">ACTIVE EYE CONSTELLATION</label>
+            <select class="control-select" id="cfg-eye-count">
+              <option value="1">1 EYE (MASTER OCULUS)</option>
+              <option value="5">5 EYES (PENTAGRAM)</option>
+              <option value="10">10 EYES (DECAGRAM)</option>
+              <option value="15" selected>15 EYES (LEGION OF ABADDON)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">GAZE TRACKING SPEED</label>
+            <div class="slider-container">
+              <input type="range" class="control-slider" id="cfg-tracking-speed" min="0.2" max="3.0" step="0.1" value="1.0">
+              <span class="slider-val" id="val-tracking-speed">1.0x</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">PARALLAX DRIFT INTENSITY</label>
+            <div class="slider-container">
+              <input type="range" class="control-slider" id="cfg-parallax-intensity" min="0.2" max="2.5" step="0.1" value="1.0">
+              <span class="slider-val" id="val-parallax-intensity">1.0x</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">NOISE FOG INTENSITY</label>
+            <div class="slider-container">
+              <input type="range" class="control-slider" id="cfg-fog-density" min="0" max="1.0" step="0.05" value="0.45">
+              <span class="slider-val" id="val-fog-density">45%</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">MARBLED FLUID OVERLAY</label>
+            <div class="slider-container">
+              <input type="range" class="control-slider" id="cfg-fluid-opacity" min="0" max="0.6" step="0.02" value="0.22">
+              <span class="slider-val" id="val-fluid-opacity">22%</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">SCREEN DAMAGE INTENSITY</label>
+            <div class="slider-container">
+              <input type="range" class="control-slider" id="cfg-damage-opacity" min="0" max="0.6" step="0.02" value="0.22">
+              <span class="slider-val" id="val-damage-opacity">22%</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">FILM GRAIN NOISE DENSITY</label>
+            <div class="slider-container">
+              <input type="range" class="control-slider" id="cfg-noise-opacity" min="0" max="0.8" step="0.05" value="0.30">
+              <span class="slider-val" id="val-noise-opacity">30%</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">CLOCK 24-HOUR FORMAT</label>
+            <input type="checkbox" id="cfg-clock-24" checked>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <span class="footer-hint">Press ESC to dismiss</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="wallpaper.js"></script>
+</body>
+</html>

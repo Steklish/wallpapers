@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Nerd Emoji 3D • Fight Clicker Ultra</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Local Offline Three.js Engine & Loaders -->
+  <script src="libs/three.min.js"></script>
+  <script src="libs/DRACOLoader.js"></script>
+  <script src="libs/GLTFLoader.js"></script>
+</head>
+<body>
+  <!-- Screen Shake Wrapper (Shakes on heavy hits & combo milestones) -->
+  <div id="screen-wrapper" class="screen-wrapper">
+    <!-- Fullscreen Critical Hit Flash Overlay -->
+    <div id="screen-flash" class="screen-flash"></div>
+
+    <!-- Layer 0: Procedural Dynamic Action Background Canvas (Speed Lines, Halftone, Shockwaves, Sparks) -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Layer 0.5: Big Masked Watermark Labels with Cool Fight Fonts (Top & Bottom Marquee Tracks) -->
+    <div id="bg-stencil-container" class="bg-stencil-container">
+      <div class="stencil-track top-track" id="stencil-top">
+        <span class="stencil-text top-text">/// ACKCHYUALLY /// QUANTUM LOGIC /// FRAME DATA /// Q.E.D. /// OVERCLOCK ///</span>
+      </div>
+      <div class="stencil-track bottom-track" id="stencil-bottom">
+        <span class="stencil-text bottom-text">DANGER LEVEL: SSS // CRANIAL MASS 9000 // HIT TO OVERCLOCK // KINETIC ABSORPTION</span>
+      </div>
+    </div>
+
+    <!-- Paper Punk Creases & Damaged Poster Overlay (Quadrant Fold Worn Seams) -->
+    <div class="paper-fold-overlay" id="paper-fold-overlay"></div>
+
+    <!-- Layer 0.6: Hot Pink Ripped Paper Collage Slab (Reference 2 Aesthetic) -->
+    <div class="punk-ripped-paper" id="punk-ripped-paper">
+      <svg viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg" class="ripped-paper-svg">
+        <polygon points="19,92 69,78 134,102 194,80 259,108 324,84 389,112 444,94 484,148 469,208 494,270 474,342 504,408 429,428 364,404 289,438 214,414 139,442 79,420 26,382 42,308 16,232 38,160" fill="#ff007f" opacity="0.92" />
+        <polygon points="29,99 77,85 139,108 197,87 259,114 321,91 384,118 437,101 475,152 461,210 485,270 465,339 494,402 422,421 360,398 288,431 216,408 144,435 86,414 35,377 51,306 26,233 47,164" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-dasharray="10 5 16 6" />
+      </svg>
+    </div>
+
+    <!-- Paper Punk Liberty Spikes Crown (Die-Cut Sticker Spikes Behind Emoji Head) -->
+    <div class="punk-spikes-crown" id="punk-spikes-crown">
+      <img src="textures/punk_spikes_crown_centered.png" alt="Punk Liberty Spikes">
+    </div>
+
+    <!-- Punk Hot Pink Spray Paint Stencil Bar Across Eyes -->
+    <div class="punk-eye-spray hidden" id="punk-eye-spray">
+      <div class="spray-bar-inner">PUNK OVERCLOCK</div>
+    </div>
+
+    <!-- Layer 0.7: Progressive Street Art Stickers & Decals (Behind 3D Canvas) -->
+    <div id="street-stickers-layer" class="street-stickers-layer">
+      <!-- Top Barcode -->
+      <div class="alert-barcode-box">
+        <img src="textures/editorial_barcode.svg" alt="Barcode" class="alert-barcode-img">
+      </div>
+
+      <!-- Typographic Artefacts: Print Registration Marks -->
+      <div class="print-reg-mark reg-tl">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="10" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="16" y1="2" x2="16" y2="30" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="2" y1="16" x2="30" y2="16" stroke="#f4f1ea" stroke-width="1.2" />
+          <path d="M16 6 A10 10 0 0 1 26 16 L16 16 Z" fill="#f4f1ea" />
+          <path d="M6 16 A10 10 0 0 1 16 26 L16 16 Z" fill="#f4f1ea" />
+        </svg>
+        <span class="reg-label">REG-01</span>
+      </div>
+      <div class="print-reg-mark reg-tr">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="10" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="16" y1="2" x2="16" y2="30" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="2" y1="16" x2="30" y2="16" stroke="#f4f1ea" stroke-width="1.2" />
+          <path d="M16 6 A10 10 0 0 0 6 16 L16 16 Z" fill="#f4f1ea" />
+          <path d="M26 16 A10 10 0 0 0 16 26 L16 16 Z" fill="#f4f1ea" />
+        </svg>
+        <span class="reg-label">REG-02</span>
+      </div>
+      <div class="print-reg-mark reg-bl">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="10" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="16" y1="2" x2="16" y2="30" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="2" y1="16" x2="30" y2="16" stroke="#f4f1ea" stroke-width="1.2" />
+          <path d="M16 6 A10 10 0 0 1 26 16 L16 16 Z" fill="#f4f1ea" />
+          <path d="M6 16 A10 10 0 0 1 16 26 L16 16 Z" fill="#f4f1ea" />
+        </svg>
+        <span class="reg-label">REG-03</span>
+      </div>
+      <div class="print-reg-mark reg-br">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="10" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="16" y1="2" x2="16" y2="30" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="2" y1="16" x2="30" y2="16" stroke="#f4f1ea" stroke-width="1.2" />
+          <path d="M16 6 A10 10 0 0 0 6 16 L16 16 Z" fill="#f4f1ea" />
+          <path d="M26 16 A10 10 0 0 0 16 26 L16 16 Z" fill="#f4f1ea" />
+        </svg>
+        <span class="reg-label">REG-04</span>
+      </div>
+
+      <!-- Typographic Artefacts: Press Trim Corner Crop Marks -->
+      <div class="crop-mark crop-tl"></div>
+      <div class="crop-mark crop-tr"></div>
+      <div class="crop-mark crop-bl"></div>
+      <div class="crop-mark crop-br"></div>
+
+      <!-- Typographic Artefacts: CMYK & Density Step Calibration Bar -->
+      <div class="print-calibration-strip" id="print-calibration-strip">
+        <div class="cmyk-swatches">
+          <div class="cmyk-chip chip-c" title="Cyan 100%"></div>
+          <div class="cmyk-chip chip-m" title="Magenta 100%"></div>
+          <div class="cmyk-chip chip-y" title="Yellow 100%"></div>
+          <div class="cmyk-chip chip-k" title="Black 100%"></div>
+          <div class="cmyk-chip chip-80" title="Screen 80%"></div>
+          <div class="cmyk-chip chip-50" title="Screen 50%"></div>
+          <div class="cmyk-chip chip-20" title="Screen 20%"></div>
+        </div>
+        <div class="calibration-slug">
+          <span>PRINT PROOF // COLOR BAL: PASS</span>
+          <span>SCREEN: 85 LPI // DENS: 1.48</span>
+          <span>BLEED: +3.0mm // REG: 0.05mm</span>
+        </div>
+      </div>
+
+      <!-- Sparkle Stars (Background Fill) -->
+      <div class="alert-sparkle star-tl">
+        <img src="textures/sparkle_star.svg" alt="Star">
+      </div>
+      <div class="alert-sparkle star-tr">
+        <img src="textures/sparkle_star.svg" alt="Star">
+      </div>
+
+      <!-- Ringed Planet (Saturn) Sticker -->
+      <div class="alert-planet">
+        <img src="textures/ringed_planet.svg" alt="Planet">
+      </div>
+
+      <!-- Engraved Rock-On Hand Sticker with Torn Paper Border (User Reference Art) -->
+      <div class="engraved-sticker sticker-hand" id="sticker-rock-hand">
+        <img src="textures/sticker_engraved_hand.png" alt="Rock On Hand">
+      </div>
+
+      <!-- Engraved Fountain Pen Sticker with Torn Paper Border (User Reference Art) -->
+      <div class="engraved-sticker sticker-pen" id="sticker-fountain-pen">
+        <img src="textures/sticker_engraved_pen.png" alt="Fountain Pen">
+      </div>
+    </div>
+
+    <!-- Layer 0.8: Big Brutalist Masked Combo Alert Background Layer (Behind 3D Canvas - Transient Alert Only) -->
+    <div id="brutalist-alert-bg" class="brutalist-alert brutalist-alert-bg hidden">
+      <div class="alert-poster-tint"></div>
+      <div class="alert-sand-grain"></div>
+
+      <!-- Top-Left Barcode (Image 2 Reference Style) -->
+      <div class="alert-barcode-box alert-poster-barcode">
+        <img src="textures/editorial_barcode.svg" alt="Barcode" class="alert-barcode-img">
+      </div>
+
+      <!-- Sparkle Stars (Image 2 Reference Style) -->
+      <div class="alert-sparkle star-tl alert-poster-star">
+        <img src="textures/sparkle_star.svg" alt="Star">
+      </div>
+
+      <!-- Ringed Planet Saturn (Image 2 Reference Style) -->
+      <div class="alert-planet alert-poster-planet">
+        <img src="textures/ringed_planet.svg" alt="Planet">
+      </div>
+
+      <!-- Editorial Manifesto Paragraph (Bottom-Left, Image 2 Reference Style) -->
+      <div class="alert-manifesto-block">
+        <p class="manifesto-lead">ANARCHY COGNITION // VOL. 04</p>
+        <p class="manifesto-body">
+          THE SCHOLAR BEHIND THE POLYCARBONATE LENSES STARES FORWARD, HIS GAZE FIXED ON SOMETHING UNPROVEN, AS IF MEASURING BOTH DISTANCE AND FRAMED INTENTION. BEHIND THE GLASSES, THOUGHTS LINGER—CRITICAL OVERCLOCK, DEFIANCE, OR PURE SUPERIOR INTELLECT.
+        </p>
+        <div class="manifesto-slug">
+          <span>PLATE: #AGY-2026-OFFSET</span>
+          <span>SCREEN: 85 LPI</span>
+          <span>BLEED: +3.0mm</span>
+        </div>
+        <div class="manifesto-rule"></div>
+      </div>
+
+      <!-- Giant Stacked Brutalist Letters (Solid Fill Behind Emoji - Almost Fullscreen) -->
+      <div class="alert-letters-column alert-fill-column" id="alert-letters-bg">
+        <span class="alert-char">R</span>
+        <span class="alert-char">E</span>
+        <span class="alert-char">A</span>
+        <span class="alert-char">L</span>
+      </div>
+    </div>
+
+    <!-- Layer 1: 3D Three.js Scene (Nerd Emoji with Gaze Tracking, Idle Physics & Directional Recoil) -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Layer 1.2: Big Brutalist Masked Combo Alert Foreground Layer (In Front of 3D Canvas - Transient Alert Only) -->
+    <div id="brutalist-alert-fg" class="brutalist-alert brutalist-alert-fg hidden">
+      <!-- Giant Stacked Brutalist Letters (Hollow Contour Stroke In Front of Emoji) -->
+      <div class="alert-letters-column alert-stroke-column" id="alert-letters-fg">
+        <span class="alert-char">R</span>
+        <span class="alert-char">E</span>
+        <span class="alert-char">A</span>
+        <span class="alert-char">L</span>
+      </div>
+    </div>
+
+    <!-- Layer 2: Hit Sparks, Damage Numbers, Slash Blades & Comic Sound FX -->
+    <div id="fx-container" class="fx-container"></div>
+
+    <!-- Fighting Game Match Clock (Top-Left, Authentic Image 2 Origami Battle Banner) -->
+    <div id="clock-widget" class="clock-banner origami-banner tier-0">
+      <div class="banner-body">
+        <!-- Crisp SVG Origami Chevrons (Attached to Left Edge) -->
+        <svg class="origami-chevrons-svg" viewBox="0 0 32 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="12,2 30,2 18,14 0,14" fill="#000000" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="miter"/>
+          <polygon points="8,15 26,15 14,27 0,27" fill="#e11d48" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="miter"/>
+          <polygon points="12,28 30,28 18,40 0,40" fill="#000000" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="miter"/>
+        </svg>
+
+        <div class="clock-header">
+          <span class="round-badge" id="clock-round-badge">ROUND 1</span>
+          <span class="clock-tag" id="clock-status-tag">MATCH TIME</span>
+        </div>
+        <div class="clock-time-row">
+          <span id="clock-time" class="clock-time">00:00:00</span>
+        </div>
+        <div id="clock-date" class="clock-date">SATURDAY // 21 NOV 2026</div>
+
+        <!-- Crisp SVG Folded Paper Tab (Top-Right Corner) -->
+        <svg class="origami-tab-svg" viewBox="0 0 20 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="0,0 18,0 4,20" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-linejoin="miter"/>
+        </svg>
+
+        <!-- Ripped Street Masking Tape -->
+        <div class="duct-tape-strip tape-corner-tr"></div>
+      </div>
+    </div>
+
+    <!-- Evolving Fighting Game Combo HUD (Top-Right, Image 2 + Image 3 + Image 4 Evolution) -->
+    <div id="combo-hud" class="combo-hud">
+      <!-- Evolving Combo Banner -->
+      <div class="combo-banner origami-banner tier-0" id="combo-banner">
+        <!-- HEET Flaming Crown (Image 4 Reference - blazes at Tier 3+) -->
+        <div class="heet-flame-crown hidden" id="heet-flame-crown">
+          <img src="textures/heet_icon_clean.png" alt="HEET" class="heet-crown-img">
+        </div>
+
+        <!-- Warning Alert Badge (Image 3 Reference - pops at Tier 4+) -->
+        <div class="combo-alert-badge hidden" id="combo-alert-badge">!</div>
+
+        <div class="banner-body">
+          <!-- Crisp SVG Origami Chevrons (Left Side) -->
+          <svg class="origami-chevrons-svg" viewBox="0 0 32 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="12,2 30,2 18,14 0,14" fill="#000000" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="miter"/>
+            <polygon points="8,15 26,15 14,27 0,27" fill="var(--tier-accent)" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="miter"/>
+            <polygon points="12,28 30,28 18,40 0,40" fill="#000000" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="miter"/>
+          </svg>
+
+          <div class="combo-rank" id="combo-rank">CLICK TO FIGHT!</div>
+          <div class="combo-main">
+            <span class="combo-num" id="combo-num">0</span>
+            <span class="combo-hits-suffix">HITS</span>
+          </div>
+          <!-- Evolving Styled Combo Meter / Duration Bar (Green to Red) -->
+          <div class="combo-meter-box">
+            <div class="combo-meter-header">
+              <span class="meter-title">COMBO DURATION</span>
+              <span class="meter-val" id="combo-timer-val">READY</span>
+            </div>
+            <div class="combo-timer-track" id="combo-timer-track">
+              <!-- Segmented 10-pip arcade tick dividers -->
+              <div class="timer-segment-grid">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="combo-timer-fill" id="combo-timer-fill">
+                <div class="timer-spark-head"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Crisp SVG Folded Paper Tab (Top-Right Corner) -->
+          <svg class="origami-tab-svg" viewBox="0 0 20 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="0,0 18,0 4,20" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-linejoin="miter"/>
+          </svg>
+
+          <!-- Ripped Street Masking Tape -->
+          <div class="duct-tape-strip tape-corner-bl"></div>
+        </div>
+      </div>
+
+      <!-- Total Score Card with Rank Badge (Matches Slanted Origami Aesthetic) -->
+      <div class="total-score-card">
+        <span class="score-icon">•</span>
+        <span class="score-count" id="total-iq-count">130</span>
+        <span class="score-label">IQ</span>
+        <span class="score-divider">/</span>
+        <span class="score-icon">*</span>
+        <span class="score-count" id="total-hits-count">0</span>
+        <span class="score-label">POKES</span>
+        <span class="score-rank-badge" id="score-rank-badge">NOVICE GEEK</span>
+      </div>
+    </div>
+
+    <!-- Comic Speech Bubble (Image 3 Reference Style - Clean Aligned Architecture) -->
+    <div id="comic-bubble" class="comic-bubble hidden">
+      <div class="bubble-alert-badge">
+        <div class="badge-starburst"></div>
+        <div class="badge-shield">!</div>
+      </div>
+      <div class="bubble-inner">
+        <div class="bubble-tier-label" id="bubble-tier">COMBO UPGRADE!</div>
+        <div class="bubble-quote" id="bubble-quote">OW! Cease this unprovoked kinetic assault!</div>
+      </div>
+      <div class="bubble-tail"></div>
+    </div>
+
+    <!-- Fullscreen Slash Ribbon (Milestone Cut-In FX) -->
+    <div id="slash-cutin" class="slash-cutin hidden">
+      <div class="cutin-ribbon">
+        <span class="cutin-text" id="cutin-text">CRITICAL INTELLECT!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unobtrusive Settings Gear Button (Bottom-Right) -->
+  <button id="btn-settings" class="btn-settings" title="Settings (H)">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+      <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.44.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+    </svg>
+  </button>
+
+  <!-- Minimal Settings Drawer -->
+  <div class="settings-drawer hidden" id="settings-drawer">
+    <div class="drawer-header">
+      <span class="drawer-title">NERD FIGHT CONFIG</span>
+      <button class="drawer-close" id="btn-close-drawer">X</button>
+    </div>
+    <div class="drawer-scroll">
+      <div class="drawer-group">
+        <label class="drawer-label">COLOR THEME & AESTHETIC</label>
+        <select class="drawer-select" id="cfg-theme">
+          <option value="0">Paper Punk & Street (Hot Pink / Newsprint)</option>
+          <option value="1">Persona Rebel (Crimson / Obsidian)</option>
+          <option value="2">Cyber Neon Arcade (Cyan / Yellow)</option>
+          <option value="3">HEET Edgy Punk (Hot Pink / Black)</option>
+          <option value="4">Acid Manga 90s (Emerald / Acid Yellow)</option>
+          <option value="5">Gold Heavyweight Champion</option>
+          <option value="6">Monochrome Manga (High Contrast Ink)</option>
+        </select>
+      </div>
+
+      <div class="drawer-group">
+        <label class="drawer-label">VFX PROGRESSION MODE</label>
+        <select class="drawer-select" id="cfg-vfx-mode">
+          <option value="progressive">Progressive Combo (Gradually Appears)</option>
+          <option value="always">Always Display All VFX</option>
+        </select>
+      </div>
+
+      <div class="drawer-group">
+        <div class="slider-row">
+          <label class="drawer-label">VERTICAL POSITION</label>
+          <span class="slider-val" id="lbl-voffset">-30%</span>
+        </div>
+        <input type="range" class="drawer-slider" id="cfg-voffset" min="-100" max="100" step="5" value="-30">
+      </div>
+
+      <div class="drawer-group">
+        <div class="slider-row">
+          <label class="drawer-label">MOUSE GAZE TRACKING</label>
+          <span class="slider-val" id="lbl-tracking">100%</span>
+        </div>
+        <input type="range" class="drawer-slider" id="cfg-tracking" min="0" max="200" step="5" value="100">
+      </div>
+
+      <div class="drawer-group">
+        <div class="slider-row">
+          <label class="drawer-label">CLICK BOUNCE ELASTICITY</label>
+          <span class="slider-val" id="lbl-bounce">100%</span>
+        </div>
+        <input type="range" class="drawer-slider" id="cfg-bounce" min="20" max="180" step="5" value="100">
+      </div>
+
+      <div class="drawer-group checkbox-row">
+        <label class="drawer-label" for="cfg-clock">SHOW MATCH CLOCK</label>
+        <input type="checkbox" id="cfg-clock" checked>
+      </div>
+
+      <div class="drawer-group checkbox-row">
+        <label class="drawer-label" for="cfg-combo">SHOW COMBO HUD</label>
+        <input type="checkbox" id="cfg-combo" checked>
+      </div>
+
+      <div class="drawer-group checkbox-row">
+        <label class="drawer-label" for="cfg-shake">SCREEN SHAKE ON HITS</label>
+        <input type="checkbox" id="cfg-shake" checked>
+      </div>
+
+      <div class="drawer-group checkbox-row">
+        <label class="drawer-label" for="cfg-clock24">24-HOUR FORMAT</label>
+        <input type="checkbox" id="cfg-clock24" checked>
+      </div>
+
+      <div class="drawer-group checkbox-row">
+        <label class="drawer-label" for="cfg-audio">AUDIO REACTIVITY</label>
+        <input type="checkbox" id="cfg-audio" checked>
+      </div>
+
+      <div class="drawer-hint">
+        <strong>Click or Space</strong>: Punch emoji & build combos!<br>
+        <strong>[H]</strong>: Toggle this menu · <strong>[T]</strong>: Cycle themes
+      </div>
+    </div>
+  </div>
+
+  <!-- Procedural Torn Paper Edge Filters (SVG Displacement Engine) -->
+  <svg style="position: absolute; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
+    <defs>
+      <!-- Heavy Fibrous Torn Paper Edge Filter -->
+      <filter id="torn-paper-filter" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="4" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Micro Deckled Paper Border Filter -->
+      <filter id="deckle-edge-filter" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.10" numOctaves="3" seed="15" result="microNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="microNoise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Ripped Tape Edge Filter -->
+      <filter id="tape-rip-filter" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="33" result="tapeNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="tapeNoise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Primary Wallpaper Logic -->
+  <script src="wallpaper.js"></script>
+</body>
+</html>

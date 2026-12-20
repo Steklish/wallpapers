@@ -1,0 +1,449 @@
+{
+  "title": "Default Parallax • Multi-Plane Botanical",
+  "description": "Multi-plane cinematic parallax wallpaper composed from base, midground, foreground, and vignette layers, overlaid with tactile noise grain and screen damage textures.",
+  "type": "web",
+  "file": "index.html",
+  "preview": "thumbnail.png",
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "parallaxIntensity": {
+        "order": 0,
+        "text": "Parallax Movement Intensity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 250,
+        "value": 15,
+        "editable": true
+      },
+      "zoomScale": {
+        "order": 1,
+        "text": "Canvas Zoom Scale (%) [Room for Motion]",
+        "type": "slider",
+        "min": 105,
+        "max": 135,
+        "value": 110,
+        "editable": true
+      },
+      "smoothing": {
+        "order": 2,
+        "text": "Motion Inertia / Smoothing Factor",
+        "type": "slider",
+        "min": 0.02,
+        "max": 0.25,
+        "value": 0.03,
+        "editable": true,
+        "fraction": true,
+        "precision": 2
+      },
+      "maxTilt": {
+        "order": 3,
+        "text": "3D Perspective Tilt Angle (Degrees)",
+        "type": "slider",
+        "min": 0.0,
+        "max": 10.0,
+        "value": 3.0,
+        "editable": true,
+        "fraction": true,
+        "precision": 2
+      },
+      "noiseOpacity": {
+        "order": 4,
+        "text": "Noise Texture Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 49,
+        "editable": true
+      },
+      "edgeChroma": {
+        "order": 5,
+        "text": "Edge Chroma Dispersion (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 25,
+        "editable": true
+      },
+      "noiseBlendMode": {
+        "order": 6,
+        "text": "Noise Blend Mode",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          { "label": "Overlay (Recommended)", "value": "0" },
+          { "label": "Soft Light", "value": "1" },
+          { "label": "Screen", "value": "2" }
+        ]
+      },
+      "damageOpacity": {
+        "order": 7,
+        "text": "Screen Damage Scratches Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 7,
+        "editable": true
+      },
+      "damageStyle": {
+        "order": 8,
+        "text": "Screen Damage Texture Style",
+        "type": "combo",
+        "value": "1",
+        "options": [
+          { "label": "Dual Layer (Grunge + Micro Cracks)", "value": "0" },
+          { "label": "Grunge Fractures (JPG)", "value": "1" },
+          { "label": "Fine Micro-Cracks (PNG)", "value": "2" },
+          { "label": "Pristine (No Damage)", "value": "3" }
+        ]
+      },
+      "enableIdleFloat": {
+        "order": 9,
+        "text": "Idle Harmonic Float (Living Breathing Motion)",
+        "type": "bool",
+        "value": true
+      },
+      "idleFloatStrength": {
+        "order": 10,
+        "text": "Still Cursor Drifting Strength (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "enableCursorLight": {
+        "order": 11,
+        "text": "Cursor Reactive Specular Glow",
+        "type": "bool",
+        "value": false
+      },
+      "showCalibration": {
+        "order": 12,
+        "text": "Show Center 1:1 Alignment Crosshairs",
+        "type": "bool",
+        "value": false
+      },
+      "backGlowIntensity": {
+        "order": 13,
+        "text": "Back Layer Deep Glow (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "fogIntensity": {
+        "order": 14,
+        "text": "Volumetric Back Fog Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "fogColor": {
+        "order": 15,
+        "text": "Back Fog Color",
+        "type": "color",
+        "value": "0.66 1.0 0.28"
+      },
+      "particlesOpacity": {
+        "order": 16,
+        "text": "Particles Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "particlesColor": {
+        "order": 17,
+        "text": "Particles Color",
+        "type": "color",
+        "value": "0.66 1.0 0.28"
+      },
+      "backDriftSpeed": {
+        "order": 18,
+        "text": "Back Layer & Fog Movement Speed (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "backWarpStrength": {
+        "order": 19,
+        "text": "Back Layer Organic Warp (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "backLightColor": {
+        "order": 20,
+        "text": "Back Deep Glow & Bloom Color",
+        "type": "color",
+        "value": "0.66 1.0 0.28"
+      },
+      "cursorLightColor": {
+        "order": 21,
+        "text": "Cursor Specular Glow Color",
+        "type": "color",
+        "value": "0.92 1.0 0.92"
+      },
+      "showClock": {
+        "order": 22,
+        "text": "Show DarkReborn Clock (Behind 4th Layer)",
+        "type": "bool",
+        "value": true
+      },
+      "clockOpacity": {
+        "order": 23,
+        "text": "Clock Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 90,
+        "editable": true
+      },
+      "clockX": {
+        "order": 24,
+        "text": "Clock Position X (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 50,
+        "editable": true,
+        "fraction": true,
+        "precision": 1
+      },
+      "clockY": {
+        "order": 25,
+        "text": "Clock Position Y (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 48,
+        "editable": true,
+        "fraction": true,
+        "precision": 1
+      },
+      "clockScale": {
+        "order": 26,
+        "text": "Clock Scale (%)",
+        "type": "slider",
+        "min": 50,
+        "max": 180,
+        "value": 100,
+        "editable": true
+      },
+      "showGeoVines": {
+        "order": 27,
+        "text": "Show Brutalist Glitch Geometry",
+        "type": "bool",
+        "value": true
+      },
+      "geoVinesOpacity": {
+        "order": 28,
+        "text": "Geometry Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 150,
+        "value": 75,
+        "editable": true
+      },
+      "geoVinesX": {
+        "order": 29,
+        "text": "Geometry Position X (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 50,
+        "editable": true,
+        "fraction": true,
+        "precision": 1
+      },
+      "geoVinesY": {
+        "order": 30,
+        "text": "Geometry Position Y (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 50,
+        "editable": true,
+        "fraction": true,
+        "precision": 1
+      },
+      "geoVinesScale": {
+        "order": 31,
+        "text": "Geometry Scale (%)",
+        "type": "slider",
+        "min": 40,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "geoColor": {
+        "order": 32,
+        "text": "Geometry Color",
+        "type": "color",
+        "value": "0.66 1.0 0.28"
+      },
+      "geoSpeed": {
+        "order": 33,
+        "text": "Geometry Animation Speed (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 250,
+        "value": 100,
+        "editable": true
+      },
+      "geoDensity": {
+        "order": 34,
+        "text": "Geometry Density (%)",
+        "type": "slider",
+        "min": 20,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "geoLineWidth": {
+        "order": 35,
+        "text": "Geometry Line Thickness (px)",
+        "type": "slider",
+        "min": 0.5,
+        "max": 4.0,
+        "value": 1.4,
+        "editable": true,
+        "fraction": true,
+        "precision": 1
+      },
+      "geoGlitchAmount": {
+        "order": 36,
+        "text": "Geometry Glitch & Pixel-Sort (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "clockColor": {
+        "order": 37,
+        "text": "Clock Text Color",
+        "type": "color",
+        "value": "0.92 0.96 0.88"
+      },
+      "clockSecColor": {
+        "order": 38,
+        "text": "Clock Seconds & Glow Color",
+        "type": "color",
+        "value": "0.66 1.0 0.28"
+      },
+      "showClockBack": {
+        "order": 39,
+        "text": "Show Back Clock Duplicate",
+        "type": "bool",
+        "value": true
+      },
+      "clockBackOpacity": {
+        "order": 40,
+        "text": "Back Clock Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 55,
+        "editable": true
+      },
+      "clockBackColor": {
+        "order": 41,
+        "text": "Back Clock Color",
+        "type": "color",
+        "value": "0.66 1.0 0.28"
+      },
+      "clockBackScale": {
+        "order": 42,
+        "text": "Back Clock Scale (% of Main)",
+        "type": "slider",
+        "min": 50,
+        "max": 200,
+        "value": 104,
+        "editable": true
+      },
+      "clockBackOffsetX": {
+        "order": 43,
+        "text": "Back Clock Offset X (px)",
+        "type": "slider",
+        "min": -150,
+        "max": 150,
+        "value": 8,
+        "editable": true
+      },
+      "clockBackOffsetY": {
+        "order": 44,
+        "text": "Back Clock Offset Y (px)",
+        "type": "slider",
+        "min": -150,
+        "max": 150,
+        "value": 6,
+        "editable": true
+      },
+      "clockBackOutlineOnly": {
+        "order": 45,
+        "text": "Back Clock Outline Only (Off = Solid Color)",
+        "type": "bool",
+        "value": true
+      },
+      "clockBackOutlineWidth": {
+        "order": 46,
+        "text": "Back Clock Outline Thickness (px)",
+        "type": "slider",
+        "min": 0.5,
+        "max": 6.0,
+        "value": 1.8,
+        "editable": true,
+        "fraction": true,
+        "precision": 1
+      },
+      "clockBackLetterSpacing": {
+        "order": 47,
+        "text": "Back Clock Character Spacing Offset (px)",
+        "type": "slider",
+        "min": -20,
+        "max": 60,
+        "value": 0,
+        "editable": true
+      },
+      "clockBackBlur": {
+        "order": 48,
+        "text": "Back Clock Blur (px)",
+        "type": "slider",
+        "min": 0.0,
+        "max": 20.0,
+        "value": 0.0,
+        "editable": true,
+        "fraction": true,
+        "precision": 1
+      },
+      "clockBackBlendMode": {
+        "order": 49,
+        "text": "Back Clock Blend Mode",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          { "label": "Normal", "value": "0" },
+          { "label": "Screen", "value": "1" },
+          { "label": "Overlay", "value": "2" },
+          { "label": "Soft Light", "value": "3" }
+        ]
+      },
+      "clockBackShowSub": {
+        "order": 50,
+        "text": "Back Clock Show Date & Seconds",
+        "type": "bool",
+        "value": true
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>body { margin: 0; background: #080310; overflow: hidden; }</style>
+  <script src="libs/three.min.js"></script>
+  <script src="libs/DRACOLoader.js"></script>
+  <script src="libs/GLTFLoader.js"></script>
+</head>
+<body>
+  <script>
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0e0618);
+    const camera = new THREE.PerspectiveCamera(45, 1000 / 500, 0.1, 100);
+    camera.position.set(0, 0, 4);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(1000, 500);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+    document.body.appendChild(renderer.domElement);
+
+    const amb = new THREE.AmbientLight(0xffffff, 2.5);
+    scene.add(amb);
+    const dir = new THREE.DirectionalLight(0xffffff, 1.5);
+    dir.position.set(2, 4, 5);
+    scene.add(dir);
+
+    const draco = new THREE.DRACOLoader();
+    draco.setDecoderPath('libs/draco/');
+    const loader = new THREE.GLTFLoader();
+    loader.setDRACOLoader(draco);
+
+    loader.load('model/eye_textured_optimized.glb', (gltf) => {
+      let irisTex = null;
+      gltf.scene.traverse(child => {
+        if (child.isMesh && child.material && child.material.map) {
+          irisTex = child.material.map;
+        }
+      });
+
+      // Left: Cleareye only
+      const leftScene = gltf.scene.clone();
+      leftScene.position.set(-1.4, 0, 0);
+      leftScene.traverse(child => {
+        if (child.isMesh) {
+          if (child.material.name === 'Cleareye') {
+            child.material = new THREE.MeshStandardMaterial({
+              map: irisTex,
+              color: 0xffffff,
+              roughness: 0.2,
+              metalness: 0.05
+            });
+            child.visible = true;
+          } else {
+            child.visible = false;
+          }
+        }
+      });
+      scene.add(leftScene);
+
+      // Right: Cornea only
+      const rightScene = gltf.scene.clone();
+      rightScene.position.set(1.4, 0, 0);
+      rightScene.traverse(child => {
+        if (child.isMesh) {
+          if (child.material.name === 'Cornea') {
+            child.material = new THREE.MeshStandardMaterial({
+              map: irisTex,
+              color: 0xffffff,
+              roughness: 0.2,
+              metalness: 0.05
+            });
+            child.visible = true;
+          } else {
+            child.visible = false;
+          }
+        }
+      });
+      scene.add(rightScene);
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(() => {
+        renderer.render(scene, camera);
+        const dataUrl = renderer.domElement.toDataURL('image/png');
+        fetch('/save_snapshot', { method: 'POST', body: dataUrl });
+      });
+    });
+  </script>
+</body>
+</html>

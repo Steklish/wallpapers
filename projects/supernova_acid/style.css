@@ -1,0 +1,1152 @@
+/* =========================================================================
+   SUPERNOVA ACID CHRONOMETER • STYLESHEET
+   Aesthetic: Neo-Acid Gothic, Celestial Astrolabe, Museum Glass Damage FX
+   ========================================================================= */
+
+@font-face {
+  font-family: 'Dark Reborn';
+  src: url('fonts/DarkReborn-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Novelist Display';
+  src: url('fonts/Novelist_free.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================================================
+   COLOR PALETTES & THEME DEFINITIONS
+   ========================================================================= */
+:root {
+  --font-hero: 'Dark Reborn', 'Cinzel Decorative', 'Georgia', serif;
+  --font-serif: 'Novelist Display', 'Cinzel', 'Times New Roman', serif;
+  --font-mono: 'Consolas', 'Cascadia Code', 'Courier New', monospace;
+
+  /* Global Transition timing */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Default Glow & Shadow Variables (Dark Drop Shadow default) */
+  --element-glow-filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.95)) drop-shadow(0 2px 4px #000);
+  --element-text-shadow: 0 4px 12px rgba(0, 0, 0, 0.95);
+  --element-box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+  --text-gradient-top: var(--accent-primary);
+}
+
+/* Glow & Shadow Modes:
+   1. Match Element Color (no white underglow, rich saturated glow)
+   2. Dark Drop Shadow (chiseled dark shadows, zero neon glow)
+   3. Clean (No glow or shadow) */
+body.glow-match {
+  --element-glow-filter: drop-shadow(0 0 14px var(--accent-primary));
+  --element-text-shadow: 0 0 10px var(--accent-primary);
+  --element-box-shadow: 0 0 12px var(--accent-dim);
+  --text-gradient-top: var(--accent-primary);
+}
+
+body.glow-shadow {
+  --element-glow-filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.95)) drop-shadow(0 2px 4px #000);
+  --element-text-shadow: 0 4px 12px rgba(0, 0, 0, 0.95);
+  --element-box-shadow: 0 6px 18px rgba(0, 0, 0, 0.85);
+  --text-gradient-top: var(--accent-primary);
+}
+
+body.glow-none {
+  --element-glow-filter: none;
+  --element-text-shadow: none;
+  --element-box-shadow: none;
+  --text-gradient-top: var(--accent-primary);
+}
+
+/* 1. Supernova Gold (Reference Target Palette) */
+body.theme-gold {
+  --accent-primary: #d4a366;
+  --accent-bright: #fff4de;
+  --accent-mid: #caa068;
+  --accent-dark: #7d5423;
+  --accent-dim: rgba(212, 163, 102, 0.16);
+  --accent-glow: rgba(212, 163, 102, 0.55);
+  --accent-faint: rgba(212, 163, 102, 0.08);
+  --bg-deep: #080706;
+  --card-bg: rgba(14, 12, 10, 0.68);
+  --card-border: rgba(212, 163, 102, 0.28);
+  --crosshair-color: rgba(212, 163, 102, 0.35);
+}
+
+/* 2. Acid Emerald */
+body.theme-emerald {
+  --accent-primary: #00ff88;
+  --accent-bright: #e4fff2;
+  --accent-mid: #00d970;
+  --accent-dark: #005026;
+  --accent-dim: rgba(0, 255, 136, 0.16);
+  --accent-glow: rgba(0, 255, 136, 0.55);
+  --accent-faint: rgba(0, 255, 136, 0.08);
+  --bg-deep: #040906;
+  --card-bg: rgba(8, 16, 11, 0.68);
+  --card-border: rgba(0, 255, 136, 0.28);
+  --crosshair-color: rgba(0, 255, 136, 0.35);
+}
+
+/* 3. Crimson Eclipse */
+body.theme-crimson {
+  --accent-primary: #ff3b56;
+  --accent-bright: #ffe6ea;
+  --accent-mid: #d9253f;
+  --accent-dark: #660012;
+  --accent-dim: rgba(255, 59, 86, 0.16);
+  --accent-glow: rgba(255, 59, 86, 0.55);
+  --accent-faint: rgba(255, 59, 86, 0.08);
+  --bg-deep: #090405;
+  --card-bg: rgba(18, 9, 11, 0.68);
+  --card-border: rgba(255, 59, 86, 0.28);
+  --crosshair-color: rgba(255, 59, 86, 0.35);
+}
+
+/* 4. Astral Cyan */
+body.theme-cyan {
+  --accent-primary: #00e5ff;
+  --accent-bright: #e0fbff;
+  --accent-mid: #00b8cc;
+  --accent-dark: #004b54;
+  --accent-dim: rgba(0, 229, 255, 0.16);
+  --accent-glow: rgba(0, 229, 255, 0.55);
+  --accent-faint: rgba(0, 229, 255, 0.08);
+  --bg-deep: #04080b;
+  --card-bg: rgba(8, 15, 20, 0.68);
+  --card-border: rgba(0, 229, 255, 0.28);
+  --crosshair-color: rgba(0, 229, 255, 0.35);
+}
+
+/* 5. Silver Monolith */
+body.theme-monolith {
+  --accent-primary: #e2e2e2;
+  --accent-bright: #ffffff;
+  --accent-mid: #adadad;
+  --accent-dark: #474747;
+  --accent-dim: rgba(226, 226, 226, 0.16);
+  --accent-glow: rgba(240, 240, 240, 0.45);
+  --accent-faint: rgba(226, 226, 226, 0.08);
+  --bg-deep: #080808;
+  --card-bg: rgba(15, 15, 15, 0.68);
+  --card-border: rgba(226, 226, 226, 0.28);
+  --crosshair-color: rgba(226, 226, 226, 0.35);
+}
+
+/* 6. Cyber Amber */
+body.theme-amber {
+  --accent-primary: #ffaa00;
+  --accent-bright: #fff5db;
+  --accent-mid: #d98200;
+  --accent-dark: #663d00;
+  --accent-dim: rgba(255, 170, 0, 0.16);
+  --accent-glow: rgba(255, 170, 0, 0.55);
+  --accent-faint: rgba(255, 170, 0, 0.08);
+  --bg-deep: #0a0703;
+  --card-bg: rgba(18, 13, 7, 0.68);
+  --card-border: rgba(255, 170, 0, 0.28);
+  --crosshair-color: rgba(255, 170, 0, 0.35);
+}
+
+/* =========================================================================
+   BASE RESET & VIEWPORT
+   ========================================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  color: var(--accent-primary);
+  font-family: var(--font-serif);
+  cursor: crosshair;
+}
+
+/* 3D Perspective Stage */
+.viewport-3d {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  perspective: 1300px;
+  perspective-origin: 50% 50%;
+  background: radial-gradient(circle at 50% 45%, #15120e 0%, var(--bg-deep) 75%);
+}
+
+.scene-3d {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Common Parallax Layer Base */
+.parallax-layer {
+  position: absolute;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* =========================================================================
+   LAYER 0: CELESTIAL ASTROLABE CANVAS
+   ========================================================================= */
+.layer-deep-canvas {
+  top: -6%;
+  left: -6%;
+  width: 112%;
+  height: 112%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* =========================================================================
+   LAYER 1: DEEP DAMAGE TEXTURE (Scratches behind typography)
+   ========================================================================= */
+.layer-damage-deep {
+  top: -8%;
+  left: -8%;
+  width: 116%;
+  height: 116%;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url('textures/screen_damage.jpg');
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: screen;
+  opacity: 0.30;
+  filter: contrast(115%) brightness(95%);
+  transition: opacity 0.3s ease;
+}
+
+/* =========================================================================
+   LAYER 2: CELESTIAL AXIS & SUPERNOVA COMPASS ROSE
+   ========================================================================= */
+.layer-celestial-axis {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Horizontal Hairline Axis passing behind the Big Clock */
+.axis-line-h {
+  position: absolute;
+  top: 45%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--crosshair-color) 15%,
+    var(--accent-primary) 50%,
+    var(--crosshair-color) 85%,
+    transparent 100%
+  );
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 3.5rem;
+  box-sizing: border-box;
+}
+
+.axis-line-h::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 100%;
+  height: 7px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent-primary) 0px,
+    var(--accent-primary) 1px,
+    transparent 1px,
+    transparent 32px
+  );
+  opacity: 0.3;
+}
+
+.coord-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--accent-mid);
+  opacity: 0.75;
+  text-shadow: var(--element-text-shadow);
+  transform: translateY(-14px);
+}
+
+/* SVG Supernova Compass Emblem */
+.supernova-emblem {
+  position: absolute;
+  top: calc(45% - 210px);
+  left: calc(50% - 210px);
+  width: 420px;
+  height: 420px;
+  color: var(--accent-primary);
+  filter: var(--element-glow-filter);
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+.emblem-group {
+  transform-origin: 200px 200px;
+  animation: emblemSlowRotate 120s linear infinite;
+}
+
+@keyframes emblemSlowRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.radiant-spikes-primary {
+  filter: var(--element-glow-filter);
+}
+
+.flame-wing-left, .flame-wing-right {
+  transition: transform 0.4s ease;
+}
+
+/* =========================================================================
+   LAYER 3: MAIN TYPOGRAPHIC HUB
+   ========================================================================= */
+.layer-typography {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.2rem 3.5rem;
+  box-sizing: border-box;
+}
+
+/* TOP METADATA & SUBTITLE BAR */
+.acid-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--accent-faint);
+  padding-bottom: 0.9rem;
+}
+
+.acid-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-bright);
+}
+
+.kanji-title {
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'MS PMincho', serif;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--accent-primary);
+  text-shadow: var(--element-text-shadow);
+}
+
+.spec-label {
+  font-family: var(--font-hero);
+  font-size: 0.88rem;
+  letter-spacing: 0.25em;
+  color: var(--accent-primary);
+}
+
+.cross-icon {
+  color: var(--accent-mid);
+  font-size: 1.1rem;
+}
+
+.bullet {
+  color: var(--accent-dark);
+}
+
+.ephemeris-meta {
+  display: flex;
+  gap: 1.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-mid);
+}
+
+.meta-item .k {
+  color: var(--accent-dark);
+  margin-right: 0.35rem;
+}
+
+/* =========================================================================
+   HERO TYPOGRAPHY: THE BIG CLOCK & DAY OF THE WEEK
+   ========================================================================= */
+.acid-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: -1.5rem;
+}
+
+.hero-frame-decor {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  width: 70%;
+  max-width: 900px;
+  color: var(--accent-mid);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  opacity: 0.7;
+}
+
+.decor-top { margin-bottom: 0.5rem; }
+.decor-bottom { margin-top: 0.8rem; }
+
+.line-wing {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+}
+
+.glyph-flourish {
+  white-space: nowrap;
+  text-shadow: var(--element-text-shadow);
+}
+
+/* THE BIG CLOCK LABEL */
+.big-clock-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0.2rem 0;
+  cursor: default;
+}
+
+.dark-reborn-text {
+  font-family: var(--font-hero);
+  letter-spacing: 0.04em;
+  background: linear-gradient(
+    180deg,
+    var(--text-gradient-top) 0%,
+    var(--accent-primary) 35%,
+    var(--accent-mid) 70%,
+    var(--accent-dark) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: var(--element-glow-filter);
+}
+
+.big-clock {
+  font-size: clamp(5.2rem, 11.2vw, 10.5rem);
+  line-height: 0.95;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem;
+  font-weight: normal;
+  text-align: center;
+}
+
+.clock-digits {
+  display: inline-block;
+  min-width: 1.15ch;
+  text-align: center;
+}
+
+.clock-separator {
+  display: inline-block;
+  opacity: 0.85;
+  margin: 0 0.08ch;
+  animation: separatorBlink 2s ease-in-out infinite;
+  transform: translateY(-0.06em);
+}
+
+@keyframes separatorBlink {
+  0%, 100% { opacity: 0.95; filter: var(--element-glow-filter); }
+  50% { opacity: 0.35; filter: none; }
+}
+
+.seconds-digits {
+  font-size: 0.72em;
+  opacity: 0.9;
+  min-width: 1.1ch;
+}
+
+/* Millisecond Progress Line */
+.clock-millisecond-track {
+  width: 82%;
+  height: 2px;
+  background: var(--accent-faint);
+  margin-top: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ms-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent-primary), var(--text-gradient-top));
+  box-shadow: var(--element-box-shadow);
+}
+
+/* DAY OF THE WEEK ROW */
+.hero-day-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 0.2rem;
+}
+
+.day-of-week {
+  font-size: clamp(1.8rem, 3.8vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.thorn-arrow {
+  color: var(--accent-mid);
+  font-size: 1.4rem;
+  opacity: 0.75;
+  text-shadow: var(--element-text-shadow);
+}
+
+/* FULL DATE ROW */
+.hero-date-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.24em;
+  color: var(--accent-primary);
+  margin-top: 0.4rem;
+}
+
+.full-date-display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  text-shadow: var(--element-text-shadow);
+}
+  font-family: var(--font-serif);
+  font-weight: 500;
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.astro-sign {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-mid);
+}
+
+.gothic-dagger {
+  color: var(--accent-primary);
+  font-size: 1rem;
+}
+
+.dot-sep {
+  color: var(--accent-dark);
+}
+
+/* =========================================================================
+   LOWER ROW: ACID CALENDAR & CELESTIAL TELEMETRY
+   ========================================================================= */
+.acid-widgets-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2.5rem;
+  width: 100%;
+}
+
+/* Universal Widget Box Framing */
+.acid-widget {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1.2rem 1.4rem;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65), inset 0 0 16px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.acid-widget:hover {
+  border-color: var(--accent-primary);
+  box-shadow: 0 8px 36px rgba(0, 0, 0, 0.75), 0 0 20px var(--accent-faint);
+}
+
+/* Acid Gothic Corner Markers */
+.acid-widget::before, .acid-widget::after {
+  content: '†';
+  position: absolute;
+  color: var(--accent-primary);
+  font-size: 0.75rem;
+  line-height: 1;
+  opacity: 0.85;
+}
+.acid-widget::before { top: 4px; left: 6px; }
+.acid-widget::after { bottom: 4px; right: 6px; }
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--accent-faint);
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.widget-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.widget-icon {
+  color: var(--accent-primary);
+  font-size: 0.95rem;
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+.widget-title {
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+}
+
+.widget-badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  padding: 2px 7px;
+  background: var(--accent-faint);
+  border: 1px solid var(--accent-dim);
+  color: var(--accent-bright);
+}
+
+.pulse-badge {
+  animation: badgePulse 3s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { border-color: var(--accent-dim); }
+  50% { border-color: var(--accent-primary); box-shadow: 0 0 8px var(--accent-glow); }
+}
+
+/* -------------------------------------------------------------------------
+   WIDGET 1: THE ACID CALENDAR
+   ------------------------------------------------------------------------- */
+.calendar-widget {
+  width: 340px;
+  min-width: 320px;
+}
+
+.calendar-days-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-mid);
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px dashed var(--accent-faint);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-day-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-hero);
+  font-size: 0.85rem;
+  color: var(--accent-bright);
+  border: 1px solid transparent;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.cal-day-cell.other-month {
+  color: var(--accent-dark);
+  opacity: 0.35;
+}
+
+.cal-day-cell.today {
+  border-color: var(--accent-primary);
+  background: var(--accent-dim);
+  box-shadow: var(--element-box-shadow);
+  font-weight: bold;
+}
+
+.cal-day-cell.today::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 4px;
+  height: 4px;
+  background: var(--accent-primary);
+  box-shadow: var(--element-box-shadow);
+}
+
+.widget-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.7rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--accent-faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-mid);
+}
+
+/* -------------------------------------------------------------------------
+   WIDGET 2: CELESTIAL TELEMETRY & SPECTRUM
+   ------------------------------------------------------------------------- */
+.telemetry-widget {
+  width: 380px;
+  min-width: 340px;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.telemetry-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-dark);
+  margin-bottom: 2px;
+}
+
+.t-val {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+  text-shadow: var(--element-text-shadow);
+}
+
+/* Waveform / Cadence Visualizer */
+.cadence-wave-container {
+  border-top: 1px dashed var(--accent-faint);
+  padding-top: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.wave-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-mid);
+  margin-bottom: 0.4rem;
+}
+
+.cadence-spectrum-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 38px;
+  width: 100%;
+}
+
+.spectrum-bar {
+  flex: 1;
+  background: linear-gradient(180deg, var(--accent-bright), var(--accent-primary), var(--accent-dark));
+  min-height: 2px;
+  border-radius: 1px;
+  opacity: 0.9;
+  will-change: height;
+}
+
+/* Now Playing Strip */
+.now-playing-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+  padding: 0.45rem 0.7rem;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--accent-faint);
+  font-size: 0.75rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.np-disc {
+  color: var(--accent-primary);
+  animation: npSpin 6s linear infinite;
+  display: inline-block;
+}
+
+@keyframes npSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.np-title {
+  color: var(--accent-bright);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.np-divider { color: var(--accent-dark); }
+.np-artist { color: var(--accent-mid); text-overflow: ellipsis; overflow: hidden; }
+
+/* =========================================================================
+   LAYER 4: FOREGROUND SURFACE DAMAGE TEXTURE (Scratches & Glass Dust)
+   ========================================================================= */
+.layer-damage-surface {
+  top: -8%;
+  left: -8%;
+  width: 116%;
+  height: 116%;
+  z-index: 5;
+  pointer-events: none;
+  background-image: url('textures/screen_damage_2.png');
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: screen;
+  opacity: 0.45;
+  filter: contrast(120%) brightness(100%);
+  transition: opacity 0.3s ease;
+}
+
+/* =========================================================================
+   STATIC FULLSCREEN NOISE & GRAIN OVERLAY (Screen-space, strictly no transform)
+   ========================================================================= */
+.screen-noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 80;
+  pointer-events: none;
+  background-image: url('textures/noise.png');
+  background-size: 420px 420px;
+  background-repeat: repeat;
+  mix-blend-mode: overlay; /* Changed from soft-light to overlay */
+  opacity: 0.28;
+  transform: none !important;
+  will-change: auto;
+  transition: opacity 0.3s ease;
+  animation: noiseJitter 0.3s steps(2) infinite;
+}
+
+@keyframes noiseJitter {
+  0% { background-position: 0px 0px; }
+  50% { background-position: -2px 1px; }
+  100% { background-position: 1px -2px; }
+}
+
+/* Also support legacy selector if referenced */
+.layer-noise {
+  mix-blend-mode: overlay;
+  transform: none !important;
+}
+
+/* =========================================================================
+   LAYER 6: DYNAMIC CURSOR SPECULAR LIGHT & LENS REFLECTION
+   ========================================================================= */
+.cursor-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.65;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    circle 550px at 50% 50%,
+    rgba(255, 240, 215, 0.12) 0%,
+    rgba(212, 163, 102, 0.05) 35%,
+    transparent 70%
+  );
+}
+
+/* =========================================================================
+   INTERACTIVE HUD / CONTROL PANEL
+   ========================================================================= */
+.hud-toggle-btn {
+  position: fixed;
+  top: 1.8rem;
+  right: 1.8rem;
+  z-index: 99;
+  width: 38px;
+  height: 38px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--accent-primary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+
+.hud-toggle-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-bright);
+  box-shadow: 0 0 16px var(--accent-glow);
+  transform: rotate(45deg);
+}
+
+.acid-hud {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 300px;
+  background: rgba(12, 10, 8, 0.95);
+  border: 1px solid var(--accent-dim);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 100;
+  padding: 0.75rem 0.95rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s var(--ease-cinematic), opacity 0.35s ease;
+  box-shadow: -8px 8px 32px rgba(0, 0, 0, 0.9);
+  overflow: hidden !important;
+  scrollbar-width: none !important;
+}
+
+.acid-hud::-webkit-scrollbar,
+.hud-body::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.acid-hud.hidden {
+  transform: translateX(115%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--accent-faint);
+  margin-bottom: 0.45rem;
+}
+
+.hud-title {
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+}
+
+.hud-close {
+  background: transparent;
+  border: none;
+  color: var(--accent-mid);
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.hud-close:hover { color: var(--accent-bright); }
+
+.hud-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  overflow: hidden !important;
+  scrollbar-width: none !important;
+}
+
+.hud-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.hud-label {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-mid);
+}
+
+.glow-buttons, .theme-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.blend-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.t-btn, .b-btn, .g-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--accent-faint);
+  color: var(--accent-mid);
+  padding: 3px 5px;
+  font-size: 0.62rem;
+  cursor: pointer;
+  text-align: center;
+  border-radius: 2px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.t-btn:hover, .t-btn.active,
+.b-btn:hover, .b-btn.active,
+.g-btn:hover, .g-btn.active {
+  background: var(--accent-dim);
+  border-color: var(--accent-primary);
+  color: var(--accent-bright);
+  box-shadow: 0 0 8px var(--accent-faint);
+}
+
+/* Compact Sliders */
+.hud-sliders-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.slider-row-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.slider-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slider-val {
+  font-family: var(--font-mono);
+  font-size: 0.60rem;
+  color: var(--accent-bright);
+}
+
+.hud-slider {
+  width: 100%;
+  height: 3px;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+  margin: 0;
+}
+
+.toggles-group-inline {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.2rem;
+  padding-top: 0.25rem;
+  border-top: 1px dashed var(--accent-faint);
+  margin-top: 0.1rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  color: var(--accent-bright);
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.hud-footer {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--accent-dark);
+  text-align: center;
+}
+
+.hud-footer kbd {
+  background: var(--accent-faint);
+  padding: 2px 6px;
+  border: 1px solid var(--accent-dim);
+  border-radius: 3px;
+  color: var(--accent-mid);
+}
+
+/* =========================================================================
+   RESPONSIVE SCALING FOR 1080p, 1440p, 4K DISPLAYS
+   ========================================================================= */
+@media (max-width: 1200px) {
+  .layer-typography {
+    padding: 1.5rem 2rem;
+  }
+  .acid-widgets-row {
+    gap: 1.5rem;
+  }
+  .calendar-widget { width: 290px; }
+  .telemetry-widget { width: 310px; }
+}
+
+@media (min-width: 2560px) {
+  .big-clock { font-size: 13rem; }
+  .day-of-week { font-size: 4.5rem; }
+  .supernova-emblem { width: 600px; height: 600px; top: calc(45% - 300px); left: calc(50% - 300px); }
+  .calendar-widget { width: 440px; }
+  .telemetry-widget { width: 480px; }
+  .cal-day-cell { font-size: 1.1rem; }
+}

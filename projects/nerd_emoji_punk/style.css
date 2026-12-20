@@ -1,0 +1,679 @@
+/* ==========================================================================
+   NERD EMOJI 3D • PAPER PUNK EDITION STYLESHEET
+   Complex Sharp Torn Paper Widgets, Tactile Risograph Textures, Saturn Planet & Gaze
+   Zero Violence • No Straight Rectangles • Pure Streetwear Zine Aesthetic
+   ========================================================================== */
+
+/* 1. TYPOGRAPHY & FONT BINDINGS */
+@font-face {
+  font-family: 'FightHeavy';
+  src: url('fonts/RussoOne.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'FontDelaGothic';
+  src: url('fonts/DelaGothicOne.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'FontSyne';
+  src: url('fonts/SyneExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'NoahProject';
+  src: url('fonts/NoahProject.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Unbounded';
+  src: url('fonts/UnboundedBlack.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+}
+
+:root {
+  --bg-color: #07060a;
+  --accent-color: #f4f1ea;
+  --tier-accent: #ff007f;
+  --paper-slab-color: #ff007f;
+  --font-family: 'Unbounded', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'Unbounded', "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  --font-big-label: 'NoahProject', Impact, sans-serif;
+  --font-ui-label: 'Unbounded', sans-serif;
+  --font-heavy: var(--font-ui-label);
+  --font-editorial: 'Georgia', 'Times New Roman', serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-color);
+  font-family: var(--font-family);
+  color: var(--accent-color);
+}
+
+.screen-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   2. BACKGROUND & 3D CANVASES
+   ========================================================================== */
+#bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#webgl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  cursor: default;
+  filter: none !important;
+}
+
+#webgl-canvas.is-hovering {
+  cursor: pointer;
+}
+
+/* Physical Paper Fiber & Texture Wash Overlay */
+.paper-texture-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 14;
+  background-image: 
+    url('textures/paper_fiber_overlay.png'),
+    url('textures/sand_noise_grain.png');
+  background-repeat: repeat, repeat;
+  background-size: 600px 600px, 350px 350px;
+  opacity: 0.65;
+  mix-blend-mode: normal;
+}
+
+/* ==========================================================================
+   3. PAPER PUNK OVERLAYS & COLLAGE SLAB (Centered Behind Emoji)
+   ========================================================================== */
+.paper-fold-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 13;
+  mix-blend-mode: overlay;
+  opacity: 0.85;
+  background-image:
+    url('textures/paper_punk_creases.png'),
+    linear-gradient(to bottom,
+      transparent calc(50% - 3px),
+      rgba(255, 255, 255, 0.45) calc(50% - 1px),
+      rgba(0, 0, 0, 0.90) 50%,
+      rgba(255, 255, 255, 0.30) calc(50% + 1px),
+      transparent calc(50% + 3px)
+    ),
+    linear-gradient(to right,
+      transparent calc(50% - 3px),
+      rgba(255, 255, 255, 0.45) calc(50% - 1px),
+      rgba(0, 0, 0, 0.90) 50%,
+      rgba(255, 255, 255, 0.30) calc(50% + 1px),
+      transparent calc(50% + 3px)
+    ),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
+  background-size: cover, auto, auto, auto;
+}
+
+/* Hot Pink Ripped Paper Collage Slab (Layer 0.5 - Directly Behind Emoji) */
+.punk-ripped-paper {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 32px rgba(255, 0, 127, 0.50)) drop-shadow(-10px 10px 0 rgba(0, 0, 0, 0.90));
+  will-change: transform;
+}
+
+.ripped-paper-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   4. STREET ART DECALS & TYPOGRAPHIC ARTEFACTS
+   ========================================================================== */
+.street-stickers-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Top Barcode */
+.alert-barcode-box {
+  position: absolute;
+  top: 36px;
+  right: 50%;
+  transform: translateX(110px);
+  width: 120px;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
+  opacity: 0.85;
+}
+
+.alert-barcode-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Press Trim Corner Crop Marks */
+.crop-mark {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.crop-tl { top: 14px; left: 14px; border-top: 1.5px solid rgba(244, 241, 234, 0.5); border-left: 1.5px solid rgba(244, 241, 234, 0.5); }
+.crop-tr { top: 14px; right: 14px; border-top: 1.5px solid rgba(244, 241, 234, 0.5); border-right: 1.5px solid rgba(244, 241, 234, 0.5); }
+.crop-bl { bottom: 14px; left: 14px; border-bottom: 1.5px solid rgba(244, 241, 234, 0.5); border-left: 1.5px solid rgba(244, 241, 234, 0.5); }
+.crop-br { bottom: 14px; right: 14px; border-bottom: 1.5px solid rgba(244, 241, 234, 0.5); border-right: 1.5px solid rgba(244, 241, 234, 0.5); }
+
+/* Print Registration Crosshairs */
+.print-reg-mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.print-reg-mark svg {
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.8));
+}
+
+.reg-label {
+  font-family: var(--font-ui-label);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: rgba(244, 241, 234, 0.65);
+}
+
+.reg-tl { top: 20px; left: 48px; }
+.reg-tr { top: 20px; right: 48px; flex-direction: row-reverse; }
+.reg-bl { bottom: 20px; left: 48px; }
+.reg-br { bottom: 20px; right: 48px; flex-direction: row-reverse; }
+
+
+
+/* Sparkle Diamond Stars */
+.alert-sparkle {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.85));
+}
+
+.star-tl {
+  top: 24vh;
+  left: 23vw;
+  width: 54px;
+  height: 54px;
+  animation: starFloat 4s ease-in-out infinite alternate;
+}
+
+.star-tr {
+  top: 27vh;
+  right: 21vw;
+  width: 46px;
+  height: 46px;
+  animation: starFloat 5s ease-in-out infinite alternate 1.5s;
+}
+
+.alert-sparkle img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes starFloat {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-8px) rotate(6deg) scale(1.08); }
+  100% { transform: translateY(4px) rotate(-4deg) scale(0.96); }
+}
+
+/* Ringed Saturn Planet (Featured User Favorite) */
+.alert-planet {
+  position: absolute;
+  bottom: 20vh;
+  left: 9vw;
+  width: 110px;
+  height: 110px;
+  pointer-events: none;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.90)) drop-shadow(0 0 16px rgba(255, 0, 127, 0.35));
+  animation: planetDrift 9s ease-in-out infinite alternate;
+}
+
+.alert-planet img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes planetDrift {
+  0% { transform: rotate(-14deg) translateY(0); }
+  100% { transform: rotate(-8deg) translateY(-14px); }
+}
+
+
+
+/* ==========================================================================
+   5. COMPLEX SHARP TORN PAPER WIDGETS (No Straight Rectangles)
+   ========================================================================== */
+.paper-widget {
+  position: absolute;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.clock-paper-widget {
+  top: 24px;
+  left: 28px;
+  width: 440px;
+  height: 220px;
+}
+
+.audio-paper-widget {
+  top: 24px;
+  right: 28px;
+  width: 400px;
+  height: 200px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+}
+
+.audio-paper-widget:hover {
+  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.90)) drop-shadow(0 0 16px var(--tier-accent, #ff007f));
+  transform: translateY(-2px) scale(1.01);
+}
+
+.audio-paper-widget:active {
+  transform: scale(0.97) translateY(2px) rotate(-0.5deg);
+}
+
+.audio-paper-widget.widget-clicked {
+  animation: paperWidgetPulse 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes paperWidgetPulse {
+  0% { transform: scale(0.96) rotate(-0.8deg); }
+  50% { transform: scale(1.025) rotate(0.6deg); }
+  100% { transform: scale(1.0) rotate(0deg); }
+}
+
+.widget-paper-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.90)) drop-shadow(-8px 10px 0 rgba(0, 0, 0, 0.95));
+}
+
+.widget-torn-paper-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.widget-inner-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   5.1 CLOCK WIDGET (Centered Alignment inside Sharp Torn Paper Slab)
+   ========================================================================== */
+.clock-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 40px 16px 40px;
+  text-align: center;
+}
+
+.duct-tape-strip {
+  position: absolute;
+  width: 54px;
+  height: 18px;
+  background: rgba(245, 245, 240, 0.88);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  z-index: 12;
+}
+
+.tape-corner-tr {
+  top: -8px;
+  right: 24px;
+  transform: rotate(22deg) skewX(6deg);
+  border-left: 2px dashed rgba(0,0,0,0.25);
+  border-right: 2px dashed rgba(0,0,0,0.25);
+}
+
+.tape-corner-tl {
+  top: -8px;
+  left: 24px;
+  transform: rotate(-22deg) skewX(-6deg);
+  border-left: 2px dashed rgba(0,0,0,0.25);
+  border-right: 2px dashed rgba(0,0,0,0.25);
+}
+
+/* Clock Header, Time & Date */
+.clock-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.round-badge {
+  background: var(--tier-accent, #ff007f);
+  color: #ffffff;
+  font-family: var(--font-heavy);
+  font-size: 11px;
+  padding: 2px 8px;
+  letter-spacing: 1.5px;
+  border-radius: 1px;
+}
+
+.clock-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #a1a1aa;
+  text-transform: uppercase;
+}
+
+.clock-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1px 0;
+}
+
+.clock-time {
+  font-family: var(--font-big-label);
+  font-size: 52px;
+  letter-spacing: 3px;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.clock-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #d4d4d8;
+  text-transform: uppercase;
+  margin-top: 4px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   5.2 AUDIO WIDGET (Line Spectrum Masked Inside Widget Borders)
+   ========================================================================== */
+.audio-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px 48px 50px 48px;
+}
+
+.audio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.audio-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.audio-badge {
+  background: var(--tier-accent, #ff007f);
+  color: #ffffff;
+  font-family: var(--font-heavy);
+  font-size: 10px;
+  padding: 2px 6px;
+  letter-spacing: 1.5px;
+  border-radius: 1px;
+}
+
+.audio-label {
+  font-family: var(--font-heavy);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #f4f1ea;
+}
+
+.audio-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #f4f1ea;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #a1a1aa;
+}
+
+.status-dot.dot-active {
+  background: var(--tier-accent, #ff007f);
+  box-shadow: 0 0 8px var(--tier-accent, #ff007f);
+  animation: pulseDot 0.8s infinite alternate ease-in-out;
+}
+
+.status-dot.dot-idle {
+  background: #71717a;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  100% { transform: scale(1.35); opacity: 1.0; }
+}
+
+.audio-spacer {
+  flex: 1;
+  min-height: 48px;
+}
+
+.audio-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 1.2px;
+  color: rgba(244, 241, 234, 0.65);
+}
+
+/* ==========================================================================
+   6. SETTINGS DRAWER & BUTTON
+   ========================================================================== */
+.btn-settings {
+  position: absolute;
+  bottom: 22px;
+  right: 22px;
+  z-index: 40;
+  background: rgba(10, 8, 14, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.btn-settings:hover {
+  transform: rotate(45deg) scale(1.1);
+  border-color: var(--tier-accent, #ff007f);
+  color: var(--tier-accent, #ff007f);
+}
+
+.btn-settings svg {
+  width: 18px;
+  height: 18px;
+}
+
+.settings-drawer {
+  position: absolute;
+  bottom: 70px;
+  right: 22px;
+  z-index: 50;
+  width: 290px;
+  background: rgba(10, 8, 14, 0.94);
+  backdrop-filter: blur(18px);
+  border: 2px solid #ffffff;
+  box-shadow: -8px 8px 0 var(--tier-accent, #ff007f), 0 12px 32px rgba(0, 0, 0, 0.8);
+  padding: 18px 20px;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.settings-drawer.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px) scale(0.96);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.drawer-header h3 {
+  font-family: var(--font-heavy);
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: var(--tier-accent, #ff007f);
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.btn-close:hover {
+  color: #ffffff;
+}
+
+.cfg-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.cfg-group label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #e2e8f0;
+}
+
+.cfg-group select, .cfg-group input[type="range"] {
+  background: #1e1b24;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 6px;
+  border-radius: 2px;
+}
+
+.cfg-group input[type="checkbox"] {
+  accent-color: var(--tier-accent, #ff007f);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   7. RESPONSIVE SIZING
+   ========================================================================== */
+@media (max-width: 1400px) {
+  .clock-paper-widget, .audio-paper-widget {
+    transform: scale(0.85);
+  }
+  .clock-paper-widget { transform-origin: top left; }
+  .audio-paper-widget { transform-origin: top right; }
+}
+
+@media (max-width: 1024px) {
+  .clock-paper-widget, .audio-paper-widget {
+    transform: scale(0.72);
+  }
+  .alert-manifesto-block {
+    transform: scale(0.8);
+    transform-origin: bottom left;
+  }
+  .print-calibration-strip {
+    transform: translateX(-50%) scale(0.75);
+  }
+}

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supernova Acid Chronometer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%200%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body class="theme-gold">
+  <!-- 3D VIEWPORT FOR MULTI-PLANE PARALLAX -->
+  <div id="viewport3D" class="viewport-3d">
+    <div id="scene3D" class="scene-3d">
+
+      <!-- LAYER 0: CELESTIAL ASTROLABE & CONSTELLATION CANVAS (Deep Void Z: -120px) -->
+      <canvas id="astrolabeCanvas" class="parallax-layer layer-deep-canvas"></canvas>
+
+      <!-- LAYER 1: DEEP DAMAGE TEXTURE (Scratches & Fractures Behind Typography Z: -40px) -->
+      <div id="damageDeep" class="parallax-layer layer-damage-deep"></div>
+
+      <!-- LAYER 2: CELESTIAL AXIS & SUPERNOVA COMPASS ROSE (Z: -15px) -->
+      <div id="celestialAxis" class="parallax-layer layer-celestial-axis">
+        <!-- Horizontal Hairline Crosshair spanning full width -->
+        <div class="axis-line-h">
+          <span class="coord-tag coord-left">RA 18h 36m 56s • OCCULT 01°</span>
+          <span class="coord-tag coord-right">DEC +38° 47' 01" • EPOCH 2026</span>
+        </div>
+
+        <!-- Center Astrolabe Compass SVG Emblem (matching Supernova aesthetic) -->
+        <svg class="supernova-emblem" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="emblem-group">
+            <!-- Concentric Calibrated Rings -->
+            <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 6" opacity="0.3"/>
+            <circle cx="200" cy="200" r="165" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+            <circle cx="200" cy="200" r="145" stroke="currentColor" stroke-width="0.6" stroke-dasharray="4 4" opacity="0.4"/>
+            <circle cx="200" cy="200" r="90" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>
+            <circle cx="200" cy="200" r="50" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+            <circle cx="200" cy="200" r="22" stroke="currentColor" stroke-width="1.5" opacity="0.8"/>
+
+            <!-- Degree Graduation Ticks -->
+            <path d="M200 10 L200 35 M200 365 L200 390 M10 200 L35 200 M365 200 L390 200" stroke="currentColor" stroke-width="1.8" opacity="0.85"/>
+            <path d="M66 66 L84 84 M316 316 L334 334 M334 66 L316 84 M66 334 L84 316" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+
+            <!-- Primary 4-Point Radiant Spikes (North, South, East, West) -->
+            <polygon points="200,8 206,170 392,200 206,230 200,392 194,230 8,200 194,170" fill="currentColor" opacity="0.85" class="radiant-spikes-primary"/>
+
+            <!-- Secondary 4-Point Diagonal Needles -->
+            <polygon points="200,60 210,185 340,200 210,215 200,340 190,215 60,200 190,185" fill="currentColor" opacity="0.5" transform="rotate(45 200 200)" class="radiant-spikes-secondary"/>
+
+            <!-- Flaring Solar Arcs / Curved Ornamental Wings -->
+            <path d="M125,200 A75,75 0 0,1 200,125 A95,95 0 0,0 200,275 A75,75 0 0,1 125,200 Z" fill="currentColor" opacity="0.35" class="flame-wing-left"/>
+            <path d="M275,200 A75,75 0 0,1 200,275 A95,95 0 0,0 200,125 A75,75 0 0,1 275,200 Z" fill="currentColor" opacity="0.35" class="flame-wing-right"/>
+
+            <!-- Center Radiant Core (Matches element color, no white underglow) -->
+            <circle cx="200" cy="200" r="8" fill="currentColor" class="emblem-core"/>
+            <polygon points="200,165 203,197 235,200 203,203 200,235 197,203 165,200 197,197" fill="currentColor" opacity="0.95"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- LAYER 3: MAIN TYPOGRAPHIC HUB (Big Clock, Day, Calendar, Telemetry Z: 0px) -->
+      <div id="typographyLayer" class="parallax-layer layer-typography">
+
+        <!-- TOP METADATA & SUBTITLE BANNER -->
+        <header class="acid-top-bar">
+          <div class="acid-badge">
+            <span class="cross-icon">†</span>
+            <span class="kanji-title">星街すいせい 日本武道館 LIVE</span>
+            <span class="bullet">•</span>
+            <span class="spec-label">SUPERNOVA ASTRALIS</span>
+            <span class="cross-icon">†</span>
+          </div>
+          <div class="ephemeris-meta">
+            <span class="meta-item"><span class="k">COORD</span> 35°41′37″N 139°45′00″E</span>
+            <span class="meta-item"><span class="k">SYS</span> TEMPORAL CADENCE</span>
+            <span class="meta-item"><span class="k">CYCLE</span> MMXXVI</span>
+          </div>
+        </header>
+
+        <!-- CENTER TYPOGRAPHIC HERO: BIG CLOCK & DAY OF THE WEEK -->
+        <main class="acid-hero">
+          <!-- Supernova Acid Frame Top Ornaments -->
+          <div class="hero-frame-decor decor-top">
+            <span class="line-wing"></span>
+            <span class="glyph-flourish">❖ ─── ARCHITECTURAL CHRONOMETER ─── ❖</span>
+            <span class="line-wing"></span>
+          </div>
+
+          <!-- THE BIG CLOCK LABEL (Rendered in Dark Reborn Font) -->
+          <div id="bigClockContainer" class="big-clock-container">
+            <div id="bigClock" class="big-clock dark-reborn-text">
+              <span id="clockHours" class="clock-digits">12</span>
+              <span class="clock-separator">:</span>
+              <span id="clockMinutes" class="clock-digits">45</span>
+              <span class="clock-separator">:</span>
+              <span id="clockSeconds" class="clock-digits seconds-digits">00</span>
+            </div>
+            <!-- Sub-second Miliseconds Bar / Tick -->
+            <div class="clock-millisecond-track">
+              <div id="msBar" class="ms-progress-bar"></div>
+            </div>
+          </div>
+
+          <!-- DAY OF THE WEEK (Dark Reborn & Acid Typography) -->
+          <div class="hero-day-row">
+            <span class="thorn-arrow left">☩</span>
+            <h1 id="dayOfWeek" class="day-of-week dark-reborn-text">SATURDAY</h1>
+            <span class="thorn-arrow right">☩</span>
+          </div>
+
+          <!-- FULL DATE & ASTRONOMICAL ANNOTATION -->
+          <div class="hero-date-row">
+            <span class="gothic-dagger">†</span>
+            <span id="fullDateDisplay" class="full-date-display">21 NOVEMBER 2026</span>
+            <span class="dot-sep">•</span>
+            <span id="astronomicalSign" class="astro-sign">SOL IN SCORPIO / SAGITTARIUS CUSP</span>
+            <span class="gothic-dagger">†</span>
+          </div>
+
+          <!-- Bottom Frame Decor -->
+          <div class="hero-frame-decor decor-bottom">
+            <span class="line-wing"></span>
+            <span class="glyph-flourish">☩ ─── TIME RESONANCE VECTOR ─── ☩</span>
+            <span class="line-wing"></span>
+          </div>
+        </main>
+
+        <!-- WIDGETS LOWER ROW: CALENDAR (LEFT) & CELESTIAL TELEMETRY (RIGHT) -->
+        <footer class="acid-widgets-row">
+
+          <!-- WIDGET 1: ACID TYPOGRAPHIC CALENDAR -->
+          <section id="acidCalendarWidget" class="acid-widget calendar-widget">
+            <div class="widget-header">
+              <div class="widget-title-group">
+                <span class="widget-icon">✦</span>
+                <span id="calMonthYear" class="widget-title dark-reborn-text">NOVEMBER 2026</span>
+              </div>
+              <span id="calMoonPhase" class="widget-badge">WAXING GIBBOUS • 84%</span>
+            </div>
+
+            <!-- Calendar Days Header -->
+            <div class="calendar-days-header">
+              <span>SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span>
+            </div>
+
+            <!-- Calendar Dynamic Grid -->
+            <div id="calendarGrid" class="calendar-grid">
+              <!-- Dynamically populated via wallpaper.js -->
+            </div>
+
+            <div class="widget-footer">
+              <span class="cal-footer-note">† ANNO DOMINI MMXXVI †</span>
+              <span class="cal-footer-coord">GRID 11.21</span>
+            </div>
+          </section>
+
+          <!-- WIDGET 2: CELESTIAL TELEMETRY & AUDIO REACTIVE SPECTRUM -->
+          <section id="telemetryWidget" class="acid-widget telemetry-widget">
+            <div class="widget-header">
+              <div class="widget-title-group">
+                <span class="widget-icon">✺</span>
+                <span class="widget-title dark-reborn-text">CELESTIAL EPHEMERIS</span>
+              </div>
+              <span id="audioStatusBadge" class="widget-badge pulse-badge">ACTIVE CADENCE</span>
+            </div>
+
+            <div class="telemetry-body">
+              <div class="telemetry-grid">
+                <div class="telemetry-item">
+                  <span class="t-label">JULIAN DAY</span>
+                  <span id="julianDay" class="t-val">2461366.12</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="t-label">SIDEREAL TIME</span>
+                  <span id="siderealTime" class="t-val">16h 24m 08s</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="t-label">SOLAR DECLIN.</span>
+                  <span id="solarDeclination" class="t-val">-19° 54' 12"</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="t-label">LUNAR ILLUM.</span>
+                  <span id="lunarIllum" class="t-val">84.2%</span>
+                </div>
+              </div>
+
+              <!-- Real-Time Frequency Waveform / Cadence Visualizer -->
+              <div class="cadence-wave-container">
+                <div class="wave-header">
+                  <span>TEMPORAL HARMONICS</span>
+                  <span id="waveBpm">60.00 Hz</span>
+                </div>
+                <div id="cadenceSpectrum" class="cadence-spectrum-bars">
+                  <!-- Generated bars -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Now Playing Integration -->
+            <div class="now-playing-strip" id="nowPlayingStrip">
+              <span class="np-disc">♫</span>
+              <span id="npTitle" class="np-title">Awaiting Audio Stream</span>
+              <span class="np-divider">•</span>
+              <span id="npArtist" class="np-artist">Celestial Resonance</span>
+            </div>
+          </section>
+
+        </footer>
+
+      </div>
+
+      <!-- LAYER 4: FOREGROUND SURFACE DAMAGE TEXTURE (Scratches & Glass Dust Z: +50px) -->
+      <div id="damageSurface" class="parallax-layer layer-damage-surface"></div>
+
+      <!-- LAYER 5: DYNAMIC CURSOR SPECULAR LIGHT & LENS REFLECTION -->
+      <div id="cursorLight" class="cursor-light"></div>
+
+    </div>
+  </div>
+
+  <!-- STATIC FULLSCREEN SCREEN-SPACE NOISE OVERLAY (Applied after all, strictly non-transforming) -->
+  <div id="noiseLayer" class="screen-noise-overlay"></div>
+
+  <!-- INTERACTIVE HUD / COMPACT CONTROL PANEL (Toggled via 'H' key or top-right button) -->
+  <button id="hudToggleBtn" class="hud-toggle-btn">⚙</button>
+  <aside id="acidHud" class="acid-hud hidden">
+    <div class="hud-header">
+      <div class="hud-title dark-reborn-text">SETTINGS DECK</div>
+      <button id="hudCloseBtn" class="hud-close">✕</button>
+    </div>
+    <div class="hud-body">
+      <!-- Glow & Shadow Style -->
+      <div class="hud-group">
+        <label class="hud-label">GLOW & SHADOW STYLE</label>
+        <div class="glow-buttons">
+          <button class="g-btn active" data-glow="shadow">Dark Shadow</button>
+          <button class="g-btn" data-glow="match">Match Color</button>
+          <button class="g-btn" data-glow="none">Clean</button>
+        </div>
+      </div>
+
+      <!-- Theme Selection -->
+      <div class="hud-group">
+        <label class="hud-label">THEME PALETTE</label>
+        <div class="theme-buttons">
+          <button class="t-btn active" data-theme="gold">Gold</button>
+          <button class="t-btn" data-theme="emerald">Emerald</button>
+          <button class="t-btn" data-theme="crimson">Crimson</button>
+          <button class="t-btn" data-theme="cyan">Cyan</button>
+          <button class="t-btn" data-theme="monolith">Silver</button>
+          <button class="t-btn" data-theme="amber">Amber</button>
+        </div>
+      </div>
+
+      <!-- Sliders Compact Stack -->
+      <div class="hud-sliders-compact">
+        <div class="slider-row-compact">
+          <div class="slider-title-row">
+            <label class="hud-label">PARALLAX DEPTH</label>
+            <span id="parallaxValDisplay" class="slider-val">100%</span>
+          </div>
+          <input type="range" id="parallaxSlider" min="0" max="200" step="5" value="100" class="hud-slider">
+        </div>
+
+        <div class="slider-row-compact">
+          <div class="slider-title-row">
+            <label class="hud-label">DEEP SCRATCHES</label>
+            <span id="deepScratchValDisplay" class="slider-val">30%</span>
+          </div>
+          <input type="range" id="deepScratchSlider" min="0" max="100" step="5" value="30" class="hud-slider">
+        </div>
+
+        <div class="slider-row-compact">
+          <div class="slider-title-row">
+            <label class="hud-label">SURFACE DAMAGE</label>
+            <span id="surfaceScratchValDisplay" class="slider-val">45%</span>
+          </div>
+          <input type="range" id="surfaceScratchSlider" min="0" max="100" step="5" value="45" class="hud-slider">
+        </div>
+
+        <div class="slider-row-compact">
+          <div class="slider-title-row">
+            <label class="hud-label">NOISE GRAIN</label>
+            <span id="noiseValDisplay" class="slider-val">28%</span>
+          </div>
+          <input type="range" id="noiseSlider" min="0" max="100" step="5" value="28" class="hud-slider">
+        </div>
+
+        <div class="slider-row-compact">
+          <div class="slider-title-row">
+            <label class="hud-label">SPECTRUM SENSITIVITY</label>
+            <span id="audioSensValDisplay" class="slider-val">250%</span>
+          </div>
+          <input type="range" id="audioSensSlider" min="50" max="500" step="25" value="250" class="hud-slider">
+        </div>
+      </div>
+
+      <!-- Noise Blending Mode -->
+      <div class="hud-group">
+        <label class="hud-label">NOISE BLEND MODE</label>
+        <div class="blend-buttons">
+          <button class="b-btn active" data-blend="overlay">Overlay</button>
+          <button class="b-btn" data-blend="screen">Screen</button>
+          <button class="b-btn" data-blend="hard-light">Hard Light</button>
+          <button class="b-btn" data-blend="color-dodge">Dodge</button>
+          <button class="b-btn" data-blend="multiply">Multiply</button>
+        </div>
+      </div>
+
+      <!-- Toggles Inline -->
+      <div class="hud-group toggles-group-inline">
+        <label class="checkbox-label">
+          <input type="checkbox" id="check24h" checked>
+          <span>24-Hour</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="checkAudio" checked>
+          <span>Audio React</span>
+        </label>
+      </div>
+
+      <div class="hud-footer">
+        <span>Press <kbd>H</kbd> to toggle</span>
+      </div>
+    </div>
+  </aside>
+
+  <script src="wallpaper.js"></script>
+</body>
+</html>

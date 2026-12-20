@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mage • Pyromancer Parallax</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 3D PARALLAX VIEWPORT -->
+  <div id="parallaxViewport" class="parallax-viewport">
+    <!-- GLOBAL BLACK BACKDROP (Prevents noise bleed on 3D tilt edges) -->
+    <div class="global-black-bg"></div>
+
+    <!-- BACKGROUND SCENE (Receives 3D perspective tilt) -->
+    <div id="bgScene" class="parallax-scene parallax-scene-bg">
+
+      <!-- LAYER 0: Deepest background (Sky & distant castle) -->
+      <img id="layerBase" class="parallax-layer layer-base" src="1.jpeg" alt="Background Sky" draggable="false">
+
+      <!-- PARTICLES DEPTH 1: Distant atmospheric motes between Sky (1) and Mid Ruins (2) -->
+      <canvas id="emberCanvasBack" class="parallax-layer ember-layer ember-layer-back" width="1920" height="1080"></canvas>
+
+      <!-- LAYER 1: Midground ruins & stone arches -->
+      <img id="layerMid" class="parallax-layer layer-mid" src="2.png" alt="Midground Ruins" draggable="false">
+
+      <!-- LAYER 2: Foreground framing pillars & rubble -->
+      <img id="layerFore" class="parallax-layer layer-fore" src="3.png" alt="Foreground Ruins" draggable="false">
+
+    </div>
+
+    <!-- FOREGROUND SCENE (No 3D tilt; calendar behind character, mid-particles, char+flame, front particles) -->
+    <div id="fgScene" class="parallax-scene parallax-scene-fg">
+
+      <!-- CALENDAR WIDGET (Behind character, editorial dark + blurred star aura) -->
+      <div id="calendarLayer" class="parallax-layer calendar-layer">
+        <div id="calendarCard" class="calendar-card">
+          <svg class="widget-star-aura calendar-star" viewBox="0 0 200 200" aria-hidden="true">
+            <path d="M100 10 L124 72 L190 76 L139 117 L156 182 L100 144 L44 182 L61 117 L10 76 L76 72 Z" />
+          </svg>
+          <div class="calendar-header">
+            <span id="calMonth" class="cal-month">december</span>
+          </div>
+          <div class="calendar-weekdays">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+          <div id="calGrid" class="calendar-grid"></div>
+        </div>
+      </div>
+
+      <!-- CLOCK WIDGET (Behind character, editorial dark + blurred star aura) -->
+      <div id="clockLayer" class="parallax-layer clock-layer">
+        <div id="clockCard" class="clock-card">
+          <svg class="widget-star-aura clock-star" viewBox="0 0 200 200" aria-hidden="true">
+            <path d="M100 10 L124 72 L190 76 L139 117 L156 182 L100 144 L44 182 L61 117 L10 76 L76 72 Z" />
+          </svg>
+          <div class="clock-time-row">
+            <span id="clockMain" class="clock-main">10:26</span>
+            <span id="clockAmPm" class="clock-ampm"></span>
+          </div>
+          <div class="clock-date-line">
+            <span id="clockWeekday" class="clock-weekday">friday</span>
+            <span id="clockDateRest" class="clock-date-rest">· dec 11</span>
+            <span id="clockSec" class="clock-sec">29</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTICLES DEPTH 2: Mid-space embers between Ruins/Calendar and Character -->
+      <canvas id="emberCanvasMid" class="parallax-layer ember-layer ember-layer-mid" width="1920" height="1080"></canvas>
+
+      <!-- POST-PROCESSING: NOISE TEXTURE IN OVERLAY BLEND MODE (Closer than widgets, behind character) -->
+      <div id="noiseOverlay" class="noise-overlay"></div>
+
+      <!-- LAYER 3: Animated Mage + Staff Flame (locked together in 2626x1472 space) -->
+      <canvas id="layerChar" class="parallax-layer layer-char" width="2626" height="1472"></canvas>
+
+      <!-- LAYER 4: Foreground sparks & embers -->
+      <img id="layerParticles" class="parallax-layer layer-particles" src="partikles.png" alt="Foreground Sparks" draggable="false">
+
+      <!-- LAYER 5: Torch radial gradient glow on top of torch (screen / soft-light) -->
+      <div id="torchGlowLayer" class="parallax-layer torch-glow-layer"></div>
+
+      <!-- CLOCK WIDGET DUPLICATE (Very top, contoured outline only, subtle parallax) -->
+      <div id="clockTopLayer" class="parallax-layer clock-top-layer">
+        <div class="clock-card clock-card-contour">
+          <div class="clock-time-row">
+            <span id="clockTopMain" class="clock-main">10:26</span>
+            <span id="clockTopAmPm" class="clock-ampm"></span>
+          </div>
+          <div class="clock-date-line">
+            <span id="clockTopWeekday" class="clock-weekday">friday</span>
+            <span id="clockTopDateRest" class="clock-date-rest">· dec 11</span>
+            <span id="clockTopSec" class="clock-sec">29</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PARTICLES DEPTH 3: Closest foreground embers -->
+    <canvas id="emberCanvas" class="ember-canvas"></canvas>
+  </div>
+
+  <!-- FOCUS VIGNETTE (Darkens edges when eyes glow) -->
+  <div id="focusVignette" class="focus-vignette"></div>
+
+  <!-- OPTICAL EDGE CHROMA VIGNETTE (Radial prism dispersion) -->
+  <div id="edgeChromaVignette" class="edge-chroma-vignette"></div>
+
+  <!-- SVG OPTICAL FILTER (EDGE CHROMA DISPERSION) -->
+  <svg style="position: absolute; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
+    <defs>
+      <filter id="edgeChromaFilter" x="-5%" y="-5%" width="110%" height="110%">
+        <feOffset id="rShiftFe" in="SourceGraphic" dx="0.8" dy="0.28" result="rShift"/>
+        <feColorMatrix in="rShift" type="matrix"
+          values="1 0 0 0 0
+                  0 0 0 0 0
+                  0 0 0 0 0
+                  0 0 0 1 0" result="red"/>
+        <feOffset id="bShiftFe" in="SourceGraphic" dx="-0.8" dy="-0.28" result="bShift"/>
+        <feColorMatrix in="bShift" type="matrix"
+          values="0 0 0 0 0
+                  0 0 0 0 0
+                  0 0 1 0 0
+                  0 0 0 1 0" result="blue"/>
+        <feColorMatrix in="SourceGraphic" type="matrix"
+          values="0 0 0 0 0
+                  0 1 0 0 0
+                  0 0 0 0 0
+                  0 0 0 1 0" result="green"/>
+        <feBlend mode="screen" in="red" in2="green" result="rg"/>
+        <feBlend mode="screen" in="rg" in2="blue" result="chroma"/>
+      </filter>
+      <filter id="screenCurvatureFilter" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feImage id="curvatureMapFe" href="" result="dispMap" preserveAspectRatio="none"/>
+        <feDisplacementMap id="curvatureDispFe" in="SourceGraphic" in2="dispMap" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <script src="wallpaper.js"></script>
+</body>
+</html>

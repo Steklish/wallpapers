@@ -1,0 +1,86 @@
+{
+  "title": "Nerd Emoji 3D • Paper Punk Edition",
+  "description": "Authentic streetwear risograph zine live wallpaper featuring the 3D Nerd Emoji, hot pink paper punk collage slab, black liberty spikes halo, and origami widgets. Zero violence, pure aesthetic.",
+  "type": "web",
+  "file": "index.html",
+  "general": {
+    "supportsaudioprocessing": true,
+    "properties": {
+      "themeIndex": {
+        "order": 0,
+        "text": "Color Palette",
+        "type": "combo",
+        "value": "0",
+        "options": []
+      },
+      "emojiSize": {
+        "order": 1,
+        "text": "Character Size (%)",
+        "type": "slider",
+        "min": 45,
+        "max": 140,
+        "value": 80,
+        "editable": true
+      },
+      "verticalOffset": {
+        "order": 2,
+        "text": "Vertical Position (%)",
+        "type": "slider",
+        "min": -60,
+        "max": 60,
+        "value": -30,
+        "editable": true
+      },
+      "gazeSensitivity": {
+        "order": 3,
+        "text": "Gaze Tracking Sensitivity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "is24Hour": {
+        "order": 4,
+        "text": "24-Hour Clock Format",
+        "type": "bool",
+        "value": true
+      },
+      "showCreases": {
+        "order": 5,
+        "text": "Paper Fold Creases",
+        "type": "bool",
+        "value": true
+      },
+      "showStickers": {
+        "order": 6,
+        "text": "Street Art Stickers & Decals",
+        "type": "bool",
+        "value": true
+      },
+      "enableAudio": {
+        "order": 7,
+        "text": "Audio Reactivity",
+        "type": "bool",
+        "value": true
+      },
+      "audioSensitivity": {
+        "order": 8,
+        "text": "Audio Sensitivity (%)",
+        "type": "slider",
+        "min": 20,
+        "max": 300,
+        "value": 100,
+        "editable": true
+      },
+      "audioMode": {
+        "order": 9,
+        "text": "Spectrum Audio Mode",
+        "type": "combo",
+        "value": "0",
+        "options": []
+      }
+    }
+  },
+  "preview": "thumbnail.png"
+}

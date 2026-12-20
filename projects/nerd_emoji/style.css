@@ -1,0 +1,2015 @@
+/* ==========================================================================
+   NERD EMOJI 3D • FIGHT CLICKER ULTRA STYLESHEET
+   Authentic Origami Banners (Img 2), Comic Speech (Img 3), HEET Flame (Img 4),
+   Hit Sparks (Img 1), Big Masked Stencils, Screen Shake & Combo Evolution
+   ========================================================================== */
+
+/* 1. TYPOGRAPHY & FONT BINDINGS */
+@font-face {
+  font-family: 'FightFont';
+  src: url('fonts/Bangers.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'FightHeavy';
+  src: url('fonts/RussoOne.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'FightStencil';
+  src: url('fonts/BlackOpsOne.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'FightShade';
+  src: url('fonts/BungeeShade.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'FightMarker';
+  src: url('fonts/PermanentMarker.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'FightSedgwick';
+  src: url('fonts/SedgwickAve.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'FightGlitch';
+  src: url('fonts/RubikGlitch.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'FontModak';
+  src: url('fonts/Modak.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'FontDelaGothic';
+  src: url('fonts/DelaGothicOne.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'FontSyne';
+  src: url('fonts/SyneExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'NoahProject';
+  src: url('fonts/NoahProject.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Unbounded';
+  src: url('fonts/UnboundedBlack.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+}
+
+:root {
+  --bg-color: #08090d;
+  --accent-color: #e2e8f0;
+  --tier-accent: #e11d48;
+  --font-family: 'Unbounded', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'Unbounded', "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+
+  /* Primary Hero Display Font for Big Labels & Alerts (Noah Project) */
+  --font-big-label: 'NoahProject', Impact, sans-serif;
+
+  /* Universal Consistent Label Font for All Other UI Elements (Unbounded) */
+  --font-ui-label: 'Unbounded', sans-serif;
+  --font-fight: var(--font-ui-label);
+  --font-heavy: var(--font-ui-label);
+  --font-stencil: var(--font-ui-label);
+  --font-shade: var(--font-ui-label);
+  --font-marker: var(--font-ui-label);
+  --font-sedgwick: var(--font-ui-label);
+  --font-glitch: var(--font-ui-label);
+  --font-modak: var(--font-big-label);
+  --font-editorial: 'Georgia', 'Times New Roman', serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-color);
+  font-family: var(--font-family);
+  position: relative;
+  transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Screen Shake Wrapper */
+.screen-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* Fullscreen Canvas Layers */
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#bg-canvas {
+  z-index: 1;
+}
+
+#webgl-canvas {
+  z-index: 3;
+  cursor: pointer;
+}
+
+#webgl-canvas:active {
+  cursor: crosshair;
+}
+
+/* Fullscreen Screen Flash Overlay on Crits */
+.screen-flash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+  pointer-events: none;
+  background: #ffffff;
+  opacity: 0;
+  transition: opacity 0.08s ease;
+}
+
+.screen-flash.flash-white {
+  opacity: 0.35;
+}
+
+.screen-flash.flash-accent {
+  background: var(--tier-accent);
+  opacity: 0.45;
+}
+
+/* Hit Particles & Comic Words Layer */
+.fx-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   PAPER PUNK, STREET AESTHETICS & DAMAGED VFX (Reference Poster Style)
+   ========================================================================== */
+
+/* 1. Paper Fold Creases & Damaged Poster Overlay */
+.paper-fold-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: url('textures/paper_punk_creases.png') center/cover no-repeat;
+  mix-blend-mode: screen;
+  opacity: var(--crease-opacity, 0.72);
+  pointer-events: none;
+  z-index: 13;
+  transition: opacity 0.3s ease;
+}
+
+.paper-fold-overlay.hit-crease-snap {
+  animation: paperCreaseFlutter 0.18s cubic-bezier(0.12, 0.8, 0.32, 1);
+}
+
+@keyframes paperCreaseFlutter {
+  0% { transform: scale(1.003) translate(1px, -1px); opacity: 0.95; }
+  50% { transform: scale(0.998) translate(-1px, 1px); opacity: 0.85; }
+  100% { transform: scale(1) translate(0, 0); opacity: var(--crease-opacity, 0.72); }
+}
+
+/* 2. Layer 0.6: Hot Pink Ripped Paper Collage Slab (Progressive Unlock: Tier 1) */
+.punk-ripped-paper {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2; /* Sits behind spikes and 3D emoji */
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 24px rgba(255, 0, 127, 0.45)) drop-shadow(-8px 8px 0 rgba(0, 0, 0, 0.85));
+  will-change: transform, opacity;
+  display: none;
+  opacity: 0;
+}
+
+.punk-ripped-paper.hidden {
+  display: none !important;
+}
+
+.ripped-paper-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 2.1 Paper Punk Liberty Spikes Crown (Progressive Unlock: Tier 2) */
+.punk-spikes-crown {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2; /* Sits right behind the 3D emoji head */
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 28px #ff007f) drop-shadow(-8px 8px 0 rgba(0, 0, 0, 0.85));
+  will-change: transform, opacity;
+  display: none;
+  opacity: 0;
+}
+
+.punk-spikes-crown.hidden {
+  display: none !important;
+}
+
+.punk-spikes-crown img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 3. Hot Pink Spray Paint Stencil Bar Across Eyes */
+.punk-eye-spray {
+  position: absolute;
+  z-index: 4; /* Floats over glasses on crits/milestones */
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  background: #ff007f;
+  color: #ffffff;
+  padding: 3px 22px;
+  font-family: var(--font-heavy);
+  font-size: 14px;
+  letter-spacing: 2px;
+  clip-path: polygon(0% 4px, 100% 0%, 98% 100%, 2% 94%);
+  box-shadow: 0 0 20px #ff007f, 0 4px 12px rgba(0, 0, 0, 0.7);
+  animation: sprayPop 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.punk-eye-spray.hidden {
+  display: none !important;
+}
+
+@keyframes sprayPop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6) rotate(-8deg); }
+  30% { opacity: 1; transform: translate(-50%, -50%) scale(1.08) rotate(-3deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.02) rotate(-3deg); }
+}
+
+/* 4. Ripped Street Masking Tape Strips */
+.duct-tape-strip {
+  position: absolute;
+  background: rgba(244, 241, 234, 0.90);
+  border-top: 1px dashed rgba(255, 255, 255, 0.6);
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.35);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.duct-tape-strip.tape-top {
+  top: -8px;
+  left: 20%;
+  width: 60%;
+  height: 14px;
+  transform: rotate(-1.5deg);
+}
+
+.duct-tape-strip.tape-bottom {
+  bottom: -8px;
+  left: 25%;
+  width: 50%;
+  height: 14px;
+  transform: rotate(1deg);
+}
+
+.duct-tape-strip.tape-corner-tr {
+  top: -10px;
+  right: -14px;
+  width: 44px;
+  height: 16px;
+  transform: rotate(32deg);
+}
+
+.duct-tape-strip.tape-corner-bl {
+  bottom: -10px;
+  left: -14px;
+  width: 46px;
+  height: 16px;
+  transform: rotate(36deg);
+}
+
+/* ==========================================================================
+   STREET ART STICKERS & DECALS (Progressive Graphic Layer Behind Emoji)
+   ========================================================================== */
+.street-stickers-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2; /* Sits behind 3D Canvas */
+}
+
+/* ==========================================================================
+   BRUTALIST EDITORIAL MASKED COMBO ALERT (Reference Poster Style)
+   Stacked Liquid Typography, Dual-Layer Masking, Grain & Impact Pop
+   Triggers ONLY on combo alerts / milestones / crits - Never permanent background
+   ========================================================================== */
+.brutalist-alert {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  display: none;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(0.96);
+}
+
+.brutalist-alert.alert-active {
+  display: block !important;
+  opacity: 1 !important;
+  transform: scale(1);
+}
+
+.brutalist-alert.hidden {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+/* Background Layer: Sits behind the 3D model (z-index: 2) */
+.brutalist-alert-bg {
+  z-index: 2;
+}
+
+/* Foreground Layer: Sits directly in front of the 3D model (z-index: 4) */
+.brutalist-alert-fg {
+  z-index: 4;
+}
+
+/* 1. Craft / Risograph Sand Grain Wash (Image 2 Reference Style) - Masks background */
+.alert-poster-tint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 60% 48%, rgba(218, 202, 172, 0.94) 0%, rgba(196, 176, 142, 0.96) 55%, rgba(138, 118, 88, 0.98) 100%);
+  pointer-events: none;
+}
+
+.alert-sand-grain {
+  position: absolute;
+  inset: 0;
+  background-image: url('textures/sand_noise_grain.png');
+  background-repeat: repeat;
+  opacity: 0.65;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Specific elements within the transient Brutalist Combo Alert Poster */
+.alert-poster-barcode {
+  top: 36px !important;
+  left: 48px !important;
+  right: auto !important;
+  transform: none !important;
+  width: 140px !important;
+  opacity: 0.88 !important;
+  display: block !important;
+}
+
+.alert-poster-star {
+  top: 140px !important;
+  left: 120px !important;
+  width: 68px !important;
+  height: 68px !important;
+  opacity: 0.90 !important;
+  display: block !important;
+}
+
+.alert-poster-planet {
+  bottom: 230px !important;
+  left: 140px !important;
+  top: auto !important;
+  right: auto !important;
+  width: 90px !important;
+  opacity: 0.92 !important;
+  display: block !important;
+  transform: rotate(-12deg) !important;
+}
+
+/* 2. Top Barcode Sticker (Progressive Unlock: Tier 4) */
+.alert-barcode-box {
+  position: absolute;
+  top: 36px;
+  right: 50%;
+  transform: translateX(110px);
+  width: 120px;
+  opacity: 0;
+  display: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+  will-change: opacity, transform;
+}
+
+.alert-barcode-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 3. Sparkle Stars (Progressive Unlock: Tier 3) */
+.alert-sparkle {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.alert-sparkle img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.5));
+}
+
+.star-tl {
+  top: 20%;
+  left: 28%;
+  width: 64px;
+  height: 64px;
+}
+
+.star-tr {
+  top: 12%;
+  right: 28%;
+  width: 50px;
+  height: 50px;
+}
+
+/* 4. Ringed Planet (Saturn) Sticker (Progressive Unlock: Tier 3) */
+.alert-planet {
+  position: absolute;
+  bottom: 22%;
+  left: 26%;
+  width: 90px;
+  height: 52px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
+  display: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.alert-planet img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 5. Editorial Micro-Manifesto (Progressive Unlock: Tier 3) */
+.alert-manifesto-block {
+  position: absolute;
+  bottom: 38px;
+  left: 54px;
+  width: 320px;
+  color: #f4f1ea;
+  font-family: var(--font-editorial);
+  font-size: 11px;
+  line-height: 1.45;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  display: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.manifesto-lead {
+  font-family: var(--font-heavy);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--tier-accent);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.manifesto-body {
+  text-align: justify;
+  opacity: 0.92;
+  font-style: italic;
+  letter-spacing: 0.2px;
+}
+
+.manifesto-slug {
+  display: flex;
+  gap: 12px;
+  font-family: var(--font-ui-label);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: rgba(244, 241, 234, 0.65);
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.manifesto-rule {
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--tier-accent) 0%, rgba(255, 255, 255, 0.3) 100%);
+  margin-top: 8px;
+}
+
+/* 5.1 Engraved Punk Stickers with Torn Paper Borders (Progressive Unlock) */
+.engraved-sticker {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.85));
+  will-change: transform, opacity;
+  z-index: 5;
+  display: none;
+  opacity: 0;
+}
+
+.engraved-sticker.hit-pop {
+  animation: stickerHitPop 0.28s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes stickerHitPop {
+  0% { transform: scale(1.1) rotate(-18deg); }
+  50% { transform: scale(0.95) rotate(-11deg); }
+  100% { transform: scale(1) rotate(-14deg); }
+}
+
+.engraved-sticker img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Sticker Hand: Progressive Unlock Tier 4 */
+.sticker-hand {
+  bottom: 8%;
+  right: 17%;
+  width: 135px;
+}
+
+/* Sticker Pen: Progressive Unlock Tier 2 */
+.sticker-pen {
+  top: 32%;
+  left: 8%;
+  width: 72px;
+}
+
+/* 5.2 Typographic Artefacts: Print Registration Marks */
+.print-reg-mark {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  opacity: 0.65;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.print-reg-mark svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.reg-label {
+  font-family: var(--font-ui-label);
+  font-size: 7px;
+  letter-spacing: 1px;
+  color: #f4f1ea;
+  opacity: 0.8;
+}
+
+.reg-tl { top: 16px; left: 16px; }
+.reg-tr { top: 16px; right: 16px; }
+.reg-bl { bottom: 16px; left: 16px; }
+.reg-br { bottom: 16px; right: 16px; }
+
+/* 5.3 Typographic Artefacts: Press Trim Corner Crop Marks */
+.crop-mark {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  border-color: rgba(244, 241, 234, 0.45);
+  border-style: solid;
+  z-index: 2;
+}
+
+.crop-tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
+.crop-tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; }
+.crop-bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; }
+.crop-br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
+
+/* 5.4 Typographic Artefacts: CMYK & Density Step Calibration Bar (Progressive Unlock: Tier 4) */
+.print-calibration-strip {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  display: none;
+  background: rgba(10, 8, 13, 0.75);
+  padding: 4px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  will-change: opacity, transform;
+}
+
+.cmyk-swatches {
+  display: flex;
+  gap: 4px;
+}
+
+.cmyk-chip {
+  width: 9px;
+  height: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.chip-c { background: #00e5ff; }
+.chip-m { background: #ff007f; }
+.chip-y { background: #ffea00; }
+.chip-k { background: #000000; border-color: #ffffff; }
+.chip-80 { background: #d4d4d8; }
+.chip-50 { background: #71717a; }
+.chip-20 { background: #27272a; }
+
+.calibration-slug {
+  display: flex;
+  gap: 10px;
+  font-family: var(--font-ui-label);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: rgba(244, 241, 234, 0.75);
+  text-transform: uppercase;
+}
+
+/* 6. Towering Stacked Brutalist Letters (Almost Fullscreen Masked Takeover - Image 2 Reference) */
+.alert-letters-column {
+  position: absolute;
+  top: 50%;
+  right: 2vw;
+  transform: translateY(-50%);
+  display: none;
+  opacity: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 94vh;
+  width: 44vw;
+  pointer-events: none;
+  padding: 10px 0;
+  will-change: transform, opacity;
+}
+
+.brutalist-alert.alert-active .alert-letters-column {
+  display: flex !important;
+  opacity: 1 !important;
+}
+
+.brutalist-alert.alert-active .alert-manifesto-block {
+  display: block !important;
+  opacity: 1 !important;
+}
+
+.alert-char {
+  display: block;
+  font-family: var(--font-big-label);
+  font-size: clamp(75px, calc(90vh / var(--char-count, 4)), 24vh);
+  line-height: 0.82;
+  text-align: center;
+  user-select: none;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Solid Fill in Background Layer (Layer 0.8 - Behind Emoji) */
+.alert-fill-column .alert-char {
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Hollow Contour Stroke in Foreground Layer (Layer 1.2 - In Front of Emoji) */
+.alert-stroke-column .alert-char {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 4.5px #ffffff;
+  text-stroke: 4.5px #ffffff;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+}
+
+/* Liquid Subtle Breathing on Letters */
+.alert-letters-column .alert-char:nth-child(1) { animation: charLiquid 3.4s ease-in-out infinite alternate; }
+.alert-letters-column .alert-char:nth-child(2) { animation: charLiquid 3.4s ease-in-out infinite alternate 0.4s; }
+.alert-letters-column .alert-char:nth-child(3) { animation: charLiquid 3.4s ease-in-out infinite alternate 0.8s; }
+.alert-letters-column .alert-char:nth-child(4) { animation: charLiquid 3.4s ease-in-out infinite alternate 1.2s; }
+.alert-letters-column .alert-char:nth-child(5) { animation: charLiquid 3.4s ease-in-out infinite alternate 1.6s; }
+.alert-letters-column .alert-char:nth-child(6) { animation: charLiquid 3.4s ease-in-out infinite alternate 2.0s; }
+
+@keyframes charLiquid {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.025, 0.98) rotate(-1deg); }
+  100% { transform: scale(0.985, 1.03) rotate(1.2deg); }
+}
+
+/* Punch Pop Shudder on Hits during Active Alert */
+.brutalist-alert.alert-active.hit-pop .alert-char {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+/* ==========================================================================
+   2. BIG MASKED WATERMARK LABELS IN BACKGROUND
+   ========================================================================== */
+.bg-stencil-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  z-index: 2;
+  pointer-events: none;
+  width: 150vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5vw;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stencil-track {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+/* Top Marquee Ribbon */
+.top-track {
+  opacity: 0.22;
+}
+
+.top-text {
+  font-family: var(--font-big-label);
+  font-size: 3.2vw;
+  letter-spacing: 6px;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  animation: marqueeDrift 45s linear infinite;
+}
+
+@keyframes marqueeDrift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-35%); }
+}
+
+/* Massive Center Watermark */
+.center-track {
+  opacity: 0.75;
+}
+
+.center-text {
+  font-family: var(--font-big-label);
+  font-size: 15vw;
+  font-weight: normal;
+  letter-spacing: 4px;
+  line-height: 0.9;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 3px rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 100%);
+  -webkit-background-clip: text;
+  text-shadow: 0 0 50px rgba(255, 255, 255, 0.08);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.center-text.flare {
+  -webkit-text-stroke: 4px var(--tier-accent);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, var(--tier-accent) 100%);
+  -webkit-background-clip: text;
+  text-shadow: 0 0 70px var(--tier-accent);
+  transform: scale(1.05);
+}
+
+/* Foreground Masked Mirror of Stencil Track (Traces Stroke Across Emoji Head) */
+.stencil-fg-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  z-index: 4;
+  pointer-events: none;
+  width: 150vw;
+  display: flex;
+  justify-content: center;
+}
+
+.stencil-fg-text {
+  font-family: var(--font-big-label);
+  font-size: 15vw;
+  letter-spacing: 4px;
+  line-height: 0.9;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 2.5px rgba(244, 241, 234, 0.55);
+  text-stroke: 2.5px rgba(244, 241, 234, 0.55);
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.8));
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stencil-fg-text.flare {
+  -webkit-text-stroke: 3.5px var(--tier-accent);
+  text-stroke: 3.5px var(--tier-accent);
+  transform: scale(1.05);
+}
+
+/* Bottom Status Stencil */
+.bottom-track {
+  opacity: 0.18;
+}
+
+.bottom-text {
+  font-family: var(--font-big-label);
+  font-size: 2.4vw;
+  letter-spacing: 5px;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   3. AUTHENTIC ORIGAMI BATTLE BANNERS (Image 2 Reference)
+   ========================================================================== */
+.origami-banner {
+  position: relative;
+  display: inline-flex;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.85));
+  animation: hudBreathingFloat 3.8s ease-in-out infinite alternate;
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes hudBreathingFloat {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-4px) rotate(0.6deg); }
+}
+
+/* Slanted Banner Body with Pixel-Perfect Solid Box-Shadow Plate */
+.origami-banner .banner-body {
+  position: relative;
+  background: #000000;
+  border: 3px solid #ffffff;
+  transform: skewX(-12deg);
+  padding: 10px 24px 12px 26px;
+  box-shadow: -8px 8px 0 var(--tier-accent), 0 8px 24px rgba(0, 0, 0, 0.7);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Crisp SVG Origami Chevrons (Attached directly to Left Edge) */
+.origami-chevrons-svg {
+  position: absolute;
+  left: -22px;
+  top: 50%;
+  transform: translateY(-50%) skewX(12deg);
+  width: 26px;
+  height: 38px;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(2px 2px 0 var(--tier-accent));
+  animation: chevronJitterPulse 2.4s infinite ease-in-out;
+}
+
+@keyframes chevronJitterPulse {
+  0%, 100% { transform: translateY(-50%) skewX(12deg) scale(1); }
+  50% { transform: translateY(-50%) skewX(12deg) scale(1.08) translateX(-2px); }
+}
+
+/* Crisp SVG Folded Paper Tab (Top-Right Corner) */
+.origami-tab-svg {
+  position: absolute;
+  right: -10px;
+  top: -4px;
+  width: 18px;
+  height: 20px;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(2px 2px 0 var(--tier-accent));
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), top 0.3s ease, right 0.3s ease;
+}
+
+/* Tier-based Dynamic Chevron & Origami Tab Physical Evolution */
+.origami-banner.tier-0 .origami-chevrons-svg {
+  transform: translateY(-50%) skewX(12deg) scale(0.9);
+  left: -18px;
+}
+.origami-banner.tier-1 .origami-chevrons-svg {
+  transform: translateY(-50%) skewX(12deg) scale(1.05);
+  left: -22px;
+}
+.origami-banner.tier-2 .origami-chevrons-svg {
+  transform: translateY(-50%) skewX(14deg) scale(1.22);
+  left: -26px;
+}
+.origami-banner.tier-3 .origami-chevrons-svg {
+  transform: translateY(-50%) skewX(16deg) scale(1.38) rotate(-3deg);
+  left: -30px;
+}
+.origami-banner.tier-4 .origami-chevrons-svg {
+  transform: translateY(-50%) skewX(18deg) scale(1.52) rotate(-5deg);
+  left: -34px;
+}
+.origami-banner.tier-5 .origami-chevrons-svg {
+  transform: translateY(-50%) skewX(20deg) scale(1.68) rotate(-8deg);
+  left: -38px;
+}
+.origami-banner.tier-6 .origami-chevrons-svg {
+  transform: translateY(-50%) skewX(22deg) scale(1.88) rotate(-10deg);
+  left: -44px;
+  filter: drop-shadow(4px 4px 0 #ff0055) drop-shadow(-4px -4px 0 #00f0ff);
+}
+
+.origami-banner.tier-2 .origami-tab-svg {
+  transform: scale(1.15) rotate(5deg);
+  top: -6px;
+  right: -12px;
+}
+.origami-banner.tier-4 .origami-tab-svg {
+  transform: scale(1.38) rotate(12deg);
+  top: -9px;
+  right: -16px;
+}
+.origami-banner.tier-6 .origami-tab-svg {
+  transform: scale(1.68) rotate(22deg);
+  top: -14px;
+  right: -20px;
+}
+
+/* ==========================================================================
+   4. FIGHTING GAME MATCH CLOCK (Top-Left, Origami Style)
+   ========================================================================== */
+.clock-banner {
+  position: absolute;
+  top: 36px;
+  left: 48px;
+  z-index: 10;
+}
+
+.clock-banner .banner-body {
+  min-width: 230px;
+}
+
+.clock-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.round-badge {
+  background: var(--tier-accent);
+  color: #ffffff;
+  font-family: var(--font-heavy);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 0 #000;
+  box-shadow: 1px 1px 0 #fff;
+  transition: background-color 0.25s ease;
+}
+
+.clock-tag {
+  font-family: var(--font-fight);
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  color: #facc15;
+  text-transform: uppercase;
+}
+
+.clock-time-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.clock-time {
+  font-family: var(--font-heavy);
+  font-size: 40px;
+  line-height: 1;
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000;
+}
+
+.clock-date {
+  font-family: var(--font-fight);
+  font-size: 13px;
+  letter-spacing: 1.2px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   5. EVOLVING FIGHTING GAME COMBO HUD (Top-Right, Image 2 + 4)
+   ========================================================================== */
+.combo-hud {
+  position: absolute;
+  top: 36px;
+  right: 48px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 36px;
+  pointer-events: none;
+}
+
+.combo-banner .banner-body {
+  min-width: 230px;
+  text-align: right;
+}
+
+/* Violent Kinetic Punch Snap on Hit */
+.combo-banner.hit-pop {
+  animation: bannerHitSnap 0.18s cubic-bezier(0.12, 0.8, 0.32, 1);
+}
+
+@keyframes bannerHitSnap {
+  0% { transform: scale(1.18) rotate(-4deg) skewX(-18deg); }
+  40% { transform: scale(0.92) rotate(2deg) skewX(-8deg); }
+  100% { transform: scale(1) rotate(0deg) skewX(-12deg); }
+}
+
+.clock-banner.hit-pop {
+  animation: clockHitSnap 0.18s cubic-bezier(0.12, 0.8, 0.32, 1);
+}
+
+@keyframes clockHitSnap {
+  0% { transform: scale(1.12) rotate(2deg) skewX(-15deg); }
+  40% { transform: scale(0.95) rotate(-1deg) skewX(-9deg); }
+  100% { transform: scale(1) rotate(0deg) skewX(-12deg); }
+}
+
+/* HEET Flaming Crown (Image 4 Reference) */
+.heet-flame-crown {
+  position: absolute;
+  top: -46px;
+  right: 18px;
+  width: 58px;
+  height: 58px;
+  z-index: 8;
+  animation: heetFlameFlicker 0.4s infinite alternate;
+  filter: drop-shadow(0 0 14px #ff007f);
+}
+
+.heet-flame-crown.hidden {
+  display: none;
+}
+
+.heet-crown-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes heetFlameFlicker {
+  0% { transform: scale(1) rotate(-3deg); filter: drop-shadow(0 0 12px #ff007f); }
+  100% { transform: scale(1.15) rotate(4deg); filter: drop-shadow(0 0 22px #ff0055); }
+}
+
+/* Warning Alert Badge on Combo HUD (Image 3 Reference) */
+.combo-alert-badge {
+  position: absolute;
+  top: -12px;
+  left: -10px;
+  width: 28px;
+  height: 28px;
+  background: #ef4444;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heavy);
+  font-size: 18px;
+  font-weight: 900;
+  box-shadow: 2px 2px 0 #000, 0 0 16px #ef4444;
+  z-index: 9;
+  animation: alertBadgeThrob 0.35s infinite alternate;
+}
+
+.combo-alert-badge.hidden {
+  display: none;
+}
+
+@keyframes alertBadgeThrob {
+  0% { transform: scale(0.9) rotate(-6deg); }
+  100% { transform: scale(1.18) rotate(8deg); }
+}
+
+/* ==========================================================================
+   COMBO TIER SHAPE & DISTORTION EVOLUTIONS (Tiers 0 to 6)
+   Complex Jagged Polygon Morphing & Escalating Distortion
+   ========================================================================== */
+
+/* Tier 0: Casual (Sleek Faceted Origami Knife Plate) */
+.origami-banner.tier-0,
+.combo-banner.tier-0 {
+  --tier-accent: #64748b;
+}
+.combo-banner.tier-0 .banner-body {
+  border-color: #ffffff;
+  box-shadow: -8px 8px 0 #475569, 0 8px 24px rgba(0, 0, 0, 0.7);
+}
+.clock-banner.tier-0 .banner-body {
+  border-color: #ffffff;
+  box-shadow: -8px 8px 0 #475569, 0 8px 24px rgba(0, 0, 0, 0.7);
+}
+
+/* Tier 1: SMART! (Electric Cyan Energy Blades) */
+.origami-banner.tier-1,
+.combo-banner.tier-1 {
+  --tier-accent: #00f0ff;
+}
+.combo-banner.tier-1 .banner-body {
+  border-color: #00f0ff;
+  box-shadow: -10px 10px 0 #00f0ff, 0 0 32px rgba(0, 240, 255, 0.65);
+}
+.clock-banner.tier-1 .banner-body {
+  border-color: #00f0ff;
+  box-shadow: -10px 10px 0 #00f0ff, 0 0 32px rgba(0, 240, 255, 0.65);
+}
+
+/* Tier 2: BIG BRAIN! (Armor Notched Fangs & Inverted V-Slits) */
+.origami-banner.tier-2,
+.combo-banner.tier-2 {
+  --tier-accent: #facc15;
+}
+.combo-banner.tier-2 .banner-body {
+  border-color: #facc15;
+  box-shadow: -12px 12px 0 #facc15, 0 0 42px rgba(250, 204, 21, 0.8);
+}
+.clock-banner.tier-2 .banner-body {
+  border-color: #facc15;
+  box-shadow: -12px 12px 0 #facc15, 0 0 42px rgba(250, 204, 21, 0.8);
+}
+
+/* Tier 3: NERD RAGE! (Serrated Flame Spikes & HEET Crown) */
+.origami-banner.tier-3,
+.combo-banner.tier-3 {
+  --tier-accent: #ff007f;
+}
+.combo-banner.tier-3 .banner-body {
+  border-color: #ff007f;
+  box-shadow: -15px 15px 0 #ff007f, 0 0 55px rgba(255, 0, 127, 0.95);
+  animation: tier3FlameThrob 0.4s infinite alternate;
+}
+.clock-banner.tier-3 .banner-body {
+  border-color: #ff007f;
+  box-shadow: -14px 14px 0 #ff007f, 0 0 50px rgba(255, 0, 127, 0.9);
+}
+
+@keyframes tier3FlameThrob {
+  0% { transform: skewX(-12deg) scale(1); }
+  100% { transform: skewX(-14deg) scale(1.03); }
+}
+
+/* Tier 4: ACKCHYUALLY! (Extreme Asymmetric Danger Distortion & Jitter) */
+.origami-banner.tier-4,
+.combo-banner.tier-4 {
+  --tier-accent: #ef4444;
+}
+.combo-banner.tier-4 .banner-body {
+  border-color: #ef4444;
+  box-shadow: -18px 18px 0 #ef4444, 0 0 65px rgba(239, 68, 68, 1);
+  animation: tier4GlitchJitter 0.16s infinite alternate;
+}
+.clock-banner.tier-4 .banner-body {
+  border-color: #ef4444;
+  box-shadow: -16px 16px 0 #ef4444, 0 0 60px rgba(239, 68, 68, 0.95);
+  animation: tier4GlitchJitter 0.16s infinite alternate;
+}
+
+@keyframes tier4GlitchJitter {
+  0% { transform: skewX(-15deg) translate(0, 0); }
+  100% { transform: skewX(-17deg) translate(-2px, 1px); }
+}
+
+/* Tier 5: GIGA NERD! (Mecha Razor Shards & Chromatic Aberration) */
+.origami-banner.tier-5,
+.combo-banner.tier-5 {
+  --tier-accent: #d946ef;
+}
+.combo-banner.tier-5 .banner-body {
+  border-color: #d946ef;
+  text-shadow: -3px 0 #00f0ff, 3px 0 #ff0055, 0 0 25px #d946ef;
+  box-shadow: -20px 20px 0 #d946ef, 0 0 75px rgba(217, 70, 239, 1);
+  animation: tier5MechaPulse 0.3s infinite alternate;
+}
+.clock-banner.tier-5 .banner-body {
+  border-color: #d946ef;
+  box-shadow: -18px 18px 0 #d946ef, 0 0 70px rgba(217, 70, 239, 0.95);
+  animation: tier5MechaPulse 0.3s infinite alternate;
+}
+
+@keyframes tier5MechaPulse {
+  0% { transform: skewX(-14deg) scale(1); filter: drop-shadow(0 0 10px var(--tier-accent)); }
+  100% { transform: skewX(-16deg) scale(1.025); filter: drop-shadow(0 0 25px var(--tier-accent)); }
+}
+
+/* Tier 6: 4D OMEGA BRAIN! (Maximum Hyper-Strobe & Intense Pulse) */
+.origami-banner.tier-6,
+.combo-banner.tier-6 {
+  --tier-accent: #ff0055;
+}
+.combo-banner.tier-6 .banner-body {
+  border-color: #facc15;
+  animation: hyperTierStrobe 0.35s infinite alternate, hyperHudVibrate 0.08s infinite;
+  box-shadow: -22px 22px 0 #ff0055, 0 0 95px #ff0055, 0 0 130px #00f0ff;
+}
+.clock-banner.tier-6 .banner-body {
+  border-color: #facc15;
+  animation: hyperTierStrobe 0.35s infinite alternate, hyperHudVibrate 0.08s infinite;
+  box-shadow: -20px 20px 0 #ff0055, 0 0 85px #ff0055, 0 0 120px #00f0ff;
+}
+
+@keyframes hyperTierStrobe {
+  0% {
+    border-color: #ff0055;
+    box-shadow: -22px 22px 0 #ff0055, 0 0 95px #ff0055, 0 0 130px #00f0ff;
+  }
+  50% {
+    border-color: #00f0ff;
+    box-shadow: -22px 22px 0 #00f0ff, 0 0 95px #00f0ff, 0 0 130px #ff0055;
+  }
+  100% {
+    border-color: #facc15;
+    box-shadow: -22px 22px 0 #facc15, 0 0 95px #facc15, 0 0 130px #d946ef;
+  }
+}
+
+@keyframes hyperHudVibrate {
+  0% { transform: skewX(-14deg) translate(0, 0); }
+  50% { transform: skewX(-18deg) translate(-3px, 2px); }
+  100% { transform: skewX(-13deg) translate(2px, -1px); }
+}
+
+.combo-rank {
+  font-family: var(--font-fight);
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: #38bdf8;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+  transition: all 0.25s ease;
+}
+
+.combo-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.combo-num {
+  font-family: var(--font-fight);
+  font-size: 68px;
+  line-height: 0.95;
+  color: #ffffff;
+  text-shadow: 
+    -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000,
+    0 0 24px var(--tier-accent);
+  font-weight: bold;
+}
+
+.combo-hits-suffix {
+  font-family: var(--font-heavy);
+  font-size: 19px;
+  letter-spacing: 2px;
+  color: var(--tier-accent);
+  transition: color 0.25s ease;
+}
+
+/* ==========================================================================
+   STYLED FIGHT GAUGE / PROGRESS BAR (Green to Red Dynamic Duration Meter)
+   ========================================================================== */
+.combo-meter-box {
+  width: 100%;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.combo-meter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-heavy);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.meter-title {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.meter-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #22c55e;
+  text-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  transition: color 0.08s linear, text-shadow 0.08s linear;
+}
+
+.combo-timer-track {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.85);
+  border: 2px solid #000000;
+  outline: 1.5px solid rgba(255, 255, 255, 0.4);
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Subtle diagonal hazard stripes in the track background */
+.combo-timer-track::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(255, 255, 255, 0.06) 6px,
+    rgba(255, 255, 255, 0.06) 12px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Segment tick dividers (10-cell fight gauge) */
+.timer-segment-grid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.timer-segment-grid span {
+  flex: 1;
+  border-right: 1.5px solid rgba(0, 0, 0, 0.7);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+.timer-segment-grid span:last-child {
+  border-right: none;
+}
+
+/* Dynamic Energy Fill from GREEN to RED */
+.combo-timer-fill {
+  position: relative;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #10b981 0%, #84cc16 40%, #eab308 70%, #ef4444 92%, #ff0055 100%);
+  background-size: 260px 100%;
+  box-shadow: 0 0 12px #22c55e, inset 0 2px 0 rgba(255, 255, 255, 0.6);
+  z-index: 2;
+  transition: width 0.04s linear;
+}
+
+/* Leading Edge Glowing Spark Head */
+.timer-spark-head {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  width: 5px;
+  height: 100%;
+  background: #ffffff;
+  box-shadow: 0 0 8px #ffffff, 0 0 16px currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  z-index: 4;
+}
+
+/* Critical warning pulse when time is expiring (< 25%) */
+.combo-timer-track.critical {
+  outline-color: #ef4444;
+  animation: timerCriticalStrobe 0.16s infinite alternate;
+}
+
+@keyframes timerCriticalStrobe {
+  0% { box-shadow: 0 0 8px rgba(239, 68, 68, 0.6), inset 0 0 4px rgba(239, 68, 68, 0.4); }
+  100% { box-shadow: 0 0 24px rgba(255, 0, 85, 1), inset 0 0 12px rgba(255, 0, 85, 0.8); }
+}
+
+/* Total Score Card (Matches Slanted Origami Aesthetic & Evolving Shards) */
+.total-score-card {
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(14px);
+  border: 2px solid #ffffff;
+  transform: skewX(-12deg);
+  box-shadow: -6px 6px 0 var(--tier-accent), 0 6px 20px rgba(0, 0, 0, 0.5);
+  padding: 6px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--accent-color);
+  margin-top: 16px;
+  margin-right: 4px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.score-count {
+  font-family: var(--font-heavy);
+  font-size: 17px;
+  color: #ffea00;
+}
+
+.score-label {
+  opacity: 0.65;
+  font-size: 10px;
+}
+
+.score-divider {
+  opacity: 0.35;
+  font-size: 13px;
+  color: #ffffff;
+  margin: 0 -2px;
+}
+
+.score-rank-badge {
+  background: var(--tier-accent);
+  color: #ffffff;
+  font-family: var(--font-heavy);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 0 8px var(--tier-accent);
+  transition: background-color 0.25s ease;
+}
+
+/* ==========================================================================
+   6. HIT SPARKS, SLASH BLADES & COMIC SOUND FX (Image 1 Reference)
+   ========================================================================== */
+
+/* Explosive Star Hit Spark (Image 1) */
+.hit-spark {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: url('textures/hit_spark_clean.png') center/contain no-repeat;
+  pointer-events: none;
+  animation: hitSparkFlash 0.3s cubic-bezier(0.12, 0.8, 0.32, 1) forwards;
+  filter: drop-shadow(0 0 16px var(--tier-accent));
+}
+
+@keyframes hitSparkFlash {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.25) rotate(22deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+/* Comic Razor Slash Blade (Diagonal Sharp Cut) */
+.comic-slash {
+  position: absolute;
+  width: 280px;
+  height: 6px;
+  background: linear-gradient(90deg, transparent, #ffffff, var(--tier-accent), transparent);
+  box-shadow: 0 0 14px #ffffff, 0 0 28px var(--tier-accent);
+  pointer-events: none;
+  animation: slashBladeFlash 0.22s ease-out forwards;
+}
+
+@keyframes slashBladeFlash {
+  0% {
+    transform: translate(-50%, -50%) scaleX(0.2) rotate(var(--slash-angle, -35deg));
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scaleX(1.4) rotate(var(--slash-angle, -35deg));
+    opacity: 0;
+  }
+}
+
+/* Floating Combat Numbers */
+.damage-text {
+  position: absolute;
+  font-family: var(--font-fight);
+  font-size: 38px;
+  letter-spacing: 1.5px;
+  color: #ffea00;
+  text-shadow: 
+    -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000,
+    0 4px 16px var(--tier-accent);
+  pointer-events: none;
+  animation: floatDamage 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.damage-text.crit {
+  font-family: var(--font-heavy);
+  font-size: 48px;
+  color: #ff0055;
+  text-shadow: 
+    -3px -3px 0 #fff, 3px -3px 0 #fff, -3px 3px 0 #fff, 3px 3px 0 #fff,
+    0 6px 22px rgba(255, 0, 85, 1);
+}
+
+/* Negative IQ Drop (e.g. IQ -1, IQ -2) */
+.damage-text.negative {
+  color: #ef4444;
+  font-family: var(--font-heavy);
+  font-size: 38px;
+  text-shadow: 
+    -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000,
+    0 4px 16px rgba(239, 68, 68, 0.95);
+  animation: dropDamage 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dropDamage {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6) rotate(6deg);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(-50%, -20%) scale(1.2) rotate(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, 50px) scale(0.85) rotate(-16deg);
+    opacity: 0;
+  }
+}
+
+/* Funny Mathematical Operations (e.g. IQ², √IQ, d(IQ)/dt) */
+.damage-text.math-op {
+  color: #00f0ff;
+  font-family: var(--font-heavy);
+  font-size: 38px;
+  text-shadow: 
+    -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000,
+    0 4px 20px rgba(0, 240, 255, 0.9);
+}
+
+@keyframes floatDamage {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5) rotate(-12deg);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(-50%, -85%) scale(1.3) rotate(8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -150%) scale(1.0) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   7. COMIC SPEECH BUBBLE (Image 3 Reference Style - Clean Aligned Architecture)
+   ========================================================================== */
+.comic-bubble {
+  position: absolute;
+  left: 50%;
+  top: 7%;
+  transform: translateX(-50%) translateY(0);
+  z-index: 30;
+  pointer-events: none;
+  max-width: 520px;
+  min-width: 320px;
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: comicBubblePop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes comicBubblePop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(26px) scale(0.85) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.comic-bubble.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(16px) scale(0.9) rotate(2deg);
+}
+
+/* Alert Warning Badge with Spiky Starburst in Top-Right Corner (Image 3) */
+.bubble-alert-badge {
+  position: absolute;
+  top: -20px;
+  right: -12px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  animation: badgePulse 0.4s infinite alternate;
+}
+
+@keyframes badgePulse {
+  0% { transform: scale(1) rotate(-4deg); }
+  100% { transform: scale(1.14) rotate(4deg); }
+}
+
+.badge-starburst {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  background: #e11d48;
+  clip-path: polygon(
+    50% 0%, 65% 28%, 98% 35%, 75% 60%, 
+    85% 95%, 50% 78%, 15% 95%, 25% 60%, 
+    2% 35%, 35% 28%
+  );
+  z-index: 1;
+  filter: drop-shadow(0 0 8px #e11d48);
+}
+
+.badge-shield {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  background: #ef4444;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  font-family: var(--font-heavy);
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #000;
+  box-shadow: 2px 2px 0 #000;
+}
+
+.bubble-inner {
+  position: relative;
+  background: #18181b;
+  border: 3px solid #000000;
+  outline: 2.5px solid #ffffff;
+  padding: 16px 24px 18px 24px;
+  z-index: 3;
+  border-radius: 4px;
+  box-shadow: -8px 8px 0 #e11d48, 0 12px 36px rgba(0, 0, 0, 0.85);
+}
+
+.bubble-tier-label {
+  font-family: var(--font-heavy);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: #ff0055;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.bubble-quote {
+  font-family: var(--font-marker);
+  font-size: 20px;
+  line-height: 1.35;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.bubble-tail {
+  position: absolute;
+  bottom: -20px;
+  left: 38px;
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 22px solid #18181b;
+  z-index: 4;
+  filter: drop-shadow(-3px 3px 0 #e11d48);
+}
+
+/* ==========================================================================
+   8. FULLSCREEN SLASH RIBBON (Milestone Cut-In FX)
+   ========================================================================== */
+.slash-cutin {
+  display: none !important;
+}
+
+.slash-cutin.hidden {
+  display: none;
+}
+
+@keyframes cutinSlide {
+  0% {
+    transform: translateY(-50%) rotate(-8deg) translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(-50%) rotate(-8deg) translateX(0%);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-50%) rotate(-8deg) translateX(0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-50%) rotate(-8deg) translateX(100%);
+    opacity: 0;
+  }
+}
+
+.cutin-ribbon {
+  text-align: center;
+}
+
+.cutin-text {
+  font-family: var(--font-big-label);
+  font-size: 56px;
+  font-weight: normal;
+  letter-spacing: 6px;
+  color: #ffea00;
+  text-shadow: 
+    -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000,
+    0 0 30px var(--tier-accent);
+}
+
+/* ==========================================================================
+   9. SETTINGS GEAR & DRAWER
+   ========================================================================== */
+.btn-settings {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.btn-settings:hover {
+  transform: rotate(90deg) scale(1.1);
+  border-color: var(--tier-accent);
+  box-shadow: 0 0 20px var(--tier-accent);
+}
+
+.settings-drawer {
+  position: absolute;
+  bottom: 80px;
+  right: 24px;
+  width: 340px;
+  max-height: 80vh;
+  background: rgba(10, 11, 16, 0.95);
+  backdrop-filter: blur(24px);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.8), 0 0 24px var(--tier-accent);
+  border-radius: 12px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.settings-drawer.hidden {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  pointer-events: none;
+}
+
+.drawer-header {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.drawer-title {
+  font-family: var(--font-heavy);
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+}
+
+.drawer-close {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.drawer-close:hover {
+  color: #ffffff;
+}
+
+.drawer-scroll {
+  padding: 16px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.drawer-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawer-group.checkbox-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slider-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.drawer-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.slider-val {
+  font-family: var(--font-heavy);
+  font-size: 12px;
+  color: #facc15;
+}
+
+.drawer-select {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  outline: none;
+  cursor: pointer;
+}
+
+.drawer-slider {
+  width: 100%;
+  accent-color: #f43f5e;
+  cursor: pointer;
+}
+
+.drawer-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: #64748b;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 12px;
+}
+
+.drawer-hint strong {
+  color: #cbd5e1;
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT & COLLISION PREVENTION
+   ========================================================================== */
+@media (max-width: 1400px) {
+  .clock-banner {
+    transform: scale(0.85);
+    transform-origin: top left;
+  }
+  .combo-hud {
+    transform: scale(0.85);
+    transform-origin: top right;
+  }
+  .alert-letters-column {
+    right: 4vw;
+    width: 32vw;
+  }
+}
+
+@media (max-width: 1024px) {
+  .clock-banner {
+    transform: scale(0.72);
+    transform-origin: top left;
+  }
+  .combo-hud {
+    transform: scale(0.72);
+    transform-origin: top right;
+  }
+  .alert-letters-column {
+    right: 2vw;
+    width: 28vw;
+  }
+  .alert-manifesto-block {
+    transform: scale(0.8);
+    transform-origin: bottom left;
+  }
+  .print-calibration-strip {
+    transform: translateX(-50%) scale(0.75);
+  }
+}

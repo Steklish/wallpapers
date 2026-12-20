@@ -1,0 +1,752 @@
+/* ==========================================================================
+   DEFAULT PARALLAX • MULTI-PLANE LIVE WALLPAPER STYLESHEET
+   High-performance GPU-accelerated parallax with screen damage & noise overlays
+   ========================================================================== */
+
+@font-face {
+  font-family: 'DarkReborn';
+  src: url('fonts/DarkReborn-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --zoom-scale: 1.10;
+  --noise-opacity: 0.49;
+  --noise-blend-mode: overlay;
+  --damage-opacity: 0.07;
+  --damage-opacity-2: 0.0;
+  --cursor-light-opacity: 0.0;
+  --edge-chroma-opacity: 0.25;
+  --back-glow-opacity: 0.75;
+  --fog-opacity: 0.65;
+  --particles-opacity: 0.85;
+  --clock-opacity: 0.90;
+  --clock-x: 50%;
+  --clock-y: 48%;
+  --clock-scale: 1.0;
+  --clock-rgb: 235, 246, 224;
+  --clock-sec-rgb: 168, 255, 72;
+  --clock-back-opacity: 0.55;
+  --clock-back-rgb: 168, 255, 72;
+  --clock-back-scale: 1.04;
+  --clock-back-offset-x: 8px;
+  --clock-back-offset-y: 6px;
+  --clock-back-outline-width: 1.8px;
+  --clock-back-letter-spacing: 0px;
+  --clock-back-blur: 0px;
+  --clock-back-blend-mode: normal;
+  --geo-vines-opacity: 0.75;
+  --back-glow-rgb: 168, 255, 72;
+  --back-glow-mid-rgb: 110, 215, 45;
+  --cursor-light-rgb: 235, 255, 235;
+  
+  --accent-color: #52c41a;
+  --accent-glow: rgba(82, 196, 26, 0.45);
+  --hud-bg: rgba(14, 18, 14, 0.82);
+  --hud-border: rgba(255, 255, 255, 0.12);
+  --hud-text-primary: #e6f4ea;
+  --hud-text-secondary: #8fa393;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #0d110d;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   3D VIEWPORT & SCENE CONTAINERS
+   -------------------------------------------------------------------------- */
+.parallax-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.parallax-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   PARALLAX LAYERS (BASE, MID, FORE, VIGNETTE)
+   Centered at (50%, 50%) and scaled equally so zero alignment offset = perfect match
+   -------------------------------------------------------------------------- */
+.parallax-layer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.layer-base {
+  z-index: 1;
+}
+
+.deep-particles-layer {
+  z-index: 1;
+  mix-blend-mode: screen;
+  opacity: var(--particles-opacity, 0.85);
+  will-change: transform;
+}
+
+.mid-particles-layer {
+  z-index: 2;
+  mix-blend-mode: screen;
+  opacity: var(--particles-opacity, 0.85);
+  will-change: transform;
+}
+
+.layer-2nd {
+  z-index: 2;
+}
+
+.back-glow-layer {
+  z-index: 2;
+  mix-blend-mode: screen;
+  opacity: var(--back-glow-opacity, 0.75);
+  background:
+    radial-gradient(ellipse 52% 48% at 54% 46%, rgba(var(--back-glow-rgb, 168, 255, 72), 0.42) 0%, rgba(var(--back-glow-mid-rgb, 110, 215, 45), 0.22) 34%, rgba(var(--back-glow-mid-rgb, 110, 215, 45), 0.08) 60%, transparent 80%),
+    radial-gradient(ellipse 36% 42% at 24% 38%, rgba(var(--back-glow-rgb, 168, 255, 72), 0.28) 0%, rgba(var(--back-glow-mid-rgb, 110, 215, 45), 0.10) 48%, transparent 76%),
+    radial-gradient(ellipse 38% 36% at 45% 84%, rgba(var(--back-glow-rgb, 168, 255, 72), 0.26) 0%, rgba(var(--back-glow-mid-rgb, 110, 215, 45), 0.08) 50%, transparent 75%);
+  will-change: transform, opacity;
+}
+
+.back-fog-layer {
+  z-index: 2;
+  mix-blend-mode: screen;
+  opacity: var(--fog-opacity, 0.65);
+  will-change: transform, opacity;
+}
+
+.layer-3rd {
+  z-index: 3;
+}
+
+.vine-geo-layer {
+  z-index: 3;
+  mix-blend-mode: screen;
+  opacity: var(--geo-vines-opacity, 0.75);
+  will-change: transform, opacity;
+}
+
+.clock-layer {
+  z-index: 3;
+  display: block;
+  opacity: var(--clock-opacity, 0.90);
+}
+
+.clock-back-layer {
+  z-index: 3;
+  display: block;
+  opacity: var(--clock-back-opacity, 0.55);
+  mix-blend-mode: var(--clock-back-blend-mode, normal);
+}
+
+.clock-card {
+  position: absolute;
+  left: var(--clock-x, 50%);
+  top: var(--clock-y, 48%);
+  transform: translate(-50%, -50%) scale(var(--clock-scale, 1.0));
+  transform-origin: center center;
+  text-align: center;
+  font-family: 'DarkReborn', "Segoe UI Variable Display", serif;
+  color: rgb(var(--clock-rgb, 235, 246, 224));
+  text-shadow:
+    0 0 28px rgba(var(--clock-sec-rgb, 168, 255, 72), 0.35),
+    0 6px 26px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+}
+
+.clock-main {
+  font-size: clamp(78px, 9vw, 156px);
+  font-weight: normal;
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-sub {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  font-size: clamp(16px, 1.5vw, 24px);
+  letter-spacing: 0.14em;
+  color: rgba(var(--clock-rgb, 235, 246, 224), 0.82);
+}
+
+.clock-sec {
+  color: rgb(var(--clock-sec-rgb, 168, 255, 72));
+  text-shadow: 0 0 14px rgba(var(--clock-sec-rgb, 168, 255, 72), 0.65);
+}
+
+/* Back Clock Duplicate (defined AFTER .clock-card so relative offset, scale & solid/outline fill take precedence) */
+.clock-card.clock-back-card {
+  left: calc(var(--clock-x, 50%) + var(--clock-back-offset-x, 8px));
+  top: calc(var(--clock-y, 48%) + var(--clock-back-offset-y, 6px));
+  transform: translate(-50%, -50%) scale(calc(var(--clock-scale, 1.0) * var(--clock-back-scale, 1.04)));
+  color: rgb(var(--clock-back-rgb, 168, 255, 72));
+  text-shadow: 0 0 22px rgba(var(--clock-back-rgb, 168, 255, 72), 0.35);
+  filter: blur(var(--clock-back-blur, 0px));
+}
+
+.clock-card.clock-back-card .clock-main {
+  color: rgb(var(--clock-back-rgb, 168, 255, 72));
+  -webkit-text-stroke: 0px transparent;
+  letter-spacing: calc(0.04em + var(--clock-back-letter-spacing, 0px));
+}
+
+.clock-card.clock-back-card .clock-sub,
+.clock-card.clock-back-card .clock-sec {
+  color: rgb(var(--clock-back-rgb, 168, 255, 72));
+  -webkit-text-stroke: 0px transparent;
+  text-shadow: none;
+  letter-spacing: calc(0.14em + var(--clock-back-letter-spacing, 0px) * 0.35);
+}
+
+.clock-card.clock-back-card.clock-back-outline {
+  text-shadow: none;
+}
+
+.clock-card.clock-back-card.clock-back-outline .clock-main,
+.clock-card.clock-back-card.clock-back-outline .clock-sub,
+.clock-card.clock-back-card.clock-back-outline .clock-sec {
+  color: transparent;
+  -webkit-text-stroke: var(--clock-back-outline-width, 1.8px) rgb(var(--clock-back-rgb, 168, 255, 72));
+}
+
+.clock-card.clock-back-card.clock-back-outline .clock-sub,
+.clock-card.clock-back-card.clock-back-outline .clock-sec {
+  -webkit-text-stroke: calc(var(--clock-back-outline-width, 1.8px) * 0.55) rgb(var(--clock-back-rgb, 168, 255, 72));
+}
+
+.layer-4th {
+  z-index: 4;
+}
+
+/* --------------------------------------------------------------------------
+   OVER-LAYER HALATION / REAL-LIFE LIGHT BLOOM BLEEDING THROUGH FOREGROUND
+   -------------------------------------------------------------------------- */
+.over-bloom-layer {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 120vw;
+  height: 120vh;
+  pointer-events: none;
+  z-index: 9;
+  mix-blend-mode: screen;
+  opacity: var(--over-bloom-opacity, 0.45);
+  filter: blur(28px);
+  background:
+    radial-gradient(ellipse 38% 36% at 54% 46%, rgba(var(--back-glow-rgb, 168, 255, 72), 0.50) 0%, rgba(var(--back-glow-mid-rgb, 110, 215, 45), 0.22) 38%, transparent 72%),
+    radial-gradient(ellipse 26% 30% at 24% 38%, rgba(var(--back-glow-rgb, 168, 255, 72), 0.34) 0%, rgba(var(--back-glow-mid-rgb, 110, 215, 45), 0.12) 45%, transparent 72%),
+    radial-gradient(ellipse 28% 26% at 45% 84%, rgba(var(--back-glow-rgb, 168, 255, 72), 0.32) 0%, rgba(var(--back-glow-mid-rgb, 110, 215, 45), 0.10) 45%, transparent 72%);
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   CURSOR SPECULAR LIGHTING (SUBTLE DEPTH ILLUMINATION)
+   -------------------------------------------------------------------------- */
+.cursor-light {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  mix-blend-mode: soft-light;
+  opacity: var(--cursor-light-opacity, 0.85);
+  background: radial-gradient(
+    circle 500px at var(--mouse-screen-x, 50%) var(--mouse-screen-y, 50%),
+    rgba(var(--cursor-light-rgb, 235, 255, 235), 0.24) 0%,
+    rgba(var(--cursor-light-rgb, 235, 255, 235), 0.09) 40%,
+    transparent 75%
+  );
+  transition: opacity 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   OPTICAL EDGE CHROMA VIGNETTE (RADIAL LENS DISPERSION)
+   -------------------------------------------------------------------------- */
+.edge-chroma-vignette {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 18;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    ellipse 85% 85% at 50% 50%,
+    transparent 45%,
+    rgba(255, 50, 80, 0.05) 72%,
+    rgba(30, 200, 255, 0.16) 100%
+  );
+  opacity: var(--edge-chroma-opacity, 0.25);
+  will-change: opacity;
+  transition: opacity 0.2s ease;
+}
+
+/* --------------------------------------------------------------------------
+   POST-PROCESSING: NOISE TEXTURE OVERLAY
+   Applied with mix-blend-mode: overlay (as requested)
+   -------------------------------------------------------------------------- */
+.noise-overlay {
+  position: fixed;
+  top: -5%;
+  left: -5%;
+  width: 110vw;
+  height: 110vh;
+  background-image: url('noise.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  mix-blend-mode: var(--noise-blend-mode, overlay);
+  pointer-events: none;
+  z-index: 20;
+  opacity: var(--noise-opacity, 0.65);
+  will-change: opacity;
+}
+
+/* --------------------------------------------------------------------------
+   POST-PROCESSING: SCREEN DAMAGE OVERLAYS
+   Applied with mix-blend-mode: screen (scratches, dust, fractures on top)
+   -------------------------------------------------------------------------- */
+.screen-damage-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 30;
+  will-change: opacity;
+}
+
+.damage-grunge {
+  background-image: url('screen_damage.jpg');
+  opacity: var(--damage-opacity, 0.35);
+}
+
+.damage-cracks {
+  background-image: url('screen_damage_2.png');
+  opacity: var(--damage-opacity-2, 0.25);
+  z-index: 31;
+}
+
+/* --------------------------------------------------------------------------
+   CALIBRATION ALIGNMENT GRID & MARKER
+   -------------------------------------------------------------------------- */
+.calibration-grid {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 80;
+  transition: opacity 0.25s ease;
+}
+
+.calibration-grid.hidden {
+  display: none;
+}
+
+.cal-crosshair-x {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(82, 196, 26, 0.45);
+  box-shadow: 0 0 8px rgba(82, 196, 26, 0.6);
+}
+
+.cal-crosshair-y {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: rgba(82, 196, 26, 0.45);
+  box-shadow: 0 0 8px rgba(82, 196, 26, 0.6);
+}
+
+.cal-center-marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 48px;
+  border: 1px solid rgba(82, 196, 26, 0.7);
+  background: rgba(14, 20, 14, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 6px;
+  box-shadow: 0 0 20px rgba(82, 196, 26, 0.35);
+}
+
+.cal-badge {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: #73d13d;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   HUD TOGGLE BUTTON (HIDDEN PER USER SETTINGS - TOGGLED VIA 'S' KEY)
+   -------------------------------------------------------------------------- */
+.hud-toggle-btn {
+  display: none !important;
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(18, 24, 18, 0.65);
+  border: 1px solid var(--hud-border);
+  color: var(--hud-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.hud-toggle-btn svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--hud-text-primary);
+  transition: transform 0.4s ease;
+}
+
+.hud-toggle-btn:hover {
+  background: rgba(30, 42, 30, 0.85);
+  border-color: rgba(82, 196, 26, 0.5);
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: scale(1.06);
+}
+
+.hud-toggle-btn:hover svg {
+  transform: rotate(60deg);
+}
+
+/* --------------------------------------------------------------------------
+   FROSTED GLASS HUD SETTINGS DECK
+   -------------------------------------------------------------------------- */
+.parallax-hud {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  width: 360px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  border-radius: 16px;
+  background: var(--hud-bg);
+  border: 1px solid var(--hud-border);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65), 0 0 1px rgba(255, 255, 255, 0.2) inset;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--hud-text-primary);
+}
+
+.parallax-hud.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px) scale(0.97);
+}
+
+/* Scrollbar Styling */
+.parallax-hud::-webkit-scrollbar {
+  width: 6px;
+}
+.parallax-hud::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+.parallax-hud::-webkit-scrollbar-thumb:hover {
+  background: rgba(82, 196, 26, 0.5);
+}
+
+.hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hud-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-icon {
+  font-size: 18px;
+}
+
+.hud-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--hud-text-primary);
+}
+
+.hud-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--hud-text-secondary);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.hud-close-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hud-body {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hud-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.hud-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  color: #73d13d;
+  text-transform: uppercase;
+}
+
+/* Sliders */
+.hud-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hud-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--hud-text-secondary);
+}
+
+.hud-val {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a0d911;
+  font-family: monospace;
+}
+
+.hud-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.hud-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #73d13d;
+  cursor: pointer;
+  border: 2px solid #142014;
+  box-shadow: 0 0 10px rgba(115, 209, 61, 0.6);
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.hud-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  background: #95de64;
+}
+
+/* Field Row & Pill Buttons */
+.hud-field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hud-label {
+  font-size: 12px;
+  color: var(--hud-text-secondary);
+}
+
+.hud-btn-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 6px;
+}
+
+.hud-pill-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--hud-text-secondary);
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.hud-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.hud-pill-btn.active {
+  background: rgba(82, 196, 26, 0.25);
+  border-color: rgba(82, 196, 26, 0.7);
+  color: #73d13d;
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(82, 196, 26, 0.25);
+}
+
+/* Toggles */
+.hud-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--hud-text-secondary);
+}
+
+.hud-switch {
+  cursor: pointer;
+  accent-color: #52c41a;
+  width: 16px;
+  height: 16px;
+}
+
+/* Action Buttons */
+.hud-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.hud-action-btn {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.hud-action-btn.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--hud-text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hud-action-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.hud-action-btn.primary {
+  background: #389e0d;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(56, 158, 13, 0.4);
+}
+
+.hud-action-btn.primary:hover {
+  background: #52c41a;
+  box-shadow: 0 6px 18px rgba(82, 196, 26, 0.55);
+}
+
+.hud-footer-hint {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+  text-align: center;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
+.hud-footer-hint kbd {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-family: inherit;
+  color: #fff;
+}

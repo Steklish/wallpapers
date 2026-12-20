@@ -1,0 +1,367 @@
+{
+  "title": "Live ASCII Flower Blossom",
+  "description": "Interactive procedural ASCII flower blossoms and fluttering sakura petals that dynamically react to cursor movement, clicks, and drag painting.",
+  "type": "web",
+  "file": "index.html",
+  "general": {
+    "supportsaudioprocessing": true,
+    "properties": {
+      "themeKey": {
+        "order": 0,
+        "text": "Theme Palette",
+        "type": "combo",
+        "value": "5",
+        "options": [
+          {
+            "label": "Sakura",
+            "value": "0"
+          },
+          {
+            "label": "Cyber",
+            "value": "1"
+          },
+          {
+            "label": "Matrix",
+            "value": "2"
+          },
+          {
+            "label": "Lotus",
+            "value": "3"
+          },
+          {
+            "label": "Sunset",
+            "value": "4"
+          },
+          {
+            "label": "Zen",
+            "value": "5"
+          },
+          {
+            "label": "Vaporwave",
+            "value": "6"
+          },
+          {
+            "label": "Nebula",
+            "value": "7"
+          },
+          {
+            "label": "Emerald",
+            "value": "8"
+          },
+          {
+            "label": "Crimson",
+            "value": "9"
+          },
+          {
+            "label": "Amber",
+            "value": "10"
+          }
+        ]
+      },
+      "flowerShapePreset": {
+        "order": 1,
+        "text": "Flower Shape",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "All (Natural Meadow)",
+            "value": "0"
+          },
+          {
+            "label": "Sakura (5-Petal)",
+            "value": "1"
+          },
+          {
+            "label": "Daisy (Radiating)",
+            "value": "2"
+          },
+          {
+            "label": "Peony (Ruffled)",
+            "value": "3"
+          },
+          {
+            "label": "Lotus (Star)",
+            "value": "4"
+          },
+          {
+            "label": "Sunburst (Sunflower)",
+            "value": "5"
+          },
+          {
+            "label": "Camellia (Mandala)",
+            "value": "6"
+          },
+          {
+            "label": "Carnation (Zigzag)",
+            "value": "7"
+          },
+          {
+            "label": "Orchid (Winged)",
+            "value": "8"
+          }
+        ]
+      },
+      "maxFlowers": {
+        "order": 2,
+        "text": "Max Active Flowers",
+        "type": "slider",
+        "min": 1,
+        "max": 10,
+        "value": 2,
+        "editable": true
+      },
+      "enableLens": {
+        "order": 3,
+        "text": "Subtle Glass Curvature",
+        "type": "bool",
+        "value": true
+      },
+      "curvature": {
+        "order": 4,
+        "text": "Curvature (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 20,
+        "value": 19,
+        "editable": true
+      },
+      "autoLensZoom": {
+        "order": 5,
+        "text": "Curvature Zoom Compensation",
+        "type": "bool",
+        "value": true
+      },
+      "lensZoom": {
+        "order": 6,
+        "text": "Extra Zoom (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 50,
+        "value": 0,
+        "editable": true
+      },
+      "enableChroma": {
+        "order": 7,
+        "text": "Edge Chromatic Aberration",
+        "type": "bool",
+        "value": true
+      },
+      "chromaIntensity": {
+        "order": 8,
+        "text": "Chroma Intensity (%)",
+        "type": "slider",
+        "min": 10,
+        "max": 250,
+        "value": 95,
+        "editable": true
+      },
+      "enableCalendar": {
+        "order": 9,
+        "text": "ASCII Calendar (Top Left)",
+        "type": "bool",
+        "value": true
+      },
+      "enableGothicClock": {
+        "order": 10,
+        "text": "Slender Gothic Clock (Top Right)",
+        "type": "bool",
+        "value": true
+      },
+      "clockFontPreset": {
+        "order": 11,
+        "text": "Clock Font Preset",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "Colossal Banner (10-Line)",
+            "value": "0"
+          },
+          {
+            "label": "Gothic Lancet (5-Line)",
+            "value": "1"
+          },
+          {
+            "label": "Cyber Block (5-Line)",
+            "value": "2"
+          },
+          {
+            "label": "Retro Digital (5-Line)",
+            "value": "3"
+          },
+          {
+            "label": "Medieval Runic (5-Line)",
+            "value": "4"
+          }
+        ]
+      },
+      "enableHugeSpectrum": {
+        "order": 12,
+        "text": "Symmetrical Spectrum & Media (Bottom)",
+        "type": "bool",
+        "value": true
+      },
+      "allowWidgetDragging": {
+        "order": 13,
+        "text": "Allow Dragging Widgets",
+        "type": "bool",
+        "value": false
+      },
+      "enableWifiWidget": {
+        "order": 14,
+        "text": "ASCII WiFi Status Widget",
+        "type": "bool",
+        "value": true
+      },
+      "enableBluetoothWidget": {
+        "order": 15,
+        "text": "ASCII Bluetooth Status Widget",
+        "type": "bool",
+        "value": true
+      },
+      "enableBatteryWidget": {
+        "order": 16,
+        "text": "ASCII Battery Status Widget",
+        "type": "bool",
+        "value": true
+      },
+      "enableStorageWidget": {
+        "order": 17,
+        "text": "ASCII Storage Repository",
+        "type": "bool",
+        "value": true
+      },
+      "enablePerfWidget": {
+        "order": 18,
+        "text": "ASCII Performance Matrix",
+        "type": "bool",
+        "value": true
+      },
+      "enableAudioReact": {
+        "order": 19,
+        "text": "Audio Reactivity (Music/Beats)",
+        "type": "bool",
+        "value": true
+      },
+      "audioSensitivity": {
+        "order": 20,
+        "text": "Audio Sensitivity (%)",
+        "type": "slider",
+        "min": 20,
+        "max": 250,
+        "value": 100,
+        "editable": true
+      },
+      "enableSpectrum": {
+        "order": 21,
+        "text": "Styled Botanical Spectrum",
+        "type": "bool",
+        "value": true
+      },
+      "spectrumHeight": {
+        "order": 22,
+        "text": "Spectrum Height (px)",
+        "type": "slider",
+        "min": 80,
+        "max": 360,
+        "value": 240,
+        "editable": true
+      },
+      "enableGodRays": {
+        "order": 23,
+        "text": "Volumetric God Rays",
+        "type": "bool",
+        "value": true
+      },
+      "godRaysIntensity": {
+        "order": 24,
+        "text": "God Rays Intensity (%)",
+        "type": "slider",
+        "min": 10,
+        "max": 100,
+        "value": 15,
+        "editable": true
+      },
+      "screenDamageOpacity": {
+        "order": 25,
+        "text": "Screen Damage Glass (Opacity %)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 20,
+        "editable": true
+      },
+      "noiseOverlayOpacity": {
+        "order": 26,
+        "text": "Noise Texture Grain (Opacity %)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 100,
+        "editable": true
+      },
+      "enableFireflies": {
+        "order": 27,
+        "text": "Bioluminescent Fireflies",
+        "type": "bool",
+        "value": true
+      },
+      "fireflyCount": {
+        "order": 28,
+        "text": "Firefly Count",
+        "type": "slider",
+        "min": 5,
+        "max": 50,
+        "value": 50,
+        "editable": true
+      },
+      "enableFlowerGlow": {
+        "order": 29,
+        "text": "Frosted Glass Underglow",
+        "type": "bool",
+        "value": true
+      },
+      "flowerGlowIntensity": {
+        "order": 30,
+        "text": "Flower Underglow Intensity (%)",
+        "type": "slider",
+        "min": 10,
+        "max": 200,
+        "value": 50,
+        "editable": true
+      },
+      "enableRegionFill": {
+        "order": 31,
+        "text": "Box Drag & Loop Region Fill",
+        "type": "bool",
+        "value": true
+      },
+      "enableWidgetBackgrounds": {
+        "order": 32,
+        "text": "Box-Select Optical Frames",
+        "type": "bool",
+        "value": true
+      },
+      "widgetCurvatureCompensation": {
+        "order": 33,
+        "text": "Frame Curvature Compensation (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 1,
+        "editable": true
+      },
+      "trailPersistence": {
+        "order": 34,
+        "text": "Trail Persistence (s)",
+        "type": "slider",
+        "min": 10,
+        "max": 60,
+        "value": 10,
+        "editable": true
+      }
+    }
+  },
+  "preview": "thumbnail.png"
+}

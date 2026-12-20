@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Default Parallax • Multi-Plane Live Wallpaper</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%200%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+</head>
+<body>
+  <!-- 3D VIEWPORT CONTAINER -->
+  <div id="parallaxViewport" class="parallax-viewport">
+    <div id="parallaxScene" class="parallax-scene">
+
+      <!-- LAYER 0: BASE (Deepest background anchor plane) -->
+      <img id="layerBase" class="parallax-layer layer-base" src="base.png" alt="Base Layer" draggable="false">
+
+      <!-- DEEP PARTICLES (Behind 2nd, 3rd, and 4th layers) -->
+      <canvas id="deepParticlesCanvas" class="parallax-layer deep-particles-layer" width="960" height="540"></canvas>
+
+      <!-- LAYER 1: 2ND (First depth plane) -->
+      <img id="layer2nd" class="parallax-layer layer-2nd" src="2nd.png" alt="2nd Layer" draggable="false">
+
+      <!-- DEEP BACK GLOW & VOLUMETRIC FOG (Under dark foreground layers 3rd & 4th) -->
+      <div id="backGlowLayer" class="parallax-layer back-glow-layer"></div>
+      <canvas id="backFogCanvas" class="parallax-layer back-fog-layer" width="960" height="540"></canvas>
+      <canvas id="midParticlesCanvas" class="parallax-layer mid-particles-layer" width="960" height="540"></canvas>
+
+      <!-- LAYER 2: 3RD (Second depth plane) -->
+      <img id="layer3rd" class="parallax-layer layer-3rd" src="3rd.png" alt="3rd Layer" draggable="false">
+
+      <!-- MOVING ROUND GEOMETRICAL VINE SHAPES (Behind closest layer 4th) -->
+      <canvas id="vineGeoCanvas" class="parallax-layer vine-geo-layer" width="1280" height="720"></canvas>
+
+      <!-- DUPLICATE CLOCK LAYER (Behind main clock, relative position/scale/style) -->
+      <div id="clockBackLayer" class="parallax-layer clock-back-layer">
+        <div id="clockBackCard" class="clock-card clock-back-card">
+          <div id="clockBackMain" class="clock-main">20:00</div>
+          <div id="clockBackSub" class="clock-sub">
+            <span id="clockBackWeekday">thursday</span>
+            <span>·</span>
+            <span id="clockBackDate">dec 17</span>
+            <span>·</span>
+            <span id="clockBackSec" class="clock-sec">21</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BIG DARK REBORN CLOCK (Behind closest layer 4th) -->
+      <div id="clockLayer" class="parallax-layer clock-layer">
+        <div id="clockCard" class="clock-card">
+          <div id="clockMain" class="clock-main">20:00</div>
+          <div class="clock-sub">
+            <span id="clockWeekday">thursday</span>
+            <span>·</span>
+            <span id="clockDate">dec 17</span>
+            <span>·</span>
+            <span id="clockSec" class="clock-sec">21</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYER 3: 4TH (Foreground framing & vignette plane) -->
+      <img id="layer4th" class="parallax-layer layer-4th" src="4th.png" alt="4th Layer" draggable="false">
+
+    </div>
+  </div>
+
+  <!-- REAL-LIFE HALATION / BLOOM BLEEDING THROUGH TOP LAYERS -->
+  <div id="overBloomLayer" class="over-bloom-layer"></div>
+
+  <!-- CURSOR AMBIENT SPECULAR HIGHLIGHT (Subtle reactive lighting) -->
+  <div id="cursorLight" class="cursor-light"></div>
+
+  <!-- OPTICAL EDGE CHROMA VIGNETTE (RADIAL PRISM DISPERSION) -->
+  <div id="edgeChromaVignette" class="edge-chroma-vignette"></div>
+
+  <!-- POST-PROCESSING LAYER 1: NOISE TEXTURE IN OVERLAY BLEND MODE -->
+  <div id="noiseOverlay" class="noise-overlay"></div>
+
+  <!-- POST-PROCESSING LAYER 2: SCREEN DAMAGE (SCRATCHES & GLASS FRACTURES) -->
+  <div id="damageOverlayJpg" class="screen-damage-overlay damage-grunge"></div>
+  <div id="damageOverlayPng" class="screen-damage-overlay damage-cracks"></div>
+
+  <!-- ALIGNMENT CALIBRATION CROSSHAIR (Hidden by default, toggleable) -->
+  <div id="calibrationGrid" class="calibration-grid hidden">
+    <div class="cal-crosshair-x"></div>
+    <div class="cal-crosshair-y"></div>
+    <div class="cal-center-marker">
+      <span class="cal-badge">CENTER 1:1 ALIGNMENT LOCKED</span>
+    </div>
+  </div>
+
+  <!-- HUD TOGGLE BUTTON (HIDDEN PER USER SETTINGS; PRESS 'S' TO TOGGLE) -->
+  <button id="hudToggleBtn" class="hud-toggle-btn hidden" style="display: none;" title="Toggle Settings Deck (Hotkey: S)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+
+  <!-- FROSTED GLASS HUD SETTINGS DECK -->
+  <aside id="parallaxHud" class="parallax-hud hidden">
+    <div class="hud-header">
+      <div class="hud-title-wrap">
+        <span class="hud-icon">🌿</span>
+        <div class="hud-title">PARALLAX CONTROLS</div>
+      </div>
+      <button id="hudCloseBtn" class="hud-close-btn" title="Close Settings">✕</button>
+    </div>
+
+    <div class="hud-body">
+      <!-- Section 1: Parallax Optics -->
+      <div class="hud-group">
+        <div class="hud-group-title">PARALLAX OPTICS</div>
+        
+        <div class="hud-slider-row">
+          <div class="hud-slider-header">
+            <label for="sliderParallax">Parallax Intensity</label>
+            <span id="displayParallax" class="hud-val">15%</span>
+          </div>
+          <input type="range" id="sliderParallax" min="0" max="250" step="5" value="15" class="hud-slider">
+        </div>
+
+        <div class="hud-slider-row">
+          <div class="hud-slider-header">
+            <label for="sliderZoom">Canvas Zoom Scale</label>
+            <span id="displayZoom" class="hud-val">110%</span>
+          </div>
+          <input type="range" id="sliderZoom" min="102" max="135" step="1" value="110" class="hud-slider">
+        </div>
+
+        <div class="hud-slider-row">
+          <div class="hud-slider-header">
+            <label for="sliderTilt">3D Tilt Perspective</label>
+            <span id="displayTilt" class="hud-val">3.0°</span>
+          </div>
+          <input type="range" id="sliderTilt" min="0" max="12" step="0.5" value="3.0" class="hud-slider">
+        </div>
+
+        <div class="hud-slider-row">
+          <div class="hud-slider-header">
+            <label for="sliderSmoothing">Inertia / Smoothness</label>
+            <span id="displaySmoothing" class="hud-val">0.03</span>
+          </div>
+          <input type="range" id="sliderSmoothing" min="0.02" max="0.30" step="0.01" value="0.03" class="hud-slider">
+        </div>
+      </div>
+
+      <!-- Section 2: Overlays & Textures -->
+      <div class="hud-group">
+        <div class="hud-group-title">TEXTURE & DAMAGE OVERLAYS</div>
+
+        <div class="hud-slider-row">
+          <div class="hud-slider-header">
+            <label for="sliderNoise">Noise Texture Opacity</label>
+            <span id="displayNoise" class="hud-val">49%</span>
+          </div>
+          <input type="range" id="sliderNoise" min="0" max="100" step="1" value="49" class="hud-slider">
+        </div>
+
+        <div class="hud-slider-row">
+          <div class="hud-slider-header">
+            <label for="sliderChroma">Edge Chroma Dispersion</label>
+            <span id="displayChroma" class="hud-val">25%</span>
+          </div>
+          <input type="range" id="sliderChroma" min="0" max="100" step="1" value="25" class="hud-slider">
+        </div>
+
+        <div class="hud-slider-row">
+          <div class="hud-slider-header">
+            <label for="sliderDamage">Screen Damage Opacity</label>
+            <span id="displayDamage" class="hud-val">7%</span>
+          </div>
+          <input type="range" id="sliderDamage" min="0" max="100" step="1" value="7" class="hud-slider">
+        </div>
+
+        <div class="hud-field-row">
+          <label class="hud-label">Screen Damage Style</label>
+          <div class="hud-btn-group" id="damageStyleGroup">
+            <button class="hud-pill-btn" data-style="both">Dual Layer</button>
+            <button class="hud-pill-btn active" data-style="grunge">Grunge (JPG)</button>
+            <button class="hud-pill-btn" data-style="cracks">Cracks (PNG)</button>
+            <button class="hud-pill-btn" data-style="none">Off</button>
+          </div>
+        </div>
+
+        <div class="hud-field-row">
+          <label class="hud-label">Noise Blend Mode</label>
+          <div class="hud-btn-group" id="noiseBlendGroup">
+            <button class="hud-pill-btn active" data-blend="overlay">Overlay</button>
+            <button class="hud-pill-btn" data-blend="soft-light">Soft Light</button>
+            <button class="hud-pill-btn" data-blend="screen">Screen</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Dynamics & Calibration -->
+      <div class="hud-group">
+        <div class="hud-group-title">DYNAMICS & CALIBRATION</div>
+
+        <div class="hud-toggle-row">
+          <label for="toggleIdleFloat">Idle Harmonic Float (Breathe)</label>
+          <input type="checkbox" id="toggleIdleFloat" class="hud-switch">
+        </div>
+
+        <div class="hud-toggle-row">
+          <label for="toggleCursorLight">Cursor Specular Glow</label>
+          <input type="checkbox" id="toggleCursorLight" class="hud-switch">
+        </div>
+
+        <div class="hud-toggle-row">
+          <label for="toggleCalibration">Center Alignment Marker</label>
+          <input type="checkbox" id="toggleCalibration" class="hud-switch">
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btnRecenter" class="hud-action-btn secondary">Recenter [Space]</button>
+        <button id="btnReset" class="hud-action-btn primary">Reset Defaults</button>
+      </div>
+
+      <div class="hud-footer-hint">
+        <span>Hotkey: Press <kbd>S</kbd> to toggle Settings • <kbd>Space</kbd> to center</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- SVG OPTICAL FILTERS (EDGE CHROMA DISPERSION) -->
+  <svg style="position: absolute; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
+    <defs>
+      <filter id="edgeChromaFilter" x="-5%" y="-5%" width="110%" height="110%">
+        <!-- Red Channel Outward Shift -->
+        <feOffset id="rShiftFe" in="SourceGraphic" dx="1.0" dy="0.35" result="rShift"/>
+        <feColorMatrix in="rShift" type="matrix"
+          values="1 0 0 0 0
+                  0 0 0 0 0
+                  0 0 0 0 0
+                  0 0 0 1 0" result="red"/>
+
+        <!-- Blue Channel Inward Shift -->
+        <feOffset id="bShiftFe" in="SourceGraphic" dx="-1.0" dy="-0.35" result="bShift"/>
+        <feColorMatrix in="bShift" type="matrix"
+          values="0 0 0 0 0
+                  0 0 0 0 0
+                  0 0 1 0 0
+                  0 0 0 1 0" result="blue"/>
+
+        <!-- Green Channel Anchored Center -->
+        <feColorMatrix in="SourceGraphic" type="matrix"
+          values="0 0 0 0 0
+                  0 1 0 0 0
+                  0 0 0 0 0
+                  0 0 0 1 0" result="green"/>
+
+        <!-- Screen Blend Recombination -->
+        <feBlend mode="screen" in="red" in2="green" result="rg"/>
+        <feBlend mode="screen" in="rg" in2="blue" result="chroma"/>
+      </filter>
+
+      <!-- Organic Flow Warp for Back Layers -->
+      <filter id="backWarpFilter" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence id="backWarpTurb" type="fractalNoise" baseFrequency="0.006 0.015" numOctaves="1" seed="3" result="warpNoise"/>
+        <feDisplacementMap id="backWarpDisp" in="SourceGraphic" in2="warpNoise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- CORE WALLPAPER ENGINE SCRIPT -->
+  <script src="wallpaper.js"></script>
+</body>
+</html>

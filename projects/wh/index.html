@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WH Normal-Mapped Dual-Light Wallpaper</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="glCanvas"></canvas>
+  <canvas id="particleCanvas"></canvas>
+  <div id="filmGrainOverlay" class="film-grain-overlay" aria-hidden="true"></div>
+
+  <aside id="controlsHud" class="hud-panel hidden" aria-label="Lighting Controls">
+    <div class="hud-header">
+      <div>
+        <h2>Scene Controls</h2>
+        <span class="hud-subtitle">Press <kbd>S</kbd> to toggle</span>
+      </div>
+      <button id="resetBtn" class="btn-reset" type="button">Reset</button>
+    </div>
+
+    <div class="control-group">
+      <div class="section-title">Main Character</div>
+      <div class="mode-pills mode-pills-2x2" id="ctrlCharacterGroup">
+        <button type="button" class="mode-btn active" data-character="default">Default</button>
+        <button type="button" class="mode-btn" data-character="emperors_children">Emperor's Children</button>
+        <button type="button" class="mode-btn" data-character="dark_templar">Dark Templar</button>
+        <button type="button" class="mode-btn" data-character="hollow">Hollow</button>
+        <button type="button" class="mode-btn" data-character="cyber">Cyber Mask</button>
+      </div>
+      <div class="section-title" style="margin-top:10px;">Background Scene</div>
+      <div class="mode-pills mode-pills-2x2" id="ctrlBackgroundGroup">
+        <button type="button" class="mode-btn active" data-background="gothic_ruins">Gothic Ruins</button>
+        <button type="button" class="mode-btn" data-background="forge_vault">Spooky Forge Vault</button>
+        <button type="button" class="mode-btn" data-background="surreal_eye">Surreal Eye</button>
+        <button type="button" class="mode-btn" data-background="gothic_church">Gothic Church</button>
+        <button type="button" class="mode-btn" data-background="fever_dream">Fever Dream</button>
+        <button type="button" class="mode-btn" data-background="cyber_city">Cyberpunk City</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="section-title">Primary Cursor Light</div>
+      <label class="toggle-row">
+        <span>Follow Cursor</span>
+        <input type="checkbox" id="ctrlFollowCursor" checked />
+      </label>
+
+      <div id="manualPosGroup" class="sub-group">
+        <div class="control-label">
+          <span>Light X Position</span>
+          <span id="valLightX" class="val-readout">50%</span>
+        </div>
+        <input type="range" id="ctrlLightX" min="0" max="100" step="1" value="50" />
+
+        <div class="control-label">
+          <span>Light Y Position</span>
+          <span id="valLightY" class="val-readout">40%</span>
+        </div>
+        <input type="range" id="ctrlLightY" min="0" max="100" step="1" value="40" />
+      </div>
+
+      <div class="control-label">
+        <span>Light Z Height (Depth)</span>
+        <span id="valLightZ" class="val-readout">0.10</span>
+      </div>
+      <input type="range" id="ctrlLightZ" min="0.05" max="1.50" step="0.01" value="0.10" />
+
+      <div class="control-label">
+        <span>Light Color</span>
+        <span id="valLightColor" class="val-readout">#f3dcc7</span>
+      </div>
+      <div class="color-row">
+        <input type="color" id="ctrlLightColor" value="#f3dcc7" />
+        <div class="preset-swatches">
+          <button type="button" class="swatch" data-target="lightColor" data-color="#f3dcc7" style="background:#f3dcc7" title="Warm Ivory"></button>
+          <button type="button" class="swatch" data-target="lightColor" data-color="#ffb366" style="background:#ffb366" title="Warm Amber"></button>
+          <button type="button" class="swatch" data-target="lightColor" data-color="#7ec8ff" style="background:#7ec8ff" title="Cold Steel"></button>
+          <button type="button" class="swatch" data-target="lightColor" data-color="#ff3b4e" style="background:#ff3b4e" title="Crimson"></button>
+          <button type="button" class="swatch" data-target="lightColor" data-color="#5effa8" style="background:#5effa8" title="Plasma"></button>
+        </div>
+      </div>
+
+      <div class="control-label">
+        <span>Light Intensity</span>
+        <span id="valIntensity" class="val-readout">238%</span>
+      </div>
+      <input type="range" id="ctrlIntensity" min="0" max="350" step="1" value="238" />
+
+      <div class="control-label">
+        <span>Light Falloff Radius</span>
+        <span id="valRadius" class="val-readout">0.10</span>
+      </div>
+      <input type="range" id="ctrlRadius" min="0.05" max="3.00" step="0.01" value="0.10" />
+    </div>
+
+    <div class="control-group">
+      <div class="section-title">Secondary Light (Opposite)</div>
+      <label class="toggle-row">
+        <span>Enable Opposite Light</span>
+        <input type="checkbox" id="ctrlEnableSecondary" checked />
+      </label>
+
+      <div id="secondaryGroup" class="sub-group">
+        <div class="control-label">
+          <span>Secondary Color</span>
+          <span id="valSecondaryColor" class="val-readout">#e31a1a</span>
+        </div>
+        <div class="color-row">
+          <input type="color" id="ctrlSecondaryColor" value="#e31a1a" />
+          <div class="preset-swatches">
+            <button type="button" class="swatch" data-target="secondaryColor" data-color="#e31a1a" style="background:#e31a1a" title="Blood Red"></button>
+            <button type="button" class="swatch" data-target="secondaryColor" data-color="#4da6ff" style="background:#4da6ff" title="Ice Blue"></button>
+            <button type="button" class="swatch" data-target="secondaryColor" data-color="#b46eff" style="background:#b46eff" title="Warp Violet"></button>
+            <button type="button" class="swatch" data-target="secondaryColor" data-color="#ffb366" style="background:#ffb366" title="Torch Amber"></button>
+          </div>
+        </div>
+
+        <div class="control-label">
+          <span>Secondary Intensity</span>
+          <span id="valSecondaryIntensity" class="val-readout">227%</span>
+        </div>
+        <input type="range" id="ctrlSecondaryIntensity" min="0" max="300" step="1" value="227" />
+
+        <div class="control-label">
+          <span>Secondary Z Height</span>
+          <span id="valSecondaryZ" class="val-readout">0.41</span>
+        </div>
+        <input type="range" id="ctrlSecondaryZ" min="0.05" max="1.50" step="0.01" value="0.41" />
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="section-title">Background Rim Lights</div>
+      <div class="control-label">
+        <span>Background Rim Intensity</span>
+        <span id="valBgRimIntensity" class="val-readout">69%</span>
+      </div>
+      <input type="range" id="ctrlBgRimIntensity" min="0" max="350" step="1" value="69" />
+
+      <div class="control-label">
+        <span>Rim Edge Tightness</span>
+        <span id="valBgRimSharpness" class="val-readout">4.8</span>
+      </div>
+      <input type="range" id="ctrlBgRimSharpness" min="0.8" max="5.0" step="0.1" value="4.8" />
+    </div>
+
+    <div class="control-group">
+      <div class="section-title">Eye Lens Glow</div>
+      <div class="control-label">
+        <span>Eye Glow Color</span>
+        <span id="valEyeColor" class="val-readout">#ff140d</span>
+      </div>
+      <div class="color-row">
+        <input type="color" id="ctrlEyeColor" value="#ff140d" />
+        <div class="preset-swatches">
+          <button type="button" class="swatch" data-target="eyeGlowColor" data-color="#ff140d" style="background:#ff140d" title="Crimson Red"></button>
+          <button type="button" class="swatch" data-target="eyeGlowColor" data-color="#32ff7e" style="background:#32ff7e" title="Plasma Green"></button>
+          <button type="button" class="swatch" data-target="eyeGlowColor" data-color="#38d6ff" style="background:#38d6ff" title="Ice Cyan"></button>
+          <button type="button" class="swatch" data-target="eyeGlowColor" data-color="#b84dff" style="background:#b84dff" title="Warp Violet"></button>
+          <button type="button" class="swatch" data-target="eyeGlowColor" data-color="#ffaa1d" style="background:#ffaa1d" title="Solar Gold"></button>
+        </div>
+      </div>
+
+      <div class="control-label">
+        <span>Eye Glow Intensity</span>
+        <span id="valEyeGlow" class="val-readout">106%</span>
+      </div>
+      <input type="range" id="ctrlEyeGlow" min="0" max="300" step="1" value="106" />
+
+      <div class="control-label">
+        <span>Eye Glow Spread</span>
+        <span id="valEyeSpread" class="val-readout">100%</span>
+      </div>
+      <input type="range" id="ctrlEyeSpread" min="30" max="250" step="5" value="100" />
+
+      <div class="control-label">
+        <span>Eye Glow Pulse</span>
+        <span id="valEyePulse" class="val-readout">15%</span>
+      </div>
+      <input type="range" id="ctrlEyePulse" min="0" max="100" step="5" value="15" />
+    </div>
+
+    <div class="control-group">
+      <div class="section-title">Surface &amp; Atmosphere</div>
+      <div class="control-label">
+        <span>Specular Sheen</span>
+        <span id="valSpecular" class="val-readout">350%</span>
+      </div>
+      <input type="range" id="ctrlSpecular" min="0" max="400" step="5" value="350" />
+
+      <div class="control-label">
+        <span>Base Ambient</span>
+        <span id="valAmbient" class="val-readout">0%</span>
+      </div>
+      <input type="range" id="ctrlAmbient" min="0" max="150" step="1" value="0" />
+
+      <div class="control-label">
+        <span>Dark Gradient &amp; Haze</span>
+        <span id="valHaze" class="val-readout">24%</span>
+      </div>
+      <input type="range" id="ctrlHaze" min="0" max="200" step="1" value="24" />
+    </div>
+
+    <div class="control-group">
+      <div class="section-title">Particles</div>
+      <div class="control-label">
+        <span>Particle Palette</span>
+      </div>
+      <div class="mode-pills" id="ctrlParticleModeGroup">
+        <button type="button" class="mode-btn" data-mode="0">Mix</button>
+        <button type="button" class="mode-btn active" data-mode="1">Snow</button>
+        <button type="button" class="mode-btn" data-mode="2">Embers</button>
+      </div>
+
+      <div class="control-label">
+        <span>Particle Shape</span>
+      </div>
+      <div class="mode-pills mode-pills-2x2" id="ctrlParticleShapeGroup">
+        <button type="button" class="mode-btn" data-shape="0">Orbs</button>
+        <button type="button" class="mode-btn active" data-shape="1">Ash Flakes</button>
+        <button type="button" class="mode-btn" data-shape="2">Snowflakes</button>
+        <button type="button" class="mode-btn" data-shape="3">Sparks</button>
+      </div>
+
+      <div class="control-label">
+        <span>Particle Behaviour</span>
+      </div>
+      <div class="mode-pills mode-pills-2x2" id="ctrlParticleBehaviorGroup">
+        <button type="button" class="mode-btn active" data-behavior="0">Fall &amp; Stick</button>
+        <button type="button" class="mode-btn" data-behavior="1">Rise Embers</button>
+        <button type="button" class="mode-btn" data-behavior="2">Windstorm</button>
+        <button type="button" class="mode-btn" data-behavior="3">Vortex Drift</button>
+      </div>
+
+      <div class="control-label">
+        <span>Particle Count</span>
+        <span id="valParticleCount" class="val-readout">6000</span>
+      </div>
+      <input type="range" id="ctrlParticleCount" min="0" max="6000" step="50" value="6000" />
+
+      <div class="control-label">
+        <span>Particle Size</span>
+        <span id="valParticleSize" class="val-readout">74%</span>
+      </div>
+      <input type="range" id="ctrlParticleSize" min="30" max="250" step="1" value="74" />
+
+      <div class="control-label">
+        <span>Particle Speed</span>
+        <span id="valParticleSpeed" class="val-readout">140%</span>
+      </div>
+      <input type="range" id="ctrlParticleSpeed" min="20" max="300" step="5" value="140" />
+
+      <div class="control-label">
+        <span>Particle Opacity</span>
+        <span id="valParticles" class="val-readout">79%</span>
+      </div>
+      <input type="range" id="ctrlParticles" min="0" max="150" step="1" value="79" />
+
+      <div class="control-label">
+        <span>Surface Stickiness</span>
+        <span id="valStickiness" class="val-readout">33%</span>
+      </div>
+      <input type="range" id="ctrlStickiness" min="0" max="100" step="1" value="33" />
+    </div>
+
+    <div class="control-group">
+      <div class="section-title">Battlefield &amp; Character FX</div>
+      <div class="control-label">
+        <span>Distant Artillery Flashes</span>
+        <span id="valArtillery" class="val-readout">85%</span>
+      </div>
+      <input type="range" id="ctrlArtillery" min="0" max="200" step="5" value="85" />
+
+      <div class="control-label">
+        <span>Volumetric God Rays</span>
+        <span id="valGodRays" class="val-readout">65%</span>
+      </div>
+      <input type="range" id="ctrlGodRays" min="0" max="200" step="5" value="65" />
+
+      <div class="control-label">
+        <span>Censer Smoke Plumes</span>
+        <span id="valCenserSmoke" class="val-readout">65%</span>
+      </div>
+      <input type="range" id="ctrlCenserSmoke" min="0" max="200" step="5" value="65" />
+
+      <div class="control-label">
+        <span>Heat-Haze Shimmer</span>
+        <span id="valHeatHaze" class="val-readout">45%</span>
+      </div>
+      <input type="range" id="ctrlHeatHaze" min="0" max="200" step="5" value="45" />
+
+      <div class="control-label">
+        <span>Armor Breathing</span>
+        <span id="valBreathing" class="val-readout">60%</span>
+      </div>
+      <input type="range" id="ctrlBreathing" min="0" max="200" step="5" value="60" />
+
+      <div class="control-label">
+        <span>Backpack Vent Glow &amp; Steam</span>
+        <span id="valVentGlow" class="val-readout">75%</span>
+      </div>
+      <input type="range" id="ctrlVentGlow" min="0" max="200" step="5" value="75" />
+
+      <div class="control-label">
+        <span>Vox-Grille Breath Vapor</span>
+        <span id="valBreathVapor" class="val-readout">80%</span>
+      </div>
+      <input type="range" id="ctrlBreathVapor" min="0" max="200" step="5" value="80" />
+
+      <div class="control-label">
+        <span>Armor Micro-Sparks</span>
+        <span id="valArmorSparks" class="val-readout">75%</span>
+      </div>
+      <input type="range" id="ctrlArmorSparks" min="0" max="200" step="5" value="75" />
+
+      <div class="control-label">
+        <span>Metallic Fresnel Rim</span>
+        <span id="valFresnelRim" class="val-readout">70%</span>
+      </div>
+      <input type="range" id="ctrlFresnelRim" min="0" max="200" step="5" value="70" />
+
+      <div class="control-label">
+        <span>Foreground Bokeh Flakes</span>
+        <span id="valBokehFlakes" class="val-readout">65%</span>
+      </div>
+      <input type="range" id="ctrlBokehFlakes" min="0" max="200" step="5" value="65" />
+
+      <div class="control-label">
+        <span>Periodic Wind Gusts</span>
+        <span id="valWindGusts" class="val-readout">65%</span>
+      </div>
+      <input type="range" id="ctrlWindGusts" min="0" max="200" step="5" value="65" />
+
+      <div class="control-label">
+        <span>Film Grain &amp; Optics</span>
+        <span id="valFilmGrain" class="val-readout">45%</span>
+      </div>
+      <input type="range" id="ctrlFilmGrain" min="0" max="200" step="5" value="45" />
+
+      <label class="toggle-row">
+        <span>Eye Flicker &amp; Target Lock</span>
+        <input type="checkbox" id="ctrlEyeEffects" checked />
+      </label>
+
+      <label class="toggle-row">
+        <span>Click Bolter Shockwave</span>
+        <input type="checkbox" id="ctrlClickShockwave" checked />
+      </label>
+
+      <label class="toggle-row">
+        <span>Bass Reactivity</span>
+        <input type="checkbox" id="ctrlAudioReactive" checked />
+      </label>
+
+      <div class="control-label">
+        <span>Bass Sensitivity</span>
+        <span id="valAudioSens" class="val-readout">8%</span>
+      </div>
+      <input type="range" id="ctrlAudioSens" min="0" max="300" step="1" value="8" />
+
+      <div class="control-label">
+        <span>Bass Impact Thump</span>
+        <span id="valBassShake" class="val-readout">20%</span>
+      </div>
+      <input type="range" id="ctrlBassShake" min="0" max="200" step="1" value="20" />
+    </div>
+
+    <div class="control-group">
+      <div class="section-title">Giant Depth Clock</div>
+      <label class="toggle-row">
+        <span>Enable Clock</span>
+        <input type="checkbox" id="ctrlClockEnable" checked />
+      </label>
+
+      <div class="control-label">
+        <span>Clock Font</span>
+      </div>
+      <div class="mode-pills mode-pills-2x2" id="ctrlClockFontGroup">
+        <button type="button" class="mode-btn active" data-clock-font="zeus_borne">Zeus Borne</button>
+        <button type="button" class="mode-btn" data-clock-font="piston_black">Piston Black</button>
+        <button type="button" class="mode-btn" data-clock-font="brotheric_regular">Brotheric</button>
+        <button type="button" class="mode-btn" data-clock-font="brotheric_bleed">Ink Bleed</button>
+      </div>
+
+      <div class="control-label">
+        <span>Clock Layout</span>
+      </div>
+      <div class="mode-pills mode-pills-2x2" id="ctrlClockLayoutGroup">
+        <button type="button" class="mode-btn" data-clock-layout="time_only">Clock Only</button>
+        <button type="button" class="mode-btn active" data-clock-layout="time_date">Clock + Date</button>
+        <button type="button" class="mode-btn" data-clock-layout="time_seconds">With Secs</button>
+        <button type="button" class="mode-btn" data-clock-layout="stacked_monolith">Monolith</button>
+        <button type="button" class="mode-btn" data-clock-layout="editorial_full">Editorial</button>
+      </div>
+
+      <label class="toggle-row" style="margin-top:8px;">
+        <span>24-Hour Format</span>
+        <input type="checkbox" id="ctrlClock24h" checked />
+      </label>
+
+      <div class="control-label">
+        <span>Clock Color</span>
+        <span id="valClockColor" class="val-readout">#f3dcc7</span>
+      </div>
+      <div class="color-row">
+        <input type="color" id="ctrlClockColor" value="#f3dcc7" />
+        <div class="preset-swatches">
+          <button type="button" class="swatch" data-target="clockColor" data-color="#f3dcc7" style="background:#f3dcc7" title="Parchment"></button>
+          <button type="button" class="swatch" data-target="clockColor" data-color="#ffffff" style="background:#ffffff" title="White"></button>
+          <button type="button" class="swatch" data-target="clockColor" data-color="#e31a1a" style="background:#e31a1a" title="Crimson"></button>
+          <button type="button" class="swatch" data-target="clockColor" data-color="#4da6ff" style="background:#4da6ff" title="Ice Blue"></button>
+        </div>
+      </div>
+
+      <div class="control-label">
+        <span>Clock Size</span>
+        <span id="valClockSize" class="val-readout">100%</span>
+      </div>
+      <input type="range" id="ctrlClockSize" min="40" max="220" step="2" value="100" />
+
+      <div class="control-label">
+        <span>Clock Vertical Position</span>
+        <span id="valClockY" class="val-readout">34%</span>
+      </div>
+      <input type="range" id="ctrlClockY" min="10" max="90" step="1" value="34" />
+
+      <div class="control-label">
+        <span>Behind-Character Opacity</span>
+        <span id="valClockOpacity" class="val-readout">78%</span>
+      </div>
+      <input type="range" id="ctrlClockOpacity" min="0" max="100" step="1" value="78" />
+
+      <label class="toggle-row" style="margin-top:8px;">
+        <span>Outlined Clock On Top</span>
+        <input type="checkbox" id="ctrlClockOutlineOnTop" checked />
+      </label>
+
+      <div class="control-label">
+        <span>Top Outline Color</span>
+        <span id="valClockOutlineColor" class="val-readout">#f3dcc7</span>
+      </div>
+      <div class="color-row">
+        <input type="color" id="ctrlClockOutlineColor" value="#f3dcc7" />
+      </div>
+
+      <div class="control-label">
+        <span>Top Outline Thickness</span>
+        <span id="valClockOutlineWidth" class="val-readout">1.8</span>
+      </div>
+      <input type="range" id="ctrlClockOutlineWidth" min="0.5" max="8.0" step="0.1" value="1.8" />
+
+      <div class="control-label">
+        <span>Top Outline Opacity</span>
+        <span id="valClockOutlineOpacity" class="val-readout">36%</span>
+      </div>
+      <input type="range" id="ctrlClockOutlineOpacity" min="0" max="100" step="1" value="36" />
+    </div>
+  </aside>
+
+  <script src="surface_grid.js"></script>
+  <script src="wallpaper.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Nerd Emoji 3D • Paper Punk Edition</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Local Offline Three.js Engine & Loaders -->
+  <script src="libs/three.min.js"></script>
+  <script src="libs/DRACOLoader.js"></script>
+  <script src="libs/GLTFLoader.js"></script>
+</head>
+<body>
+  <!-- Main Wallpaper Screen Wrapper -->
+  <div id="screen-wrapper" class="screen-wrapper">
+
+    <!-- Layer 0: Procedural Dynamic Halftone & Ambient Risograph Paper Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Layer 0.3: Physical Paper Fiber & Texture Wash -->
+    <div class="paper-texture-overlay" id="paper-texture-overlay"></div>
+
+    <!-- Layer 0.4: Paper Punk Fold Creases Overlay (Quadrant Fold Worn Seams) -->
+    <div class="paper-fold-overlay" id="paper-fold-overlay"></div>
+
+    <!-- Layer 0.5: Centered Behind Emoji - Hot Pink Ripped Paper Collage Slab with Organic Torn Fibers -->
+    <div class="punk-ripped-paper" id="punk-ripped-paper">
+      <svg viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg" class="ripped-paper-svg">
+        <defs>
+          <filter id="torn-paper-edge" x="-15%" y="-15%" width="130%" height="130%">
+            <feTurbulence type="turbulence" baseFrequency="0.048" numOctaves="4" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <pattern id="pink-paper-pat" patternUnits="userSpaceOnUse" width="520" height="520">
+            <image href="textures/paper_pink_pulp.png" width="520" height="520" preserveAspectRatio="xMidYMid slice" />
+          </pattern>
+        </defs>
+        <!-- Outer White Torn Raw Deckle Underlay (Exposed Inner Paper Pulp) -->
+        <polygon points="17,90 68,76 135,100 195,78 261,106 326,82 391,110 446,92 487,146 471,207 496,269 476,343 506,410 430,430 365,406 290,440 214,416 138,444 77,422 24,383 40,308 14,231 36,158" fill="#f5f3ec" stroke="#ffffff" stroke-width="6" filter="url(#torn-paper-edge)" />
+        <!-- Pink Paper Pulp Body with Fractured Torn Edges -->
+        <polygon points="19,92 69,78 134,102 194,80 259,108 324,84 389,112 444,94 484,148 469,208 494,270 474,342 504,408 429,428 364,404 289,438 214,414 139,442 79,420 26,382 42,308 16,232 38,160" fill="url(#pink-paper-pat)" filter="url(#torn-paper-edge)" />
+        <!-- White Dashed Cutting Stitches -->
+        <polygon points="29,99 77,85 139,108 197,87 259,114 321,91 384,118 437,101 475,152 461,210 485,270 465,339 494,402 422,421 360,398 288,431 216,408 144,435 86,414 35,377 51,306 26,233 47,164" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="10 5 16 6" filter="url(#torn-paper-edge)" />
+      </svg>
+    </div>
+
+    <!-- Layer 0.7: Street Art Decals & Typographic Artefacts Layer -->
+    <div id="street-stickers-layer" class="street-stickers-layer">
+      <!-- Top Barcode Box -->
+      <div class="alert-barcode-box" id="top-barcode">
+        <img src="textures/editorial_barcode.svg" alt="Barcode" class="alert-barcode-img">
+      </div>
+
+      <!-- Typographic Artefacts: Print Registration Marks -->
+      <div class="print-reg-mark reg-tl">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="10" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="16" y1="2" x2="16" y2="30" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="2" y1="16" x2="30" y2="16" stroke="#f4f1ea" stroke-width="1.2" />
+          <path d="M16 6 A10 10 0 0 1 26 16 L16 16 Z" fill="#f4f1ea" />
+          <path d="M6 16 A10 10 0 0 1 16 26 L16 16 Z" fill="#f4f1ea" />
+        </svg>
+        <span class="reg-label">REG-01</span>
+      </div>
+      <div class="print-reg-mark reg-tr">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="10" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="16" y1="2" x2="16" y2="30" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="2" y1="16" x2="30" y2="16" stroke="#f4f1ea" stroke-width="1.2" />
+          <path d="M16 6 A10 10 0 0 0 6 16 L16 16 Z" fill="#f4f1ea" />
+          <path d="M26 16 A10 10 0 0 0 16 26 L16 16 Z" fill="#f4f1ea" />
+        </svg>
+        <span class="reg-label">REG-02</span>
+      </div>
+      <div class="print-reg-mark reg-bl">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="10" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="16" y1="2" x2="16" y2="30" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="2" y1="16" x2="30" y2="16" stroke="#f4f1ea" stroke-width="1.2" />
+          <path d="M16 6 A10 10 0 0 1 26 16 L16 16 Z" fill="#f4f1ea" />
+          <path d="M6 16 A10 10 0 0 1 16 26 L16 16 Z" fill="#f4f1ea" />
+        </svg>
+        <span class="reg-label">REG-03</span>
+      </div>
+      <div class="print-reg-mark reg-br">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="10" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="16" y1="2" x2="16" y2="30" stroke="#f4f1ea" stroke-width="1.2" />
+          <line x1="2" y1="16" x2="30" y2="16" stroke="#f4f1ea" stroke-width="1.2" />
+          <path d="M16 6 A10 10 0 0 0 6 16 L16 16 Z" fill="#f4f1ea" />
+          <path d="M26 16 A10 10 0 0 0 16 26 L16 16 Z" fill="#f4f1ea" />
+        </svg>
+        <span class="reg-label">REG-04</span>
+      </div>
+
+      <!-- Typographic Artefacts: Press Trim Corner Crop Marks -->
+      <div class="crop-mark crop-tl"></div>
+      <div class="crop-mark crop-tr"></div>
+      <div class="crop-mark crop-bl"></div>
+      <div class="crop-mark crop-br"></div>
+
+      <!-- Sparkle Diamond Stars -->
+      <div class="alert-sparkle star-tl">
+        <img src="textures/sparkle_star.svg" alt="Star">
+      </div>
+      <div class="alert-sparkle star-tr">
+        <img src="textures/sparkle_star.svg" alt="Star">
+      </div>
+
+      <!-- Ringed Planet Saturn Sticker (User Highlighted Favorite) -->
+      <div class="alert-planet featured-planet" id="sticker-planet">
+        <img src="textures/ringed_planet.svg" alt="Saturn Ringed Planet">
+      </div>
+    </div>
+
+    <!-- Layer 1: 3D Three.js Scene (Nerd Emoji with Smooth Interactive Gaze & Natural Floating Idle) -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Layer 2: Complex Sharp Torn Paper Desk Clock Widget (Top-Left) -->
+    <div id="clock-widget" class="paper-widget clock-paper-widget">
+      <!-- Dark Obsidian Sharp Torn Paper Slab with Aggressive Jagged Spurs & Deckled Edge Noise -->
+      <div class="widget-paper-bg">
+        <svg viewBox="0 0 440 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="widget-torn-paper-svg">
+          <defs>
+            <filter id="clock-torn-edge" x="-15%" y="-15%" width="130%" height="130%">
+              <feTurbulence type="turbulence" baseFrequency="0.052" numOctaves="4" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            <pattern id="dark-paper-clock" patternUnits="userSpaceOnUse" width="440" height="220">
+              <image href="textures/paper_dark_cardstock.png" width="440" height="220" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
+          </defs>
+          <!-- Outer White Torn Raw Deckle Underlay (Raw Cellulose Exposed Along Torn Edges) -->
+          <polygon points="20,65 60,20 100,42 165,12 225,36 310,8 385,26 425,15 395,65 435,95 405,135 420,175 390,210 330,185 275,215 210,188 140,212 85,182 30,205 55,155 15,120 48,88" fill="#f5f3ec" stroke="#ffffff" stroke-width="5" filter="url(#clock-torn-edge)" />
+          <!-- Main Dark Cardstock Slab Body -->
+          <polygon points="24,66 62,23 102,44 166,16 225,39 307,12 381,28 420,17 392,66 430,95 401,134 416,173 387,207 327,182 273,211 210,185 142,209 88,180 34,203 58,154 18,120 51,88" fill="url(#dark-paper-clock)" filter="url(#clock-torn-edge)" />
+          <!-- White Cutting Stitches -->
+          <polygon points="27,66 66,23 106,45 169,18 224,43 304,14 377,29 417,18 387,67 427,95 397,133 412,172 383,205 323,180 271,207 211,180 145,205 92,178 37,201 62,153 22,119 55,89" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 5 14 5" filter="url(#clock-torn-edge)" />
+        </svg>
+        <div class="duct-tape-strip tape-corner-tr"></div>
+      </div>
+
+      <!-- Clock Widget Inner Content -->
+      <div class="widget-inner-content clock-content">
+        <div class="clock-header">
+          <span class="round-badge" id="clock-badge">PUNK ZINE</span>
+          <span class="clock-tag" id="clock-status-tag">LOCAL TIME</span>
+        </div>
+        <div class="clock-time-row">
+          <span id="clock-time" class="clock-time">00:00:00</span>
+        </div>
+        <div id="clock-date" class="clock-date">SUNDAY // 22 NOV 2026</div>
+      </div>
+    </div>
+
+    <!-- Layer 2.1: Complex Sharp Torn Paper Audio Visualizer Widget (Top-Right) -->
+    <div id="audio-widget" class="paper-widget audio-paper-widget" title="Click to cycle spectrum modes">
+      <!-- Dark Obsidian Sharp Torn Paper Slab with Aggressive Jagged Spurs & Deckled Edge Noise -->
+      <div class="widget-paper-bg">
+        <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="widget-torn-paper-svg">
+          <defs>
+            <filter id="audio-torn-edge" x="-15%" y="-15%" width="130%" height="130%">
+              <feTurbulence type="turbulence" baseFrequency="0.052" numOctaves="4" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            <pattern id="dark-paper-audio" patternUnits="userSpaceOnUse" width="400" height="200">
+              <image href="textures/paper_dark_cardstock.png" width="400" height="200" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
+            <!-- Masking ClipPath: Strictly clips the line spectrum to the jagged torn borders of the slab -->
+            <clipPath id="audio-widget-clip">
+              <polygon points="28,32 78,11 137,31 209,10 262,29 356,12 383,27 351,68 387,104 358,143 375,183 312,166 248,192 186,168 118,191 69,168 19,183 48,139 14,100 46,65" />
+            </clipPath>
+            <!-- Spectrum Neon Gradients -->
+            <linearGradient id="spectrum-fill-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop id="fill-stop-0" offset="0%" stop-color="#ff007f" stop-opacity="0.45" />
+              <stop id="fill-stop-1" offset="60%" stop-color="#ff007f" stop-opacity="0.15" />
+              <stop id="fill-stop-2" offset="100%" stop-color="#ff007f" stop-opacity="0.0" />
+            </linearGradient>
+            <linearGradient id="spectrum-line-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop id="line-stop-0" offset="0%" stop-color="#ff007f" />
+              <stop id="line-stop-1" offset="25%" stop-color="#ff3399" />
+              <stop id="line-stop-2" offset="50%" stop-color="#ffffff" />
+              <stop id="line-stop-3" offset="75%" stop-color="#ff3399" />
+              <stop id="line-stop-4" offset="100%" stop-color="#ff007f" />
+            </linearGradient>
+          </defs>
+          <!-- Outer White Torn Raw Deckle Underlay (Raw Cellulose Exposed Along Torn Edges) -->
+          <polygon points="25,30 75,8 135,28 210,6 265,26 360,10 388,25 355,68 392,105 362,145 380,185 315,168 250,196 185,172 115,194 65,170 15,185 45,140 10,100 42,65" fill="#f5f3ec" stroke="#ffffff" stroke-width="5" filter="url(#audio-torn-edge)" />
+          <!-- Main Dark Cardstock Slab Body -->
+          <polygon points="28,32 78,11 137,31 209,10 262,29 356,12 383,27 351,68 387,104 358,143 375,183 312,166 248,192 186,168 118,191 69,168 19,183 48,139 14,100 46,65" fill="url(#dark-paper-audio)" filter="url(#audio-torn-edge)" />
+
+          <!-- Masked Live Line Spectrum Group (Clipped strictly inside widget borders) -->
+          <g clip-path="url(#audio-widget-clip)">
+            <!-- Baseline and Harmonic Grid Lines -->
+            <line x1="20" y1="118" x2="380" y2="118" stroke="rgba(255, 255, 255, 0.12)" stroke-dasharray="3 4" stroke-width="1" />
+            <line x1="20" y1="84" x2="380" y2="84" stroke="rgba(255, 0, 127, 0.10)" stroke-dasharray="2 4" stroke-width="1" />
+            
+            <!-- Spectrum Area Fill Underneath Curve -->
+            <path id="spectrum-fill" d="" fill="url(#spectrum-fill-grad)" />
+
+            <!-- Neon Glow Line -->
+            <path id="spectrum-glow" d="" fill="none" stroke="#ff007f" stroke-width="5" opacity="0.45" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Sharp High-Def Spectrum Line -->
+            <path id="spectrum-line" d="" fill="none" stroke="url(#spectrum-line-grad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+
+          <!-- White Cutting Stitches On Top of Spectrum -->
+          <polygon points="32,33 81,12 140,34 209,13 259,32 353,13 380,28 347,69 384,104 354,142 372,181 308,164 246,188 186,164 120,188 72,166 22,181 52,138 17,100 49,66" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 5 14 5" filter="url(#audio-torn-edge)" />
+        </svg>
+        <div class="duct-tape-strip tape-corner-tl"></div>
+      </div>
+
+      <!-- Audio Widget Inner Content -->
+      <div class="widget-inner-content audio-content">
+        <div class="audio-header">
+          <div class="audio-title-group">
+            <span class="round-badge audio-badge">SPECTRUM</span>
+            <span class="audio-label">AUDIO LINE SCAN</span>
+          </div>
+          <span class="audio-status" id="audio-status-tag"><span class="status-dot"></span>STANDBY</span>
+        </div>
+        <div class="audio-spacer"></div>
+        <div class="audio-meta">
+          <span class="meta-item">FREQ: 48kHz</span>
+          <span class="meta-item">BAND: 20Hz-20kHz</span>
+          <span class="meta-item" id="audio-mode-label">MODE: DIRECT</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Gear Button & Slide-Out Drawer -->
+    <button id="btn-settings" class="btn-settings" title="Customize Wallpaper">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+
+    <div id="settings-drawer" class="settings-drawer hidden">
+      <div class="drawer-header">
+        <h3>PAPER PUNK // CUSTOMIZE</h3>
+        <button id="btn-close-drawer" class="btn-close">&times;</button>
+      </div>
+      <div class="drawer-body">
+        <div class="cfg-group">
+          <label for="cfg-theme">THEME PALETTE</label>
+          <select id="cfg-theme">
+            <option value="0">PUNK HOT PINK</option>
+            <option value="1">CYBERPUNK CYAN</option>
+            <option value="2">SOLAR YELLOW</option>
+            <option value="3">MONOCHROME INK</option>
+          </select>
+        </div>
+        <div class="cfg-group">
+          <label for="cfg-size">CHARACTER SIZE (<span id="lbl-size">80%</span>)</label>
+          <input type="range" id="cfg-size" min="45" max="140" value="80" step="5">
+        </div>
+        <div class="cfg-group">
+          <label for="cfg-voffset">VERTICAL OFFSET (<span id="lbl-voffset">-30%</span>)</label>
+          <input type="range" id="cfg-voffset" min="-60" max="60" value="-30" step="1">
+        </div>
+        <div class="cfg-group">
+          <label for="cfg-tracking">GAZE SENSITIVITY (<span id="lbl-tracking">100%</span>)</label>
+          <input type="range" id="cfg-tracking" min="0" max="200" value="100" step="5">
+        </div>
+        <div class="cfg-group">
+          <label for="cfg-clock24">24-HOUR CLOCK FORMAT</label>
+          <input type="checkbox" id="cfg-clock24" checked>
+        </div>
+        <div class="cfg-group">
+          <label for="cfg-creases">PAPER FOLD CREASES</label>
+          <input type="checkbox" id="cfg-creases" checked>
+        </div>
+        <div class="cfg-group">
+          <label for="cfg-stickers">STICKERS & ARTEFACTS</label>
+          <input type="checkbox" id="cfg-stickers" checked>
+        </div>
+        <div class="cfg-group">
+          <label for="cfg-audio">AUDIO REACTIVITY</label>
+          <input type="checkbox" id="cfg-audio" checked>
+        </div>
+        <div class="cfg-group">
+          <label for="cfg-audio-sens">AUDIO SENSITIVITY (<span id="lbl-audio-sens">100%</span>)</label>
+          <input type="range" id="cfg-audio-sens" min="20" max="300" value="100" step="5">
+        </div>
+        <div class="cfg-group">
+          <label for="cfg-audio-mode">SPECTRUM AUDIO MODE</label>
+          <select id="cfg-audio-mode">
+            <option value="0">DIRECT (BALANCED)</option>
+            <option value="1">OVERDRIVE (MAX RANGE & PUNCH)</option>
+            <option value="2">ACID LASER (HIGH-DEF)</option>
+            <option value="3">MONO ZINE (RISOGRAPH)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="wallpaper.js"></script>
+</body>
+</html>

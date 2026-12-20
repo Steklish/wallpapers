@@ -1,0 +1,13 @@
+<svg viewBox="0 0 1200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Center-left spiky barbed flourish -->
+  <path d="M420,90 Q320,85 240,65 Q170,45 80,15 Q140,55 190,80 Q130,75 40,70 Q110,95 180,105 Q120,115 10,135 Q100,130 190,120 Q130,145 70,175 Q160,140 250,115 Q340,95 420,90 Z" fill="#ff2a6d" opacity="0.95" />
+  
+  <!-- Center-right spiky barbed flourish (mirrored) -->
+  <path d="M780,90 Q880,85 960,65 Q1030,45 1120,15 Q1060,55 1010,80 Q1070,75 1160,70 Q1090,95 1020,105 Q1080,115 1190,135 Q1100,130 1010,120 Q1070,145 1130,175 Q1040,140 950,115 Q860,95 780,90 Z" fill="#ff2a6d" opacity="0.95" />
+
+  <!-- Subtle spine bar with barbed notches -->
+  <line x1="80" y1="90" x2="1120" y2="90" stroke="#ff2a6d" stroke-width="2.5" opacity="0.4" />
+  <circle cx="600" cy="90" r="4" fill="#ffffff" />
+  <circle cx="300" cy="90" r="3" fill="#ff2a6d" />
+  <circle cx="900" cy="90" r="3" fill="#ff2a6d" />
+</svg>

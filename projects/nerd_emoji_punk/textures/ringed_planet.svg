@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 70" fill="none">
+  <!-- Back ring -->
+  <path d="M14 34 C14 24 38 14 66 14 C86 14 104 20 108 28" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round"/>
+  <!-- Main Sphere -->
+  <circle cx="60" cy="35" r="22" fill="#f4f1ea" stroke="#111016" stroke-width="4"/>
+  <!-- Front ring -->
+  <path d="M8 35 C8 48 35 55 70 55 C95 55 112 45 112 35 C112 30 105 26 95 24" stroke="#f4f1ea" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M8 35 C8 48 35 55 70 55 C95 55 112 45 112 35" stroke="#111016" stroke-width="2" fill="none"/>
+  <!-- Inner shadow line -->
+  <path d="M44 38 Q60 48 76 38" stroke="#111016" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>

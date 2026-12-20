@@ -1,0 +1,538 @@
+{
+  "title": "WH Dual-Light Space Marine",
+  "description": "16:9 Space Marine with normal-mapped dual lighting, background rim lights, dark atmospheric haze, and customizable snow/ash/ember particles.",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "general": {
+    "supportsaudioprocessing": true,
+    "properties": {
+      "character": {
+        "order": -2,
+        "text": "Main Character",
+        "type": "combo",
+        "value": "default",
+        "options": [
+          { "label": "Default", "value": "default" },
+          { "label": "Emperor's Children", "value": "emperors_children" },
+          { "label": "Dark Templar", "value": "dark_templar" },
+          { "label": "Hollow", "value": "hollow" },
+          { "label": "Cyber Mask", "value": "cyber" }
+        ]
+      },
+      "background": {
+        "order": -1,
+        "text": "Background Scene",
+        "type": "combo",
+        "value": "gothic_ruins",
+        "options": [
+          { "label": "Gothic Ruins", "value": "gothic_ruins" },
+          { "label": "Spooky Forge Vault", "value": "forge_vault" },
+          { "label": "Surreal Eye", "value": "surreal_eye" },
+          { "label": "Gothic Church", "value": "gothic_church" },
+          { "label": "Fever Dream", "value": "fever_dream" },
+          { "label": "Cyberpunk City", "value": "cyber_city" }
+        ]
+      },
+      "followCursor": {
+        "order": 0,
+        "text": "Follow Cursor Position",
+        "type": "bool",
+        "value": true
+      },
+      "lightX": {
+        "order": 1,
+        "text": "Manual Light X Position (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 50,
+        "editable": true
+      },
+      "lightY": {
+        "order": 2,
+        "text": "Manual Light Y Position (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 40,
+        "editable": true
+      },
+      "lightZ": {
+        "order": 3,
+        "text": "Primary Light Z Height / Depth",
+        "type": "slider",
+        "min": 0.05,
+        "max": 1.5,
+        "value": 0.1,
+        "editable": true,
+        "fraction": true,
+        "precision": 2
+      },
+      "lightColor": {
+        "order": 4,
+        "text": "Primary Light Color",
+        "type": "color",
+        "value": "0.952941 0.862745 0.780392"
+      },
+      "lightIntensity": {
+        "order": 5,
+        "text": "Primary Light Intensity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 350,
+        "value": 238,
+        "editable": true
+      },
+      "lightRadius": {
+        "order": 6,
+        "text": "Light Falloff Radius",
+        "type": "slider",
+        "min": 0.05,
+        "max": 3.0,
+        "value": 0.1,
+        "editable": true,
+        "fraction": true,
+        "precision": 2
+      },
+      "enableSecondary": {
+        "order": 7,
+        "text": "Enable Opposite Secondary Light",
+        "type": "bool",
+        "value": true
+      },
+      "secondaryColor": {
+        "order": 8,
+        "text": "Secondary Light Color",
+        "type": "color",
+        "value": "0.890196 0.101961 0.101961"
+      },
+      "secondaryIntensity": {
+        "order": 9,
+        "text": "Secondary Light Intensity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 300,
+        "value": 227,
+        "editable": true
+      },
+      "secondaryZ": {
+        "order": 10,
+        "text": "Secondary Light Z Height",
+        "type": "slider",
+        "min": 0.05,
+        "max": 1.5,
+        "value": 0.41,
+        "editable": true,
+        "fraction": true,
+        "precision": 2
+      },
+      "bgRimIntensity": {
+        "order": 11,
+        "text": "Background Rim Light Intensity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 350,
+        "value": 69,
+        "editable": true
+      },
+      "bgRimSharpness": {
+        "order": 12,
+        "text": "Background Rim Edge Tightness",
+        "type": "slider",
+        "min": 0.8,
+        "max": 5.0,
+        "value": 4.8,
+        "editable": true,
+        "fraction": true,
+        "precision": 1
+      },
+      "eyeGlowColor": {
+        "order": 13,
+        "text": "Eye Glow Color",
+        "type": "color",
+        "value": "1 0.078 0.051"
+      },
+      "eyeGlowIntensity": {
+        "order": 14,
+        "text": "Eye Glow Intensity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 300,
+        "value": 106,
+        "editable": true
+      },
+      "eyeGlowSpread": {
+        "order": 15,
+        "text": "Eye Glow Spread / Reach (%)",
+        "type": "slider",
+        "min": 30,
+        "max": 250,
+        "value": 100,
+        "editable": true
+      },
+      "eyeGlowPulse": {
+        "order": 16,
+        "text": "Eye Glow Pulse (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 15,
+        "editable": true
+      },
+      "specularStrength": {
+        "order": 17,
+        "text": "Metallic Specular Sheen (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 400,
+        "value": 350,
+        "editable": true
+      },
+      "ambientLevel": {
+        "order": 18,
+        "text": "Base Ambient Brightness (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 150,
+        "value": 0,
+        "editable": true
+      },
+      "hazeDensity": {
+        "order": 19,
+        "text": "Dark Gradient & Haze (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 24,
+        "editable": true
+      },
+      "particleMode": {
+        "order": 20,
+        "text": "Particle Palette",
+        "type": "combo",
+        "value": "1",
+        "options": [
+          { "label": "Snow & Ash Mix", "value": "0" },
+          { "label": "Cold Snow", "value": "1" },
+          { "label": "Glowing Ash & Embers", "value": "2" }
+        ]
+      },
+      "particleShape": {
+        "order": 21,
+        "text": "Particle Shape",
+        "type": "combo",
+        "value": "1",
+        "options": [
+          { "label": "Soft Orbs", "value": "0" },
+          { "label": "Ash Flakes", "value": "1" },
+          { "label": "Snowflakes", "value": "2" },
+          { "label": "Streaking Sparks", "value": "3" }
+        ]
+      },
+      "particleBehavior": {
+        "order": 22,
+        "text": "Particle Behaviour",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          { "label": "Fall & Stick to Surfaces", "value": "0" },
+          { "label": "Rising Embers", "value": "1" },
+          { "label": "Diagonal Windstorm", "value": "2" },
+          { "label": "Zero-G Cursor Vortex", "value": "3" }
+        ]
+      },
+      "particleCount": {
+        "order": 23,
+        "text": "Particle Count (0 - 6000)",
+        "type": "slider",
+        "min": 0,
+        "max": 6000,
+        "value": 6000,
+        "editable": true
+      },
+      "particleSize": {
+        "order": 24,
+        "text": "Particle Size (%)",
+        "type": "slider",
+        "min": 30,
+        "max": 250,
+        "value": 74,
+        "editable": true
+      },
+      "particleSpeed": {
+        "order": 25,
+        "text": "Particle Speed (%)",
+        "type": "slider",
+        "min": 20,
+        "max": 300,
+        "value": 140,
+        "editable": true
+      },
+      "particleOpacity": {
+        "order": 26,
+        "text": "Particle Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 150,
+        "value": 79,
+        "editable": true
+      },
+      "particleStickiness": {
+        "order": 27,
+        "text": "Top-Surface Stickiness (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 33,
+        "editable": true
+      },
+      "artilleryFlash": {
+        "order": 28,
+        "text": "Distant Artillery Flashes (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 85,
+        "editable": true
+      },
+      "godRays": {
+        "order": 29,
+        "text": "Volumetric God Rays (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 65,
+        "editable": true
+      },
+      "censerSmoke": {
+        "order": 30,
+        "text": "Drifting Censer Smoke (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 65,
+        "editable": true
+      },
+      "heatHaze": {
+        "order": 31,
+        "text": "Heat-Haze / Warp Shimmer (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 45,
+        "editable": true
+      },
+      "breathing": {
+        "order": 32,
+        "text": "Armor Breathing Motion (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 60,
+        "editable": true
+      },
+      "ventGlow": {
+        "order": 33,
+        "text": "Backpack Vent Glow & Steam (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 75,
+        "editable": true
+      },
+      "breathVapor": {
+        "order": 34,
+        "text": "Vox-Grille Breath Vapor (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 80,
+        "editable": true
+      },
+      "armorSparks": {
+        "order": 35,
+        "text": "Battle-Damage Micro-Sparks (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 75,
+        "editable": true
+      },
+      "eyeEffects": {
+        "order": 36,
+        "text": "Eye Flicker & Target-Lock Surge",
+        "type": "bool",
+        "value": true
+      },
+      "fresnelRim": {
+        "order": 37,
+        "text": "Metallic Fresnel Rim Glint (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 70,
+        "editable": true
+      },
+      "bokehFlakes": {
+        "order": 38,
+        "text": "Foreground Bokeh Flakes (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 65,
+        "editable": true
+      },
+      "windGusts": {
+        "order": 39,
+        "text": "Periodic Wind Gusts (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 65,
+        "editable": true
+      },
+      "filmGrain": {
+        "order": 40,
+        "text": "Film Grain & Edge Optics (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 45,
+        "editable": true
+      },
+      "clickShockwave": {
+        "order": 41,
+        "text": "Click Bolter Flash & Shockwave",
+        "type": "bool",
+        "value": true
+      },
+      "audioReactive": {
+        "order": 42,
+        "text": "Bass Reactivity (Audio-Reactive)",
+        "type": "bool",
+        "value": true
+      },
+      "audioSensitivity": {
+        "order": 43,
+        "text": "Bass Reactivity Sensitivity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 300,
+        "value": 8,
+        "editable": true
+      },
+      "bassShake": {
+        "order": 44,
+        "text": "Bass Impact Thump / Shake (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 20,
+        "editable": true
+      },
+      "clockEnable": {
+        "order": 45,
+        "text": "Enable Giant Behind-Character Clock",
+        "type": "bool",
+        "value": true
+      },
+      "clockFont": {
+        "order": 46,
+        "text": "Clock Font",
+        "type": "combo",
+        "value": "zeus_borne",
+        "options": [
+          { "label": "Zeus Borne", "value": "zeus_borne" },
+          { "label": "Piston Black", "value": "piston_black" },
+          { "label": "Brotheric Regular", "value": "brotheric_regular" },
+          { "label": "Brotheric Ink Bleed", "value": "brotheric_bleed" }
+        ]
+      },
+      "clockLayout": {
+        "order": 47,
+        "text": "Clock Layout Preset",
+        "type": "combo",
+        "value": "time_date",
+        "options": [
+          { "label": "Clock Only", "value": "time_only" },
+          { "label": "Clock + Date", "value": "time_date" },
+          { "label": "Clock + Seconds", "value": "time_seconds" },
+          { "label": "Stacked Monolith", "value": "stacked_monolith" },
+          { "label": "Full Editorial (Day + Clock + Date)", "value": "editorial_full" }
+        ]
+      },
+      "clock24h": {
+        "order": 48,
+        "text": "Clock 24-Hour Format",
+        "type": "bool",
+        "value": true
+      },
+      "clockColor": {
+        "order": 49,
+        "text": "Clock Color",
+        "type": "color",
+        "value": "0.952941 0.862745 0.780392"
+      },
+      "clockSize": {
+        "order": 50,
+        "text": "Clock Size (%)",
+        "type": "slider",
+        "min": 40,
+        "max": 220,
+        "value": 100,
+        "editable": true
+      },
+      "clockY": {
+        "order": 51,
+        "text": "Clock Vertical Position (%)",
+        "type": "slider",
+        "min": 10,
+        "max": 90,
+        "value": 34,
+        "editable": true
+      },
+      "clockOpacity": {
+        "order": 52,
+        "text": "Behind-Character Clock Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 78,
+        "editable": true
+      },
+      "clockOutlineOnTop": {
+        "order": 53,
+        "text": "Outlined Clock On Top of Character",
+        "type": "bool",
+        "value": true
+      },
+      "clockOutlineColor": {
+        "order": 54,
+        "text": "Top Outline Color",
+        "type": "color",
+        "value": "0.952941 0.862745 0.780392"
+      },
+      "clockOutlineWidth": {
+        "order": 55,
+        "text": "Top Outline Thickness (px)",
+        "type": "slider",
+        "min": 0.5,
+        "max": 8.0,
+        "value": 1.8,
+        "editable": true,
+        "fraction": true,
+        "precision": 1
+      },
+      "clockOutlineOpacity": {
+        "order": 56,
+        "text": "Top Outline Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 36,
+        "editable": true
+      }
+    }
+  }
+}

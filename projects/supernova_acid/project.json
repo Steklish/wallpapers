@@ -1,0 +1,173 @@
+{
+  "title": "Supernova Acid Chronometer",
+  "description": "Typographic Acid & Celestial Astrolabe Live Wallpaper featuring Dark Reborn font, massive clock, dynamic monthly calendar, multi-plane damage and noise parallax volume FX.",
+  "type": "web",
+  "file": "index.html",
+  "general": {
+    "supportsaudioprocessing": true,
+    "properties": {
+      "themeKey": {
+        "order": 0,
+        "text": "Color Theme",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "Supernova Gold",
+            "value": "0"
+          },
+          {
+            "label": "Acid Emerald",
+            "value": "1"
+          },
+          {
+            "label": "Crimson Eclipse",
+            "value": "2"
+          },
+          {
+            "label": "Astral Cyan",
+            "value": "3"
+          },
+          {
+            "label": "Silver Monolith",
+            "value": "4"
+          },
+          {
+            "label": "Cyber Amber",
+            "value": "5"
+          }
+        ]
+      },
+      "glowStyle": {
+        "order": 1,
+        "text": "Glow & Shadow Style",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "Dark Drop Shadow",
+            "value": "0"
+          },
+          {
+            "label": "Match Element Color",
+            "value": "1"
+          },
+          {
+            "label": "Clean (No Glow)",
+            "value": "2"
+          }
+        ]
+      },
+      "parallaxStrength": {
+        "order": 2,
+        "text": "Parallax 3D Depth (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "scratchDeepOpacity": {
+        "order": 3,
+        "text": "Background Scratches Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 30,
+        "editable": true
+      },
+      "scratchSurfaceOpacity": {
+        "order": 4,
+        "text": "Foreground Glass Damage Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 45,
+        "editable": true
+      },
+      "noiseOpacity": {
+        "order": 5,
+        "text": "Film Noise Texture Opacity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 28,
+        "editable": true
+      },
+      "noiseBlendMode": {
+        "order": 6,
+        "text": "Noise Blending Mode",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "Overlay",
+            "value": "0"
+          },
+          {
+            "label": "Screen",
+            "value": "1"
+          },
+          {
+            "label": "Hard Light",
+            "value": "2"
+          },
+          {
+            "label": "Color Dodge",
+            "value": "3"
+          },
+          {
+            "label": "Multiply",
+            "value": "4"
+          }
+        ]
+      },
+      "spotlightIntensity": {
+        "order": 7,
+        "text": "Cursor Light Specular Reflection (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "value": 60,
+        "editable": true
+      },
+      "astrolabeSpeed": {
+        "order": 8,
+        "text": "Astrolabe Rings Rotation Speed",
+        "type": "slider",
+        "min": 0,
+        "max": 60,
+        "value": 15,
+        "editable": true
+      },
+      "timeFormat24h": {
+        "order": 9,
+        "text": "24-Hour Time Format",
+        "type": "bool",
+        "value": true
+      },
+      "showSeconds": {
+        "order": 10,
+        "text": "Show Seconds Indicator",
+        "type": "bool",
+        "value": true
+      },
+      "enableAudioReact": {
+        "order": 11,
+        "text": "Audio Reactivity (Pulse on Beat)",
+        "type": "bool",
+        "value": true
+      },
+      "audioSensitivity": {
+        "order": 12,
+        "text": "Audio Spectrum Sensitivity (%)",
+        "type": "slider",
+        "min": 50,
+        "max": 500,
+        "value": 250,
+        "editable": true
+      }
+    }
+  },
+  "preview": "thumbnail.png"
+}

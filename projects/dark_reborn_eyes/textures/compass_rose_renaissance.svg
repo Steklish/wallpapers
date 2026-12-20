@@ -1,0 +1,46 @@
+<svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="200" cy="200" r="185" stroke="#d4af37" stroke-width="2" opacity="0.6"/>
+  <circle cx="200" cy="200" r="170" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.8"/>
+  <circle cx="200" cy="200" r="120" stroke="#d4af37" stroke-width="2" opacity="0.5"/>
+  <circle cx="200" cy="200" r="70" stroke="#ff2a6d" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- 16-point star rays -->
+  <!-- Principal 4 Points (N, S, E, W) -->
+  <!-- North Spear Tip -->
+  <polygon points="200,10 215,160 200,140" fill="#ff2a6d"/>
+  <polygon points="200,10 185,160 200,140" fill="#d4af37"/>
+  <!-- South -->
+  <polygon points="200,390 215,240 200,260" fill="#d4af37"/>
+  <polygon points="200,390 185,240 200,260" fill="#8b0000"/>
+  <!-- East -->
+  <polygon points="390,200 240,215 260,200" fill="#ff2a6d"/>
+  <polygon points="390,200 240,185 260,200" fill="#d4af37"/>
+  <!-- West -->
+  <polygon points="10,200 160,215 140,200" fill="#d4af37"/>
+  <polygon points="10,200 160,185 140,200" fill="#8b0000"/>
+
+  <!-- Half Winds (NE, NW, SE, SW) -->
+  <!-- NE -->
+  <polygon points="334,66 220,175 235,165" fill="#d4af37"/>
+  <polygon points="334,66 235,190 235,165" fill="#8b0000"/>
+  <!-- NW -->
+  <polygon points="66,66 175,220 165,235" fill="#ff2a6d"/>
+  <polygon points="66,66 190,235 165,235" fill="#d4af37"/>
+  <!-- SE -->
+  <polygon points="334,334 220,225 235,235" fill="#8b0000"/>
+  <polygon points="334,334 235,210 235,235" fill="#d4af37"/>
+  <!-- SW -->
+  <polygon points="66,334 175,180 165,165" fill="#d4af37"/>
+  <polygon points="66,334 190,165 165,165" fill="#8b0000"/>
+
+  <!-- Center Oculus & Alchemical Leviathan Symbol -->
+  <circle cx="200" cy="200" r="30" fill="#080310" stroke="#d4af37" stroke-width="2"/>
+  <circle cx="200" cy="200" r="12" fill="#ff2a6d"/>
+  <circle cx="200" cy="200" r="4" fill="#ffffff"/>
+
+  <!-- Latin Cardinal Labels -->
+  <text x="200" y="38" font-family="'Dark Reborn', serif" font-size="16" fill="#ff2a6d" text-anchor="middle" font-weight="bold">SEPTENTRIO</text>
+  <text x="200" y="378" font-family="'Dark Reborn', serif" font-size="14" fill="#d4af37" text-anchor="middle">MERIDIES</text>
+  <text x="360" y="205" font-family="'Dark Reborn', serif" font-size="14" fill="#d4af37" text-anchor="start">ORIENS</text>
+  <text x="40" y="205" font-family="'Dark Reborn', serif" font-size="14" fill="#d4af37" text-anchor="end">OCCIDENS</text>
+</svg>

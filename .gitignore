@@ -1,0 +1,14 @@
+# Python / OS / Temp
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*~
+*.bak
+*.bak.*
+.DS_Store
+Thumbs.db
+
+# Runtime telemetry cache & heavy raw Krita sources
+system_status.json
+sources/*.kra

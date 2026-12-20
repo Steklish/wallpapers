@@ -1,0 +1,175 @@
+{
+  "title": "Arcane Oculus • Dark Reborn",
+  "description": "Mystical floating 3D eyes tracking your cursor with volumetric magic fog, arcane particles, and Dark Reborn brutalist typography.",
+  "type": "web",
+  "file": "index.html",
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "theme": {
+        "order": 0,
+        "text": "Occult Color Palette",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "Obsidian Charcoal Grimoire (Dark Mode)",
+            "value": "0"
+          },
+          {
+            "label": "Gravity Falls Journal (Parchment)",
+            "value": "1"
+          },
+          {
+            "label": "Blood Moon Crimson",
+            "value": "2"
+          },
+          {
+            "label": "Cyber Toxic Acid Green",
+            "value": "3"
+          },
+          {
+            "label": "Obsidian Monochrome",
+            "value": "4"
+          },
+          {
+            "label": "Custom Color Palette",
+            "value": "5"
+          }
+        ]
+      },
+      "rimIntensity": {
+        "order": 1,
+        "text": "Lighting Aggressiveness (Rim Power)",
+        "type": "slider",
+        "min": 1.0,
+        "max": 12.0,
+        "value": 6.2,
+        "editable": true,
+        "fraction": true,
+        "precision": 2
+      },
+      "rimLeftColor": {
+        "order": 2,
+        "text": "Left Rim Light Color",
+        "type": "color",
+        "value": "0.502 0.8471 1.0"
+      },
+      "rimRightColor": {
+        "order": 3,
+        "text": "Right Rim Light Color",
+        "type": "color",
+        "value": "1.0 0.0902 0.2667"
+      },
+      "fluidColor": {
+        "order": 4,
+        "text": "Fluid Vortex Glow Color",
+        "type": "color",
+        "value": "0.8627 0.0784 0.2353"
+      },
+      "inkColor": {
+        "order": 5,
+        "text": "Codex Ink & Sigil Color",
+        "type": "color",
+        "value": "0.902 0.8824 0.8353"
+      },
+      "eyeCount": {
+        "order": 6,
+        "text": "Floating 3D Eyes Count",
+        "type": "combo",
+        "value": "3",
+        "options": [
+          {
+            "label": "1 Grand Oculus",
+            "value": "0"
+          },
+          {
+            "label": "5 Eyes (Pentagram)",
+            "value": "1"
+          },
+          {
+            "label": "10 Eyes (Decagram)",
+            "value": "2"
+          },
+          {
+            "label": "15 Eyes (Legion of Abaddon)",
+            "value": "3"
+          }
+        ]
+      },
+      "trackingSpeed": {
+        "order": 7,
+        "text": "Gaze Tracking Speed",
+        "type": "slider",
+        "min": 0.2,
+        "max": 3.0,
+        "value": 1.0,
+        "editable": true,
+        "fraction": true,
+        "precision": 2
+      },
+      "parallaxIntensity": {
+        "order": 8,
+        "text": "Parallax Drift Intensity",
+        "type": "slider",
+        "min": 0.2,
+        "max": 2.5,
+        "value": 1.0,
+        "editable": true,
+        "fraction": true,
+        "precision": 2
+      },
+      "fogDensity": {
+        "order": 9,
+        "text": "Noise Fog Density",
+        "type": "slider",
+        "min": 0.0,
+        "max": 1.0,
+        "value": 0.45,
+        "editable": true,
+        "fraction": true,
+        "precision": 2
+      },
+      "fluidOpacity": {
+        "order": 10,
+        "text": "Marbled Fluid Overlay Opacity",
+        "type": "slider",
+        "min": 0.0,
+        "max": 0.6,
+        "value": 0.22,
+        "editable": true,
+        "fraction": true,
+        "precision": 2
+      },
+      "damageOpacity": {
+        "order": 11,
+        "text": "Screen Damage Scratches Opacity",
+        "type": "slider",
+        "min": 0.0,
+        "max": 0.6,
+        "value": 0.22,
+        "editable": true,
+        "fraction": true,
+        "precision": 2
+      },
+      "noiseOpacity": {
+        "order": 12,
+        "text": "Noir Film Grain Density",
+        "type": "slider",
+        "min": 0.0,
+        "max": 0.8,
+        "value": 0.3,
+        "editable": true,
+        "fraction": true,
+        "precision": 2
+      },
+      "clock24": {
+        "order": 13,
+        "text": "24-Hour Digital Clock",
+        "type": "bool",
+        "value": true
+      }
+    }
+  },
+  "preview": "thumbnail.png"
+}

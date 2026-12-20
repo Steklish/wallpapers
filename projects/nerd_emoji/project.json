@@ -1,0 +1,124 @@
+{
+  "title": "Nerd Emoji 3D • Interactive Cyber Lab",
+  "description": "Interactive 3D Nerd Emoji Live Wallpaper featuring real-time mouse gaze tracking, spring squash-and-stretch physics, floating academic math aura, system telemetry HUD, and audio reactivity.",
+  "type": "web",
+  "file": "index.html",
+  "general": {
+    "supportsaudioprocessing": true,
+    "properties": {
+      "themeKey": {
+        "order": 0,
+        "text": "Color Theme & Aesthetic",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "Paper Punk & Street (Hot Pink / Newsprint)",
+            "value": "0"
+          },
+          {
+            "label": "Persona Rebel (Crimson / Obsidian)",
+            "value": "1"
+          },
+          {
+            "label": "Cyber Neon Arcade (Cyan / Yellow)",
+            "value": "2"
+          },
+          {
+            "label": "HEET Edgy Punk (Hot Pink / Black)",
+            "value": "3"
+          },
+          {
+            "label": "Acid Manga 90s (Emerald / Acid Yellow)",
+            "value": "4"
+          },
+          {
+            "label": "Gold Heavyweight Champion",
+            "value": "5"
+          },
+          {
+            "label": "Monochrome Manga (High Contrast Ink)",
+            "value": "6"
+          }
+        ]
+      },
+      "vfxProgressionMode": {
+        "order": 1,
+        "text": "VFX Progression Style",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "Gradual Tier Progression (Unlock as Combo Builds)",
+            "value": "0"
+          },
+          {
+            "label": "Always Visible (All Punk Posters & Stickers Active)",
+            "value": "1"
+          }
+        ]
+      },
+      "verticalOffset": {
+        "order": 2,
+        "text": "Vertical Height Position (Y Offset %)",
+        "type": "slider",
+        "min": -100,
+        "max": 100,
+        "value": -30,
+        "editable": true
+      },
+      "trackingSensitivity": {
+        "order": 3,
+        "text": "Mouse Gaze Tracking Sensitivity (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 100,
+        "editable": true
+      },
+      "springBounciness": {
+        "order": 4,
+        "text": "Click Bounce Elasticity (%)",
+        "type": "slider",
+        "min": 20,
+        "max": 180,
+        "value": 100,
+        "editable": true
+      },
+      "showComboHud": {
+        "order": 5,
+        "text": "Show Fight Combo & Clicker HUD",
+        "type": "bool",
+        "value": true
+      },
+      "showClock": {
+        "order": 6,
+        "text": "Show Origami Match Clock",
+        "type": "bool",
+        "value": true
+      },
+      "clock24h": {
+        "order": 7,
+        "text": "24-Hour Clock Format",
+        "type": "bool",
+        "value": true
+      },
+      "enableAudioReact": {
+        "order": 8,
+        "text": "Audio Head Bobbing & Beat Pulse",
+        "type": "bool",
+        "value": true
+      },
+      "audioBounceStrength": {
+        "order": 9,
+        "text": "Audio Reactivity Strength (%)",
+        "type": "slider",
+        "min": 0,
+        "max": 200,
+        "value": 80,
+        "editable": true
+      }
+    }
+  },
+  "preview": "thumbnail.png"
+}

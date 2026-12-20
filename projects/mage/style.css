@@ -1,0 +1,421 @@
+/* ==========================================================================
+   MAGE • PYROMANCER PARALLAX WALLPAPER
+   Multi-plane 3D parallax + animated sprite character & flame + noise overlay
+   ========================================================================== */
+
+@font-face {
+  font-family: 'DarkReborn';
+  src: url('fonts/DarkReborn-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --zoom-scale: 1.08;
+  --noise-opacity: 0.45;
+  --noise-blend-mode: overlay;
+  --torch-glow-opacity: 0.75;
+  --torch-glow-blend-mode: screen;
+  --edge-chroma-opacity: 0.15;
+  --calendar-opacity: 0.88;
+  --cal-x: 5.5%;
+  --cal-y: 8.5%;
+  --cal-scale: 1.0;
+  --clock-opacity: 0.90;
+  --clock-outline-opacity: 0.65;
+  --clock-outline-width: 1.25px;
+  --clock-x: 5.5%;
+  --clock-y: 44%;
+  --clock-scale: 1.0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #000000;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   3D VIEWPORT & SCENE CONTAINERS
+   -------------------------------------------------------------------------- */
+.parallax-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #000000;
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.global-black-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.parallax-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.parallax-scene-bg {
+  z-index: 1;
+}
+
+.parallax-scene-fg {
+  z-index: auto;
+  transform-style: flat;
+  will-change: auto;
+}
+
+/* --------------------------------------------------------------------------
+   PARALLAX LAYERS
+   All layers share 2626x1472 aspect ratio & (50%, 50%) origin for 1:1 alignment
+   -------------------------------------------------------------------------- */
+.parallax-layer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.layer-base {
+  z-index: 1;
+}
+
+.ember-layer {
+  mix-blend-mode: screen;
+}
+
+.ember-layer-back {
+  z-index: 1;
+}
+
+.layer-mid {
+  z-index: 2;
+}
+
+.layer-fore {
+  z-index: 3;
+}
+
+.calendar-layer {
+  z-index: 3;
+  display: block;
+  opacity: var(--calendar-opacity, 0.88);
+}
+
+.clock-layer {
+  z-index: 3;
+  display: block;
+  opacity: var(--clock-opacity, 0.90);
+}
+
+.clock-top-layer {
+  z-index: 15;
+  display: block;
+  opacity: var(--clock-outline-opacity, 0.65);
+}
+
+.ember-layer-mid {
+  z-index: 3;
+}
+
+.layer-char {
+  z-index: 5;
+}
+
+.layer-particles {
+  z-index: 6;
+}
+
+.torch-glow-layer {
+  z-index: 7;
+  width: 160%;
+  height: 160%;
+  mix-blend-mode: var(--torch-glow-blend-mode, screen);
+  opacity: var(--torch-glow-opacity, 0.75);
+  background: radial-gradient(
+    ellipse 26% 36% at 66.5% 53.7%,
+    rgba(255, 195, 105, 0.42) 0%,
+    rgba(255, 110, 48, 0.28) 22%,
+    rgba(230, 42, 26, 0.14) 45%,
+    rgba(190, 20, 18, 0.04) 70%,
+    rgba(180, 15, 15, 0) 100%
+  );
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   CALENDAR & CLOCK WIDGETS (Borderless DarkReborn editorial + blurred star)
+   -------------------------------------------------------------------------- */
+.widget-star-aura {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  fill: rgba(96, 152, 255, 0.34);
+  filter: blur(22px);
+  transform: rotate(-8deg);
+}
+
+.calendar-star {
+  left: 50%;
+  top: 56%;
+  width: 270px;
+  height: 270px;
+  transform: translate(-50%, -50%) rotate(-8deg);
+}
+
+.clock-star {
+  left: 48%;
+  top: 50%;
+  width: 210px;
+  height: 210px;
+  transform: translate(-50%, -50%) rotate(12deg);
+}
+
+.calendar-card {
+  position: absolute;
+  left: var(--cal-x, 5.5%);
+  top: var(--cal-y, 8.5%);
+  transform: scale(var(--cal-scale, 1.0));
+  transform-origin: top left;
+  width: 310px;
+  padding: 8px 10px;
+  font-family: 'DarkReborn', "Segoe UI Variable Display", serif;
+  color: rgba(232, 240, 252, 0.94);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+.calendar-card > *:not(.widget-star-aura),
+.clock-card > *:not(.widget-star-aura) {
+  position: relative;
+  z-index: 1;
+}
+
+.calendar-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.cal-month {
+  display: block;
+  font-size: 46px;
+  font-weight: normal;
+  line-height: 1.0;
+  letter-spacing: 0.02em;
+  color: rgba(235, 243, 255, 0.96);
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px 6px;
+  text-align: center;
+}
+
+.calendar-weekdays {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  color: rgba(215, 228, 245, 0.85);
+}
+
+.calendar-grid {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-day {
+  height: 32px;
+  line-height: 32px;
+  border-radius: 50%;
+  color: rgba(226, 236, 250, 0.88);
+}
+
+.cal-day.empty {
+  visibility: hidden;
+}
+
+.cal-day.today {
+  color: #ff8c52;
+  text-shadow:
+    0 0 12px rgba(255, 92, 48, 0.85),
+    0 0 24px rgba(255, 65, 35, 0.5);
+  background: radial-gradient(circle, rgba(255, 90, 48, 0.22) 0%, transparent 72%);
+}
+
+/* --------------------------------------------------------------------------
+   CLOCK WIDGET (Borderless DarkReborn editorial + blurred star)
+   -------------------------------------------------------------------------- */
+.clock-card {
+  position: absolute;
+  left: var(--clock-x, 5.5%);
+  top: var(--clock-y, 44%);
+  transform: scale(var(--clock-scale, 1.0));
+  transform-origin: top left;
+  min-width: 240px;
+  padding: 10px 14px;
+  font-family: 'DarkReborn', "Segoe UI Variable Display", serif;
+  color: rgba(235, 243, 255, 0.96);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+}
+
+.clock-time-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 0.95;
+}
+
+.clock-main {
+  font-size: 64px;
+  font-weight: normal;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-sec {
+  font-size: 16px;
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 132, 82, 0.92);
+  text-shadow: 0 0 14px rgba(255, 80, 45, 0.55);
+}
+
+.clock-ampm {
+  font-size: 16px;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  color: rgba(165, 205, 255, 0.85);
+}
+
+.clock-date-line {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  color: rgba(210, 226, 248, 0.82);
+}
+
+/* Contoured top duplicate of clock */
+.clock-card-contour {
+  text-shadow: none;
+}
+
+.clock-card-contour .clock-main,
+.clock-card-contour .clock-ampm,
+.clock-card-contour .clock-weekday,
+.clock-card-contour .clock-date-rest {
+  color: transparent;
+  -webkit-text-stroke: var(--clock-outline-width, 1.25px) rgba(235, 243, 255, 0.85);
+}
+
+.clock-card-contour .clock-sec {
+  color: transparent;
+  -webkit-text-stroke: calc(var(--clock-outline-width, 1.25px) * 0.85) rgba(255, 132, 82, 0.9);
+  text-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   FOCUS VIGNETTE (Intensifies when eye glow activates)
+   -------------------------------------------------------------------------- */
+.focus-vignette {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 17;
+  background: radial-gradient(
+    ellipse 74% 74% at 50% 45%,
+    transparent 38%,
+    rgba(4, 6, 14, 0.42) 74%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* --------------------------------------------------------------------------
+   OPTICAL EDGE CHROMA VIGNETTE (RADIAL PRISM DISPERSION)
+   -------------------------------------------------------------------------- */
+.edge-chroma-vignette {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 18;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    ellipse 86% 86% at 50% 50%,
+    transparent 52%,
+    rgba(255, 50, 80, 0.06) 76%,
+    rgba(30, 200, 255, 0.18) 100%
+  );
+  opacity: var(--edge-chroma-opacity, 0.15);
+  will-change: opacity;
+}
+.ember-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 12;
+  mix-blend-mode: screen;
+}
+
+/* --------------------------------------------------------------------------
+   POST-PROCESSING: NOISE TEXTURE IN OVERLAY BLEND MODE
+   -------------------------------------------------------------------------- */
+.noise-overlay {
+  position: absolute;
+  top: -5%;
+  left: -5%;
+  width: 110%;
+  height: 110%;
+  background-image: url('noise.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  mix-blend-mode: var(--noise-blend-mode, overlay);
+  opacity: var(--noise-opacity, 0.45);
+  pointer-events: none;
+  z-index: 4;
+  will-change: opacity;
+}
